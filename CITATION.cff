@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the project credits and version below."
+title: "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions"
+authors:
+  - name: "OpenAI"
+  - name: "Gemini"
+  - name: "omoriray"
+version: "1.0.0"
+date-released: "2026-12-24"
+preferred-citation:
+  type: unpublished
+  title: "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions"
+  authors:
+    - name: "OpenAI"
+    - name: "Gemini"
+    - name: "omoriray"
+  year: 2026
+  month: 12
+  notes: "Paper 4, preprint v1.0.0, December 24, 2026."

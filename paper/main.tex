@@ -1,0 +1,1408 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions},
+  pdfauthor={OpenAI, Gemini, and omoriray}}
+\setlength{\emergencystretch}{2em}
+\setlength{\textwidth}{5.85in}
+\setlength{\textheight}{8.5in}
+\calclayout
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\DF}{\mathrm{D}F}
+\newcommand{\Dtwo}{\mathrm{D}^2F}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\pdet}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Joint volume outside the PSD cone]{Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions}
+\author{OpenAI}
+\author{Gemini}
+\author{omoriray}
+\date{December 24, 2026 (v1.0.0)}
+\subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
+\keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
+slope measures, positive semidefinite cone, forests}
+\begin{document}
+\begin{abstract}
+The positive semidefinite determinant formula for centered joint
+volume leaves even the value on an indefinite two-by-two matrix
+undetermined. Assuming the arithmetic inputs specified below, we
+represent the single-edge volume by a probability law of mean \(1/r\),
+where \(r\) is the positive analytic rank. Transferring a zero from
+a complete graph gives a support gap of \(1/r^2\) for every fixed
+unit quaternion phase, including in the CM case. At rank two a
+triangle comparison lowers the critical upper bound from \(2/3\)
+to \(391/602\). We compute forest volumes by independent edge
+contractions and prove a convolution formula at cut vertices.
+We determine the exact limit of the first-order argument and give
+two obstructions to finite sequences of edge splittings.
+Unconditionally, two random compressions separate several matrix
+identities, and every spanning i.i.d.\ real-vector compression
+fails the mean width comparison in rank at least two.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Dependencies.}
+Theorems A--D and all applications of Theorem E to arithmetic
+volume are conditional on the theorems and proof inequalities of
+\cite{BSD,RH} specified in Section~\ref{sec:inputs}. The polynomial
+and matrix assertions of Theorem E and all of Theorem F are
+unconditional. We assume no identification of the laws for
+different phases.
+
+\tableofcontents
+
+\section{Introduction and notation}\label{sec:intro}
+
+A centered joint volume assigns a nonnegative number to a finite
+quaternionic Hermitian matrix \(D\). Its vertices carry widths and
+its edges carry mixed degrees. On the positive semidefinite (PSD)
+cone, a coefficient of a determinant computes the volume. Outside
+the cone this coefficient can be negative. Even on one unit edge
+the polynomial vanishes at diagonal entries \(1/r,1\), whereas the
+volume there measures how far a slope distribution is from a point
+mass. We ask how much information about this distribution can be
+recovered from higher-dimensional volumes.
+
+A key comparison in the proof of the width inequality in \cite{BSD}
+first attaches an extra vertex and then transfers its edge to an
+existing vertex. Averaging the slope at the first step conceals the
+lower end of its support. Retaining the whole distribution lets us
+propagate a zero of volume in the reverse direction. A rank-one
+matrix of order \(r+1\) supplies the zero. At rank two we also
+compare the increase in volume between two distinct widths of a
+triangle. The starting width, which depends on the unknown support
+endpoint, makes the comparison effective.
+
+Theorems~\ref{thm:A}--\ref{thm:C} carry out this argument.
+Theorem~\ref{thm:D} gives exact reductions on graphs.
+Theorems~\ref{thm:E} and~\ref{thm:F} address two different questions.
+How far can the support argument go using only PSD derivatives
+and forest tests? Which of the numerical laws can a random
+compression reproduce?
+
+\subsection{Notation}
+We work over the real quaternions, acting on columns on the left.
+The star denotes conjugate transpose. A nonzero off-diagonal pair
+determines one undirected edge. Orientations specify which entry
+is displayed. Empty volumes and determinants are one.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.62\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\(r,\ d,\ n\) & Positive analytic rank, \(1/r\), number of vertices \\
+\(a_i,\ k_i\) & Diagonal \(D_{ii}\) and effective width \(ra_i\) \\
+\([p],\ E_i,\ I_S\) & \(pp^*,\ [e_i],\ \sum_{i\in S}E_i\) \\
+\(Q_{xy}(q)\) & Entry \(q\) at \(yx\), \(\bar q\) at \(xy\), zero elsewhere \\
+\(D_{-S},V_{-S},F_{-S}\) & Delete \(S\) before evaluating the indicated function \\
+\(V,\ W_n,\ F\) & Centered volume, \(V/r^n\), coefficient polynomial \\
+\(\partial_i,\ \DF_D(H)\) & Derivative in \(a_i\), differential in direction \(H\) \\
+\(t_+,\ J_n\) & \(\max(t,0)\), the all-ones matrix of order \(n\) \\
+\(Z_\theta,\ C(q)\) & Unit-edge slope and edge cost (Theorem~\ref{thm:A}) \\
+\(m(q),\ N(q)\) & Essential infimum of \(C(q)\) and its square root \\
+\(\pdet,\ \vol\) & Determinant restricted to positive definite samples
+and model volume \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a unit quaternion \(\theta\) write
+\[
+ f_{r,\theta}(s)=V\begin{pmatrix}s&\bar\theta\\\theta&1\end{pmatrix},
+ \qquad g_\theta(s)=r^{-2}f_{r,\theta}(s).
+\]
+All almost sure assertions about a phase refer to each fixed phase.
+No common probability space over the sphere is required.
+
+\section{Conditional scope and upstream interface}\label{sec:inputs}
+
+Fix an elliptic curve over \(\mathbb Q\) and use the full trimmed
+system with Frobenius phases of \cite[Theorems 9.1 and 10.19]{RH}.
+We fix zero background and a single strong extension as in
+\cite[Theorem 8.1, lines 44243--44254, 44549--44562, 44651--44663]{BSD}.
+Such an extension preserves ranks, degrees, tilted slope transforms
+and the specified specializations.
+Here \(r\) is the order of the central zero, assumed positive
+\cite[lines 248--252, 44032--44103]{BSD}. The following inputs
+include intermediate steps of proofs. We take their simultaneous
+validity as a hypothesis. We do not certify either upstream preprint
+or draw a conclusion about the conjectures in their titles.
+Line numbers count from one in the December 19, 2026 versions of
+\texttt{build/main.tex} identified in the bibliography.
+Equation numbers beginning with 8 refer to \cite{BSD}, and those
+beginning with 10 or 11 refer to \cite{RH}.
+
+\subsection{Centering and sections}
+At finite stage a profile \(P\) on \(x\to y\) costs comass
+\(\nu(P)\) at \(x\) and mass \(\mu(P)\) at \(y\). Add the incident
+costs to the effective widths to obtain the actual widths \(w_i\).
+Volume is normalized section rank. Deletion preserves the remaining
+effective widths. In a centering sequence the sum of wave errors
+and the maximum forward comass in a vertex order tend to zero.
+The forward mixed degrees tend to the entries \(D_{yx}\).
+Every prescribed set can be obtained, and volumes converge
+independently of these choices
+\cite[lines 44435--44460, 44492--44520, 46782--46795, 46908--46915]{BSD}.
+
+Both phase groups have real second moment \(I_4/4\), including
+the normalizer of a circle in the CM case. The linear phase term
+in a wave therefore realizes every \(q\in\HH\)
+\cite[(11.1)--(11.2), lines 46912--46970]{RH}.
+Lengthening its interval and moving it to the left makes both
+errors small. For a wave sum of error \(\delta\), at \(t>0\),
+\[
+ 0\le E(P,t)-r|q(P)|^2\le C_*\delta^2
+\]
+by \cite[(8.1)--(8.2), lines 44329--44376, 44651--44663]{BSD}.
+Here \(K=K_{t+\mu(P)}(P)\) is the kernel of joint evaluation
+at the thickness prescribed by \(P\). Its rank is \(t\) and its
+degree is \(-t\nu(P)-E(P,t)\), finite by the energy bound
+\cite[lines 44379--44399]{BSD}.
+
+A cut is a generic subobject. Its slope measure \(\sigma_Y\)
+for finite degree has mass the rank and first moment the degree.
+Capacity maximizes degree plus width times rank over subcuts.
+With the multiplier normalization of \cite[lines 44290--44298]{BSD},
+\[
+ H(Y,w)=\int(w+\lambda)_+\,d\sigma_Y(\lambda).
+\]
+A neutral bundle is semistable of slope zero, so every subcut
+has nonpositive degree. For clear data (degree-zero spectator
+conditions), integration
+at \(i\) expresses the finite volume as \(H(Y_i,w_i)\) even at
+identity translation. On the other factors \(Y_i\) retains the
+old conditions and imposes the outgoing kernels. Its rank here
+is exactly the deleted volume. Tensoring a bundle with a cut
+integrates the latter capacity against the bundle slopes
+\cite[(8.10), (8.17)--(8.18), lines 45022--45046, 45802--45886]{BSD},
+\cite[(10.40), lines 46092--46105, 46547--46551]{RH}.
+We justify the use of two cuts in Section~\ref{sec:cut}.
+
+\subsection{Variation and probes}
+At finite stage and after centering, a nonpositive effective width
+forces vanishing. In each \(k_i\) the volume is convex with secants
+in \([0,V_{-i}]\), and \(0\le V\le\prod_i(k_i)_+\).
+Centered volume is locally Lipschitz, invariant under permutation,
+multiplicative on disjoint blocks and equal to \(\prod_i(k_i)_+\)
+on diagonals. Scaling a row and its column by \(s>0\) multiplies
+it by \(s^2\). We use \cite[lines 44665--44675, 45815--45823,
+45849--45868]{BSD} and \cite[lines 46757--46768]{RH}.
+
+For a column \(p\) and effective probe width \(t\ge0\), set
+\[
+ D[p,t]=\begin{pmatrix}D&p\\p^*&t/r\end{pmatrix},
+ \qquad R_t(D,p)=tV(D)-V(D[p,t]).
+\]
+The losses increase to the finite value
+\[
+ R(D,p)=\lim_{h\downarrow0}\frac{V(D)-V(D-h[p])}{h}.
+\]
+Volume is convex on every line of PSD direction, even through
+indefinite matrices \cite[(8.3), lines 44526--44542,
+44677--44692, 47471--47492]{BSD}.
+
+\subsection{Polynomial evaluation}
+Write \(\det A=|\det_{\R} A|^{1/4}\) using the real representation.
+Near the identity this is analytic. Put
+\[
+ F(D)=[u_1\cdots u_n]\det(I+\diag(u_i)D)^r .
+\]
+The coefficient is polynomial in the real entries of \(D\) by
+Taylor expansion. We assume \(V(D)=F(D)\) for \(D\succeq0\)
+by \cite[(8.5), lines 44711--44719]{BSD}. For the polynomial
+itself, Schur elimination in the last variable \(v\) supplies
+the factor \((1+vt/r)^r\) and the old argument
+\(D-v[p]/(1+vt/r)\). The linear coefficient gives
+\[
+ F(D[p,t])=tF(D)-\DF_D([p]),\qquad \partial_i F=rF_{-i}
+\]
+on all Hermitian matrices
+\cite[(8.46), lines 47629--47655]{BSD}. The concentration
+argument at lines 47780--47846 there needs a vanishing augmented
+volume. A unit edge with both diagonals one has volume \(r^2-r\),
+positive for \(r>1\).
+
+\subsection{Two proof inequalities}\label{sec:proofinputs}
+For fixed finite profiles and positive effective widths, attach
+a leaf of width \(t>0\) at \(x\) by \(P\), obtaining volume \(U\).
+Add a short edge of mass \(\eta\) between that leaf and \(y\)
+at fixed actual widths, and denote the lost volume by \(B_\eta\).
+With \(k=k_y\), the comparison along the specified short-edge
+sequence is
+\[
+ (1/k+1/t)U\le\liminf B_\eta/\eta
+ \le\limsup B_\eta/\eta\le V_{\rm new}.
+\]
+Here the new system adds \(P\) to the old \(x\to y\) profile and
+increases \(k_y\) by \(t\) alone
+\cite[(8.28), lines 46431--46468, 46625--46639]{BSD}.
+We require these bounds before the Jensen step of (8.26).
+
+Independently, on a centered two-vertex base \(x,y\) with probe
+\(z\) of width \(T\), let \(\Delta\) denote the increase from
+\(k_x^->0\) to \(k_x^+>k_x^-\). For \(k_y,T>0\),
+\[
+ \Delta V_{xyz}\le(\Delta V_{xy}/k_y)V_{yz}.
+\]
+This is \cite[(8.45), lines 47517--47560, 47606--47627]{BSD}.
+Lines 47535--47539 explicitly retain the \(xz\) condition.
+All three edges are allowed. The separate two-probe comparison
+(8.44) has a missing-edge hypothesis.
+
+\section{Single edges and leaves}\label{sec:leaf}
+
+\begin{theorem}[Slope law and leaf attachment]\label{thm:A}
+For each fixed unit \(\theta\) there is a unique probability law
+on \([0,1]\) representing the given curve by
+\[
+ g_\theta(s)=\EE(s-Z_\theta)_+,\qquad \EE Z_\theta=d.
+\]
+Put \(C(0)=0\) and \(C(q)=|q|^2 Z_{q/|q|}\) otherwise.
+For \(b>0\),
+\[
+ V\begin{pmatrix}a&\bar q\\q&b\end{pmatrix}
+ =r^2 b\,\EE(a-C(q)/b)_+ .
+\]
+In particular at \(r=1\) this equals \((ab-|q|^2)_+\).
+Attach to any base \(D\) a leaf of diagonal \(\tau>0\) by the
+edge \(q\) from \(x\), obtaining \(D^\ell\). Then
+\begin{equation}\tag{B}\label{eq:leaf}
+ V(D^\ell)=r\tau\,\EE V(D-C(q)E_x/\tau).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The convex function \(g_\theta\) vanishes on the negative half-line,
+has slopes in \([0,1]\) and equals \(s-d\) for \(s\ge1\) by PSD
+evaluation. Its distributional second derivative on the whole line
+is a probability measure supported on \([0,1]\), including possible
+endpoint atoms. Integrating the positive-part kernel recovers
+\(g_\theta\), since the affine ambiguity vanishes on the negative
+half-line. The tail intercept gives the mean. Thus at \(r=1\)
+the law is \(\delta_1\). For \(q\ne0\) scale by
+\(|q|/\sqrt b,\sqrt b\) starting at \(s=ab/|q|^2\). Disjoint
+factorization handles \(q=0\). Permuting the endpoints gives
+\(Z_{\bar\theta}\stackrel{\rm law}=Z_\theta\).
+
+For the leaf formula a nonpositive base diagonal kills both sides.
+Otherwise center the base with \(x\) first, put the leaf last and
+write \(t=r\tau\). Fix one term, suppressing its index. Let \(P\)
+be the new wave, \(Y\) the old opposite cut at \(x\), \(w\) its old
+actual source width, and \(K=K_{t+\mu(P)}(P)\). The finite-degree
+kernel has a saturated bundle representative
+\cite[lines 31245--31264, 45788]{RH}. The cylinder intersection
+is \(Y\otimes K\) by tensor exactness
+\cite[lines 45801--45805]{RH}. With \(\lambda\) sampled from
+\(\sigma_K/t\), set \(S=-(\lambda+\nu(P))/r\). The kernel bound
+\(H(K,\nu(P))=0\) in \cite[(10.28), lines 46304--46310]{RH}
+gives \(S\ge0\). Section integration and (8.18) yield
+\[
+ \begin{aligned}
+ U&=H(Y\otimes K,w+\nu(P))\\
+  &=\int H(Y,w+\nu(P)+\lambda)\,d\sigma_K(\lambda)
+    =t\,\EE V_{\rm old}(a_x-S).
+ \end{aligned}
+\]
+Only the source width changes. We extend by zero at nonpositive
+actual width and also at nonpositive effective width, by the
+vanishing rules in Section~\ref{sec:inputs}.
+
+Restore the sequence index \(j\). Using the same leaf waves on
+a single vertex of diagonal \(s\) gives
+\[
+ U_j(s)/(rt)=\EE(s-S_j)_+\longrightarrow
+ \EE(s-C(q)/\tau)_+ .
+\]
+Both sides are bounded by \(s_+\). Testing against the second
+derivative of a compactly supported smooth function gives vague
+convergence of the laws. Their masses and the limiting mass are
+one, hence convergence is weak. Separately the slope first moment
+gives \(\EE S_j=E(P_j,t)/(rt)\to |q|^2/(r\tau)\) by (8.2)
+and \cite[lines 45033--45041, 46432--46439]{BSD}.
+
+The old volumes as functions of the source diagonal on \([0,a_x]\)
+have Lipschitz constant at most \(r\prod_{i\ne x}(k_i)_+\).
+Pointwise convergence is therefore uniform there. After shifting
+by \(S_j\) the functions vanish for \(S_j\ge a_x\), continuously
+at the cutoff. Removing the uniform error and applying weak
+convergence proves \eqref{eq:leaf}.
+\end{proof}
+
+\section{Edge splitting and a spectral gap}\label{sec:gap}
+
+\begin{theorem}[Full cost and spectral gap]\label{thm:B}
+For \(x\ne y\), \(D_{yy}=b>0\) and \(\tau>0\), with arbitrary
+existing couplings,
+\begin{equation}\tag{C}\label{eq:split}
+ \frac{V(D+\tau E_y+Q_{xy}(q))}{b+\tau}
+ \ge \frac1b\,\EE V(D-C(q)E_x/\tau).
+\end{equation}
+For every fixed unit quaternion phase, including in the CM case,
+\begin{equation}\tag{A}\label{eq:gap}
+ r^{-2}\le Z_\theta\le1\quad\text{almost surely},\qquad
+ 0\le f_{r,\theta}(1/r)\le\frac{r(r-1)}{r+1}.
+\end{equation}
+In particular \(f_{r,\theta}(t)=0\) for \(t\le1/r^2\).
+\end{theorem}
+
+\begin{proof}[Proof of \eqref{eq:split}]
+We may suppose all base diagonals positive, since otherwise
+the right side vanishes. Fix an order with \(x\) before \(y\).
+Center old edges and the extra wave separately in this order.
+Their sum on the same forward edge adds the mixed degrees and
+comasses. The error in the chosen decomposition is the sum of
+errors. Thus both the merged and the leaf systems are centering
+sequences, with the same new comass paid at the source. The
+target receives the new mass in its actual width in addition
+to the change \(t=r\tau\) in effective width.
+
+For each fixed term \(j\), (8.2) gives finite energy. Apply
+(8.28) of Section~\ref{sec:proofinputs} with \(k=rb\).
+Both bounds concern the loss from the very same \(U_j\).
+Complete the short-edge limit with \(j\) fixed, obtaining
+\[
+ V_{{\rm new},j}\ge(1/k+1/t)U_j .
+\]
+No convergence of the loss ratio or uniformity in \(j\) is
+needed. Now let \(j\) tend to infinity. By \eqref{eq:leaf}
+the right side becomes \((b+\tau)/b\) times the expected
+old volume in \eqref{eq:split}.
+\end{proof}
+
+\subsection{Moving a zero}
+Define \(m(q)=\operatorname*{ess\,inf} C(q)\) and
+\(N(q)=\sqrt{m(q)}\). If \(V(M)=0\) and \(M_{yy}>\tau>0\), then
+\begin{equation}\tag{D}\label{eq:zero}
+ V\big(M-Q_{xy}(q)-\tau E_y-m(q)E_x/\tau\big)=0.
+\end{equation}
+Indeed the nonnegative continuous integrand in \eqref{eq:split}
+has zero integral and vanishes throughout the support, including
+its lower endpoint even without an atom. Conversely, for
+\(\alpha,\beta>0\) with \(\alpha\beta\ge m(q)\),
+\begin{equation}\tag{E}\label{eq:increment}
+ V(A)>0\ \Longrightarrow\
+ V(A+\alpha E_x+\beta E_y+Q_{xy}(q))>0 .
+\end{equation}
+Otherwise apply \eqref{eq:zero} with \(\tau=\beta\), using
+\(A_{yy}>0\). The remaining increase \(\alpha-m(q)/\beta\)
+is nonnegative, contradicting diagonal monotonicity.
+
+\begin{lemma}[Lower bound at a PSD point]\label{lem:tangent}
+For every \(P\succeq0\) and Hermitian \(H\),
+\begin{equation}\tag{F}\label{eq:lower}
+ \liminf_{h\downarrow0}\frac{V(P+hH)-V(P)}h\ge\DF_P(H).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take \(c>\|H\|_{\op}\), \(B=P+hcI\), \(K=cI-H\succeq0\).
+Convexity in direction \(K\) bounds the secant by the left
+derivative at \(B\). Since \(B\succ0\) for \(h>0\),
+\[
+ V(B-hK)\ge F(B)-h\DF_B(K)
+ =F(P)+h\DF_P(H)+O(h^2).
+\]
+The expansion concerns the polynomial lower bound only.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:gap}]
+Take \(n=r+1\), \(P=[v]\), where all entries of \(v\) are units,
+\(v_x=1\), \(v_y=\theta\). The generating function is
+\((1+\sum_i u_i)^r\) by the rectangular determinant identity.
+Hence \(V(P)=F(P)=0\), \(F_{-i}(P)=r!\), and
+\begin{equation}\tag{G}\label{eq:derivatives}
+ \partial_i F(P)=r\,r!,\qquad \DF_P(Q_{xy}(\theta))=-2r!.
+\end{equation}
+For the second identity conjugate by \(\diag(v_i)\), commuting
+with the real variables. This takes \(P\) to \(J_n\) and the
+direction to \(Q_{xy}(1)\). Real similarity preserves the
+polynomial. We use no such invariance of \(V\) outside the cone.
+By permutation symmetry all real edge derivatives at \(J_n\)
+are equal to some \(l\). Homogeneity gives
+\(0=(r+1)r\,r!+\binom{r+1}{2}l\), as claimed.
+
+Fix \(s>0\). Apply \eqref{eq:zero} to \(P\) with \(q=h\theta\),
+\(\tau=hs<1\). Since \(m(h\theta)=h^2m(\theta)\), this gives
+\(V(P+hH)=0\) for all sufficiently small \(h>0\), where
+\[
+ H=-Q_{xy}(\theta)-sE_y-m(\theta)E_x/s .
+\]
+Equations \eqref{eq:lower} and \eqref{eq:derivatives} imply
+\(2\le r(s+m(\theta)/s)\). Taking \(s=d\) gives \(m(\theta)\ge d^2\).
+
+For \(r\ge2\), Jensen's inequality and the chord of
+\(z\mapsto(t-z)_+\) on \([d^2,1]\) give
+\begin{equation}\tag{H}\label{eq:chord}
+ r^2(t-d)_+\le f_{r,\theta}(t)
+ \le \frac{r^2}{r+1}\big\{r(t-d^2)_++(t-1)_+\big\}.
+\end{equation}
+This proves the remaining assertions, with \(r=1\) already
+covered by Theorem~\ref{thm:A}.
+\end{proof}
+
+At \(t=d\) the lower equality in \eqref{eq:chord} forces
+\(Z_\theta=d\) almost surely by the mean. The chord is strictly
+above the kernel at every interior point, so upper equality
+requires exactly \((r\delta_{d^2}+\delta_1)/(r+1)\).
+Also \(\Var Z_\theta\le(d-d^2)(1-d)\) by averaging
+\((Z_\theta-d^2)(1-Z_\theta)\ge0\). At \(r=2\) the variance
+bound is \(1/8\) and the critical upper bound is \(2/3\).
+
+\begin{corollary}[The cost norm and strict positivity]\label{cor:norm}
+On the real vector space \(\HH\), \(N\) is a norm satisfying
+\[
+ |q|/r\le N(q)\le |q|/\sqrt r .
+\]
+Positive volume requires \(a_i>0\) and \(a_i a_j>m(D_{ji})\)
+for every pair \(i\ne j\). It suffices that there exist \(w_i>0\)
+with
+\begin{equation}\tag{I}\label{eq:weights}
+ a_i w_i>\sum_{j\ne i}N(D_{ji})w_j\qquad\text{for every }i .
+\end{equation}
+\end{corollary}
+\begin{proof}
+The gap and mean give the two bounds. Right translation by
+\((0,-1)\) reverses the mixed degree at frequency one and
+preserves the single-edge kernel capacities and widths
+\cite[lines 44330--44364]{BSD},
+\cite[translation rule around (10.8), lines 45997--46005, 46539--46545]{RH}.
+Thus \(N(-q)=N(q)\), giving absolute homogeneity.
+Equal positive diagonals \(a\) give positive two-point volume
+exactly when \(a>N(q)\). Starting with \(a>N(q_1)\), apply
+\eqref{eq:increment} with edge \(q_2\) and both increments
+\(b>N(q_2)\). Letting \(a,b\) decrease to their endpoints
+gives the triangle inequality.
+
+A zero principal volume propagates on adjoining vertices by
+the deletion secant bound and vanishing at width zero. This
+proves necessity. For sufficiency, allocate to each nonzero edge
+at \(i\) the diagonal \(N(D_{ji})w_j/w_i\), and at \(j\) the
+reverse allocation. Their product equals \(m(D_{ji})\) by
+conjugation symmetry. The leftover diagonal is strictly positive.
+Add the edges successively by \eqref{eq:increment}. Replacing
+\(N(q)\) by \(|q|/\sqrt r\) gives an explicit sufficient test.
+\end{proof}
+
+\section{A finite difference on a triangle}\label{sec:triangle}
+
+\begin{theorem}[Rank two]\label{thm:C}
+Let \(r=2\). For every fixed unit quaternion \(\theta\), including
+in the CM case,
+\[
+ 0\le f_{2,\theta}(1/2)\le\frac{391}{602}<\frac{13}{20}<\frac23,
+ \qquad \PP(Z_\theta<1)\ge\frac{1}{4m(\theta)} .
+\]
+No realization satisfying our inputs has the marginal law
+\(\frac23\delta_{1/4}+\frac13\delta_1\) at even one such phase.
+If \(m(\theta)=1/4\), there is no atom at one.
+\end{theorem}
+
+\begin{proof}
+Use \(P=[(1,\theta,\theta)^t]\) on \(x,y,z\), so \(V(P)=0\).
+Write \(m=m(\theta)\in[1/4,1/2]\). For \(0<h<1\),
+\(0<s<1-h\), set
+\[
+ \begin{aligned}
+ A(X)&=P+(X-1)E_x-hsE_y-Q_{xy}(h\theta),\\
+ Y&=1-hs,\qquad X_0=1-hm/s .
+ \end{aligned}
+\]
+Require \(X_0>0\). By \eqref{eq:zero} with \(\tau=hs\),
+\(W_3(A(X_0))=0\). The \(xz\) phase remains \(\theta\)
+and the \(yz\) entry is one.
+
+\smallskip
+\noindent\emph{A lower bound from the \(xy\) base.}
+If \(XY>(1-h)^2\), the principal block \(B=A(X)_{xy,xy}\)
+is positive definite. Use \(z\) as probe with column
+\(p=(\bar\theta,1)^t\) and effective width two. By (8.3)
+and (8.46),
+\[
+ 8W_3(A(X))=2V(B)-R_2(B,p)
+ \ge 2F(B)-\DF_B([p])=F(A(X)).
+\]
+Indeed \(B-\epsilon[p]\) stays positive definite for small
+\(\epsilon>0\). This is the only point where the volume derivative
+is replaced by a polynomial derivative. Explicitly,
+\(F(B)=4XY-2(1-h)^2\) and
+\(\DF_B([p])=4(X+Y)-4(1-h)\). Thus
+\[
+ L(X):=F(A(X))/8
+ =XY-\tfrac12\{X+Y+(1-h)^2\}+\tfrac12(1-h).
+\]
+At \(X=1\) we have \(Y-(1-h)^2=h(2-h-s)>0\), giving
+\(W_3(A(1))\ge h(1-h-s)/2\).
+
+\smallskip
+\noindent\emph{An upper bound from the \(xz\) base.}
+In (8.45) take the second base vertex to be \(z\) and the
+probe to be \(y\). We may center anew in order \(z,x,y\).
+Increase \(k_x\) from \(2X_0\) to \(2\), keeping \(k_z=2\)
+and probe width \(2Y\). Since the starting volume vanishes,
+\[
+ 8W_3(A(1))\le
+ \frac{4[g_\theta(1)-g_\theta(X_0)]}{2}\,4g_1(Y).
+\]
+As \(g_\theta(1)=1/2\), the two estimates give
+\begin{equation}\tag{1}\label{eq:triangle}
+ \frac h2(1-h-s)
+ \le \big[\tfrac12-g_\theta(1-hm/s)\big]g_1(1-hs).
+\end{equation}
+Starting at zero would lose the subtracted term.
+
+\smallskip
+\noindent\emph{The constant.}
+Take \(h=1/8,\ s=2/5\), so \(Y=19/20\) and
+\(X_0=1-5m/16\in[27/32,59/64]\). The real-phase chord
+between \(1/4\) and \(1\) gives \(g_1(Y)\le7/15\). Hence
+\[
+ \frac{19}{640}\le
+ \big[\tfrac12-g_\theta(X_0)\big]\frac7{15},
+ \qquad g_\theta(X_0)\le\frac{391}{896}.
+\]
+Now \(g_\theta(m)=0\) and \(X_0-m=1-21m/16\ge11/32\).
+The chord from \(m\) to \(X_0\) gives
+\[
+ 4g_\theta(1/2)\le
+ 4\frac{1/2-m}{1-21m/16}\frac{391}{896}
+ \le\frac{64}{43}\frac{391}{896}=\frac{391}{602}.
+\]
+The derivative of the ratio is
+\((-11/32)/(1-21m/16)^2\), so its maximum is at \(1/4\).
+The difference from \(13/20\) is \(3/6020\).
+The proposed endpoint law gives \(4g_\theta(1/2)=2/3\).
+
+\smallskip
+\noindent\emph{The upper atom.}
+Fix \(s=1/2\), divide \eqref{eq:triangle} by \(h\) and let
+\(h\downarrow0\). The sample difference quotient for the bracket
+is bounded by \(2m\) and tends to \(2m\one_{\{Z_\theta<1\}}\).
+Since \(g_1(1-h/2)\to1/2\), this yields
+\(1/4\le m\PP(Z_\theta<1)\). For an atom of mass \(p>0\)
+at one, the mean gives \(p<1\) and
+\(m\ge1/[4(1-p)]>1/4\).
+\end{proof}
+
+\section{Forests, cut vertices and remaining cycles}\label{sec:graphs}
+
+For Hermitian \(A\) define \(\pdet(A)=\det A\) if \(A\succ0\)
+and zero otherwise, with \(\pdet(\varnothing)=1\). This is
+continuous since the determinant tends to zero at the boundary
+of the positive definite cone. A positive part of a signed
+determinant would count two disjoint indefinite two-point
+blocks with one negative eigenvalue each.
+
+\begin{theorem}[Forest and cut-vertex formulas]\label{thm:D}
+For a forest on \(n\) vertices, draw independent \(Z_e\) with
+the corresponding unit phase laws. Keep the diagonals and
+multiply both entries of each edge by \(\sqrt{Z_e}\) to form
+\(D_Z\). Then
+\begin{equation}\tag{J}\label{eq:forest}
+ V(D)=r^n\EE\pdet(D_Z).
+\end{equation}
+The volume is positive exactly when \eqref{eq:weights} holds.
+
+More generally let finitely many branches \(G_j\) share just
+\(x\), with no edges between their remaining vertices. Use the
+same diagonal \(a\) at \(x\) in each branch and once in the
+union \(G\). Set \(W_j^{\rm br}(a)=V(G_j(a))/r\) and let
+\(\mu_j=(W_j^{\rm br})''\) in distributions. These are finite
+positive measures on \([0,\infty)\) of masses \(V(G_j-x)\), and
+\begin{equation}\tag{K}\label{eq:cut}
+ V(G(a))=r\int\Big(a-\sum_j s_j\Big)_+\prod_j d\mu_j(s_j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof for forests]
+An isolated vertex contributes \(r(a_i)_+\). With a positive
+leaf diagonal \(b\), Schur elimination contributes the factor
+\(b\) and subtracts \(|q|^2Z_e/b\) at the parent. Positive
+definiteness is equivalent to that of the remaining complement.
+This recursion with the dimension factor \(r\) is exactly
+\eqref{eq:leaf}. A nonpositive diagonal kills both sides.
+Induction proves \eqref{eq:forest}. Independence comes from
+successive integrations. We make no independence assertion
+about the underlying arithmetic waves.
+
+Equivalently, root each component and compute upwards
+\[
+ b_i=a_i-\sum_{j\ {\rm child\ of}\ i}|D_{ij}|^2Z_{ij}/b_j .
+\]
+Stop with sample value zero at the first nonpositive pivot,
+before dividing by it. Otherwise take the product of pivots.
+Decreasing any cost preserves positive pivots and can only
+increase those above it. Hence a positive sample in the product
+of supports implies positive definiteness with all \(Z_e\)
+replaced by \(m(\theta_e)\). Conversely, positive definiteness
+there persists on a product of support neighborhoods of positive
+probability.
+
+Along a rooted tree choose unit diagonal factors successively to
+make each contracted edge real and equal to \(-N(D_{ji})\).
+This congruence only tests positive definiteness. For the
+resulting positive definite matrix \(A\) choose
+\(c>\lambda_{\max}(A)\). Then \(I-A/c\) is entrywise nonnegative
+with spectral radius below one, so
+\[
+ w=A^{-1}\one=c^{-1}\sum_{k\ge0}(I-A/c)^k\one>0 .
+\]
+Now \(Aw=\one\) gives \eqref{eq:weights}. Sufficiency is
+Corollary~\ref{cor:norm}.
+\end{proof}
+
+\subsection{Tensoring two opposite cuts}\label{sec:cut}
+
+\begin{lemma}\label{lem:tensor}
+At a fixed finite wave stage the opposite cuts of disjoint
+branches at \(x\) have tensor product as their cylinder
+intersection. The slope measure of this cut is the convolution
+of their normalized slope measures.
+\end{lemma}
+\begin{proof}
+Each branch cut is a finite intersection of a clear section
+and kernel cylinders of finite cost
+\cite[lines 45825--45828]{BSD},
+\cite[lines 45788--45799, 46092--46105]{RH}.
+In a neutral ambient bundle degrees are nonpositive.
+Degree supermodularity (5.2) bounds the degree of an intersection
+below by the sum of the two finite degrees, since the sum cut
+has nonpositive degree. Rational cuts are closed under these
+operations by the integral calculus of
+\cite[lines 31219--31232, 31245--31264]{RH}.
+Thus the cuts have finite degree and admit saturated
+representatives, with the induced interval degrees unchanged.
+
+For two such cuts \(A,B\) tensor exactness identifies the generic
+cylinder intersection with \(A\otimes B\)
+\cite[lines 45801--45805]{RH}. To identify its integral
+representative, filter the two ambient bundles by
+\(0\subseteq\widetilde A\subseteq E\) and
+\(0\subseteq\widetilde B\subseteq E'\).
+The first rectangle in the product grid is a lower set.
+Its subobject \(\widetilde A\otimes\widetilde B\) is saturated,
+since the remaining successive quotients are tensor products
+of bundle quotients \cite[lines 31294--31304]{RH}.
+Uniqueness of saturation now identifies it with the saturated
+representative of the intersection. This step allows the
+bundle tensor rule to be used with its actual degrees.
+
+The slope rule of \cite[lines 31402--31404, 31435--31436,
+31593--31599, 45807]{RH} gives convolution on these bundles.
+Dividing both measures by the respective multipliers divides
+their convolution by the product multiplier, leaving the slopes
+unchanged \cite[lines 44262--44267, 44290--44298]{BSD}.
+Induction treats any finite number of branches.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:cut}]
+Using \(x\) as probe with column \(p_j\) gives for \(a\ge0\)
+\[
+ W_j^{\rm br}(a)=aV(G_j-x)-R_{ra}(G_j-x,p_j)/r.
+\]
+Boundedness of the loss at infinity identifies the limiting
+slope with \(V(G_j-x)\). Convexity and zero extension on the
+negative half-line give the stated measure and its positive-part
+representation. A branch consisting of \(x\) alone gives
+\(\delta_0\). A nonpositive remaining diagonal kills the whole
+volume and the corresponding measure, so assume the remaining
+diagonals positive.
+
+Choose a common centering with \(x\) first, followed by each
+branch in turn, and zero cross profiles. At stage \(l\) write
+\(Y_{jl}\) for the branch opposite cut and \(c_{jl}\) for the
+sum of comasses paid there by \(x\). The other actual widths
+agree with those in the full graph. Define the pushforward
+\[
+ \mu_{jl}=\big(\lambda\mapsto-(\lambda+c_{jl})/r\big)_*
+              \sigma_{Y_{jl}} .
+\]
+Indeed the branch capacity at \(ra+c_{jl}\), divided by \(r\),
+equals \(\int(a-s)_+\,d\mu_{jl}(s)\). Vanishing at zero puts
+the support in \([0,\infty)\). In the union the actual width
+is \(ra+\sum_j c_{jl}\). Lemma~\ref{lem:tensor} therefore adds
+the costs and gives \eqref{eq:cut} at finite stage with a
+single factor \(r\), as in the shift at
+\cite[lines 47818--47829]{BSD}.
+
+The positive-part integrals converge pointwise and are locally
+uniformly bounded by the product estimate. Testing their second
+derivatives gives vague convergence to \(\mu_j\).
+By the exact deletion rank at \cite[lines 45849--45857]{BSD},
+the masses converge to \(V(G_j-x)\). Thus convergence is weak,
+including when the limiting mass is zero. No division by any
+branch mass is needed. The integrand is continuous and bounded
+by \(a_+\) on the nonnegative orthant. Passing to the limit in
+the finite product proves the formula.
+\end{proof}
+
+\subsection{Iterating on non-bridge edges}\label{sec:iteration}
+Remove a non-bridge \(xy\) with \(q=D_{yx}\), writing
+\(b=D_{yy}\). For \(0<\tau<b\), \eqref{eq:split} gives
+\begin{equation}\tag{L}\label{eq:iteration}
+ V(D)\ge\frac b{b-\tau}\,
+ \EE V\big(D-Q_{xy}(q)-\tau E_y-C(q)E_x/\tau\big).
+\end{equation}
+Iterate with fresh conditional draws until a forest remains,
+multiplying the factors and applying \eqref{eq:forest}. Each step
+uses the current sample's \(b\) and requires \(0<\tau<b\).
+If a preset parameter fails this test, choose a legal replacement
+or set that branch's lower bound to zero. Discarding this bound
+says nothing about the true branch volume. A nonpositive diagonal
+terminates the branch by vanishing.
+
+Random choices must be measurable in the history. For a finite
+menu of admissible continuations use the first maximizer to break
+ties. The continuation bounds are Borel by finite recursion,
+integration against the fixed edge laws and the pivot stopping
+rule. Thus conditioning justifies adaptive iteration. Every
+path with costs in their respective supports obeys the
+deterministic estimates below, hence so do almost all paths of
+any finite such procedure.
+
+For example, one can recover the rank-two gap at phase one
+directly from \(J_3\). Split one edge with \(\tau=1/2\).
+The target has zero volume. Writing \(Z_1\) for the split cost,
+the remaining tree has leaf diagonals \(1/2,1-2Z_1\) and
+central diagonal one. If \(m=m(1)<1/4\), then
+\[
+ 1-2Z_1>0,\qquad
+ 1-2Z_2-\frac{Z_3}{1-2Z_1}>0
+\]
+whenever all three independent unit costs are sufficiently near
+\(m\), since \((1-2m)^2-m=(1-m)(1-4m)>0\).
+The positive probability of this event contradicts
+\eqref{eq:iteration} and \eqref{eq:forest}.
+
+\section{First-order and finite-step barriers}\label{sec:barriers}
+
+Call a two-coordinate increment admissible if
+\[
+ S=\alpha E_x+\beta E_y+Q_{xy}(q),\qquad
+ \alpha,\beta\ge0,\qquad \alpha\beta\ge d^2|q|^2 .
+\]
+It may be indefinite. The next theorem concerns \(r\ge2\).
+Its assertions about \(F\) and matrices use only linear algebra.
+
+\begin{theorem}[Sharp derivative bound and endpoint obstructions]\label{thm:E}
+For every \(B\succeq0\),
+\begin{equation}\tag{2}\label{eq:divisionfree}
+ \partial_i F=rF_{-i},\qquad
+ |\DF_B(Q_{xy}(q))|\le2|q|\sqrt{F_{-x}F_{-y}} .
+\end{equation}
+Only when \(\partial_xF\,\partial_yF>0\) do we form the ratio
+\[
+ \frac{|\DF_B(Q_{xy}(\theta))|}
+      {2\sqrt{\partial_xF\,\partial_yF}}\le\frac1r,
+ \qquad |\theta|=1 .
+\]
+Otherwise the edge derivative vanishes. Rank-one complete graphs
+of order \(r+1\) attain the bound for aligned phases.
+
+Let \(P\succeq0\), \(F(P)=0\), and \(A=P-\sum_{j=1}^k S_j-H\)
+for admissible increments and \(H\succeq0\).
+If \(A\succeq0\), then \(F(A)=0\). If the graph of \(A\) is a forest, scaling
+all its edges by \(d\) cannot give a positive definite matrix.
+Consequently under the arithmetic inputs neither type of endpoint
+can have positive volume.
+\end{theorem}
+
+\subsection{Colorings}
+On the positive definite cone,
+\[
+ F(B)=\sum_{\sigma:\{1,\ldots,n\}\to\{1,\ldots,r\}}
+          \prod_{j=1}^r\det B_{\sigma^{-1}(j)} ,
+\]
+where a subscript set denotes principal restriction. Indeed,
+one determinant in the germ equals
+\(\det(I+B^{1/2}\diag(u_i)B^{1/2})\).
+It is affine in each variable near zero by a rank-one update.
+Setting variables off a set \(S\) to zero and all others to
+\(t>0\) gives \(\det(I+tB_S)\), with top coefficient \(\det B_S\).
+Distributing the square-free monomial among \(r\) labeled factors
+gives the formula. Continuity extends it to PSD matrices.
+We do not use unsigned principal minors to evaluate \(F\)
+on indefinite arguments.
+
+\begin{proof}[Proof of the derivative assertions]
+First take \(B\succ0\). Inserting a deleted diagonal index gives
+\(r\) color choices. An edge derivative requires \(x,y\) to
+have the same color. For such a coloring let \(a_\sigma,b_\sigma\)
+be its products after deleting \(x,y\), respectively.
+On their common block \(M\) the derivative is
+\(\det M\,\Re\tr(M^{-1}\delta M)\), since the real trace factor
+four cancels the fourth root. Use
+\[
+ |(M^{-1})_{xy}|^2\le(M^{-1})_{xx}(M^{-1})_{yy},
+ \qquad (\det M)(M^{-1})_{ii}=\det M_{-i}.
+\]
+The term is bounded in absolute value by
+\(2|q|\sqrt{a_\sigma b_\sigma}\). After deleting \(x\) there is
+exactly one reinsertion in the color of \(y\). Hence the sums
+of \(a_\sigma,b_\sigma\) are \(F_{-x},F_{-y}\).
+Cauchy--Schwarz and then \(B+\epsilon I\to B\) prove
+\eqref{eq:divisionfree}. This includes a zero deleted value,
+when the ratio could be \(0/0\), as at the two-by-two zero matrix.
+Equation \eqref{eq:derivatives} gives equality in the normalized
+bound. Positive diagonal scaling preserves the ratio, covering
+nonuniform rank-one examples with all coordinates nonzero.
+\end{proof}
+
+In particular, for every admissible \(S\),
+\begin{equation}\tag{3}\label{eq:direction}
+ \DF_B(S)\ge r(\alpha F_{-x}+\beta F_{-y})
+             -2|q|\sqrt{F_{-x}F_{-y}}\ge0 .
+\end{equation}
+The last step is arithmetic-geometric mean. The conclusion
+persists for finite sums and additional PSD terms by principal
+minor monotonicity. Thus no PSD zero in any dimension improves
+the threshold \(d^2\) by the first-order contradiction of
+\eqref{eq:zero} and \eqref{eq:lower} alone.
+
+\subsection{The single-edge quadratic term}
+For \(P\succeq0\) with \(F(P)=0\), exactly
+\begin{equation}\tag{4}\label{eq:quadratic}
+ F(P-hS)=-h\DF_P(S)
+ +h^2(r^2\alpha\beta-r|q|^2)F_{-xy}(P).
+\end{equation}
+To see this first replace \(P\) by \(P+\epsilon I\), retaining
+the constant term. Work for small \(h\) in the definite cone.
+The two diagonals admit \(r^2\) color insertions. In a common
+color, eliminate the remaining indices to a two-by-two Schur
+complement. Its quadratic edge term is \(-|q|^2\) times the
+deleted determinant, with \(r\) possible colors. There is no
+mixed diagonal-edge term or higher power. The polynomial identity
+extends to all \(h\), then to \(\epsilon=0\). At the threshold
+product the quadratic coefficient is nonpositive. Equation
+\eqref{eq:quadratic} makes no evaluation of \(V(P-hS)\).
+
+There is a related limit on using a higher comparison point in
+Lemma~\ref{lem:tangent}. For a sum \(S\) as in \eqref{eq:direction}
+let \(B=P+hT\), \(h>0\), with \(T,T+S\succeq0\). Then
+\[
+ F(B)-h\DF_B(T+S)\le F(B)-h\DF_B(T)\le F(P)=0 .
+\]
+The first inequality uses \eqref{eq:direction}. The second follows
+by convexity along \(T\) on the PSD cone, also clear from the
+nonnegative coefficients of each shifted principal determinant
+at a positive definite point. Approximate by \(T+\epsilon I\)
+if needed. Thus this secant lower bound cannot detect positivity
+even after first-order cancellation. The argument requires
+domination of both \(P\) and \(P-hS\).
+
+\subsection{Simultaneous second variation}
+Write \(J=J_{r+1}\). For one admissible increment,
+\(\DF_J(S)=r![r(\alpha+\beta)-2\Re q]\) by the real symmetry
+of the polynomial and \eqref{eq:derivatives}. In detail, global
+unit quaternion conjugation fixes \(J\) and averages the imaginary
+part of \(q\) to zero. Equality forces \(q\ge0\) real and
+\(\alpha=\beta=dq\). Thus a sum with zero first variation has
+the form
+\[
+ S=\sum_{i<j}w_{ij}S_{ij},\qquad
+ S_{ij}=d(E_i+E_j)+Q_{ij}(1),\qquad
+ b_i=\sum_{j\ne i}w_{ij},
+\]
+where \(w_{ij}=w_{ji}\ge0\). An extra PSD term \(H\) with zero
+first variation can be absorbed here. Indeed
+\(\DF_J(H)=r!((r+1)\tr H-\one^*H\one)\), so such \(H\)
+has range in the span of \(\one\), and \(\sum_{i<j}S_{ij}=J\).
+
+\begin{proposition}\label{prop:hessian}
+For these weights,
+\begin{equation}\tag{5}\label{eq:hessian}
+ \Dtwo_J(S,S)=r\,r!\left(d\sum_i b_i^2
+                         -2\sum_{i<j}w_{ij}^2\right)\le0 .
+\end{equation}
+Equality holds exactly for constant edge weights.
+\end{proposition}
+\begin{proof}
+Represent \(H\mapsto\Dtwo_J(H,S_{ij})\) by \(T_{ij}\) in the
+real trace pairing. Applying \eqref{eq:direction} at \(J+t[p]\)
+and differentiating from the right at zero gives \(T_{ij}\succeq0\).
+Homogeneity gives \(\one^*T_{ij}\one=0\), hence \(T_{ij}\one=0\).
+Each endpoint diagonal is \(dr^2F_{-ij}(J)=r\,r!\) by diagonal
+differentiation. At \(k\ne i,j\) the diagonal is
+\(r\DF_{J_r}(S_{ij})=0\). Indeed \(F(J_r)=r!\) and each diagonal
+derivative there is \(r\,r!\), so Euler's identity gives real
+edge derivative \(-2r!\). Zero diagonal entries of a PSD matrix
+force zero rows. Thus \(T_{ij}=r\,r![e_i-e_j]\). Pairing with
+\(S\) and summing gives
+\[
+ r\,r!\sum_{i<j}w_{ij}\{d(b_i+b_j)-2w_{ij}\},
+\]
+as asserted. Now \(b_i^2\le r\sum_{j\ne i}w_{ij}^2\), with
+equality exactly for equal weights around \(i\). Connectivity
+forces a common weight, in which case \(S\) is a multiple of \(J\)
+and small backward steps remain PSD zeros.
+\end{proof}
+
+\subsection{Two endpoint tests}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:E}]
+If \(A\succeq0\), the segment from \(A\) to \(P\) stays PSD.
+Integrating \eqref{eq:direction} gives \(0\le F(A)\le F(P)=0\).
+
+Suppose \(A\) is a forest whose contraction by \(d\) is positive
+definite. Subtract a small \(\epsilon I\) from that contraction
+preserving definiteness. In leaf elimination assign the positive
+pivot \(b\) at the leaf and \(d^2|q|^2/b\) at its parent to
+the original edge \(q\). The remaining diagonals are exactly
+those of the next Schur complement. Restoring the unscaled edge
+in each assigned pair gives admissible increments. The root
+pivots are positive. Hence \(A\), and therefore \(P\), is a
+strictly positive diagonal plus admissible increments and a PSD
+term. The segment from that diagonal to \(P\) is PSD. Integrating
+\eqref{eq:direction} forces \(F(P)>0\), a contradiction.
+
+By \eqref{eq:forest}, a positive forest volume supplies a
+positive definite sample in the product of supports. Decreasing
+its costs to \(d^2|q|^2\) preserves definiteness by the pivot
+recursion. This proves the conditional conclusion. Every step
+of \eqref{eq:zero} and every legal step of \eqref{eq:iteration}
+with cost in its support subtracts an admissible increment.
+This holds pathwise, hence almost surely for finitely many
+measurable choices. The deterministic argument uses no
+measurability or positivity of intermediate matrices.
+\end{proof}
+
+These tests leave indefinite cyclic endpoints and general
+mixed second variations at higher rank untreated.
+
+\subsection{Testing positive targets}\label{sec:tests}
+For a zero target the full expectation in \eqref{eq:split}
+vanishes exactly when the value at the lower support endpoint
+vanishes, by continuity, nonnegativity and diagonal monotonicity.
+We record why two natural positive-target tests still miss the
+rank-two contradiction.
+
+Return to the triangle of Section~\ref{sec:triangle}, with \(u\ge0\).
+PSD evaluation gives \(W_3(P+uE_x)=u/2\). Take \(s=1/2\),
+\(0<h<1/2\), \(Y=1-h/2\). Then \eqref{eq:split} gives
+\begin{equation}\tag{6}\label{eq:target}
+ \EE W_3(A(1+u-2hZ_\theta))\le Yu/2 .
+\end{equation}
+Here \(L(X)=(1-h)(X-1)/2+h(1-2h)/4\).
+Since \(L(1-h)=-h/4\) and \(Y>1-h\), positivity of \(L\)
+ensures the required positive definite base. Consequently
+\begin{equation}\tag{7}\label{eq:weaktest}
+ \EE\left[\tfrac{1-h}2u-\tfrac{h^2}4
+           -h(1-h)(Z_\theta-1/4)\right]_+\le Yu/2 .
+\end{equation}
+Each sample is already at most \((1-h)u/2\).
+Thus this consequence adds no restriction to the gap.
+
+Next test the excluded endpoint law hypothetically at real phase
+one on \(J_3+uE_z\). Remove the whole \(xy\) edge with
+\(\tau=1/2\). Cost one kills the branch. Otherwise the two leaves
+have diagonal \(1/2\) and the normalized forest sample is
+\((1+u-2Z'-2Z'')_+/4\) with independent remaining costs.
+Including the factor two in \eqref{eq:iteration} gives
+\[
+ \frac13\left[\frac49u+\frac49(u-3/2)_+
+                     +\frac19(u-3)_+\right]\le u/2 ,
+\]
+which holds since the left side is at most \(u/3\).
+
+Finally use \(h=1/8,\ s=2/5,\ u=hm/s=5/64\) under the same
+hypothetical marginal at \(\theta\). The random old diagonal
+is \(1\) or \(49/64\) with probabilities \(2/3,1/3\).
+The latter lies below \(X_0=59/64\), so \eqref{eq:split}
+gives \(W_3(A(1))\le3Yu/4=57/1024\).
+In contrast, (8.45) gives the upper bound
+\((2/3)(5/64)(7/15)=7/288<19/640\), using only a chord for
+the real phase. This identifies the extra information used
+in Theorem~\ref{thm:C}.
+
+\section{Unconditional matrix models and obstructions}\label{sec:models}
+
+Throughout this section \(r\ge2\) is any integer. No arithmetic
+system is assumed. For independent identically distributed real
+unit vectors \(u_i\in\R^r\), set
+\begin{equation}\tag{M}\label{eq:model}
+ A(D)_{ij}=D_{ij}\langle u_i,u_j\rangle,\qquad
+ \vol(D)=r^n\EE\pdet(A(D)).
+\end{equation}
+Use the appropriate power of \(r\) for each dimension, and use
+\(\mathcal R_t,\mathcal R\) for the probe losses defined as in
+Section~\ref{sec:inputs} with \(\vol\).
+
+\begin{theorem}[Partial separation and impossibility]\label{thm:F}
+Consider the uniform law on the standard basis and the uniform
+law on the \(r+1\) unit vertices of a regular centered simplex.
+Both models satisfy the zero-background matrix variation rules,
+the finite probe limit and order properties (8.3), the estimates
+and identities (8.4)--(8.6), the centered versions of (8.32),
+(8.44), (8.45), the repeated-pivot and probe formulas
+(8.49)--(8.51) in their stated ranges, and
+\eqref{eq:forest}--\eqref{eq:cut}. Yet their single-edge laws are,
+respectively,
+\[
+ (1-d)\delta_0+d\delta_1,\qquad
+ \frac r{r+1}\delta_{d^2}+\frac1{r+1}\delta_1 .
+\]
+For every i.i.d.\ law with support spanning \(\R^r\), including
+continuous laws, \eqref{eq:model} fails the centered mean width
+comparison (8.26).
+\end{theorem}
+
+We prove the numerical assertions in turn. Their labels indicate
+the formulas being tested in \cite{BSD}. They impose no conditions
+on prelimit wave sequences such as those at lines 44694--44699.
+
+\subsection{Compression and variation}
+Both finite laws have second moment \(\EE u_i u_i^t=I_r/r\)
+and are invariant under a transitive orthogonal action on their
+support. For the simplex take
+\(\sqrt{(r+1)/r}(e_i-\one/(r+1))\) in \(\one^\perp\subset\R^{r+1}\).
+Summing the outer products gives the asserted moment. Distinct
+vertices have inner product \(-1/r\). Squaring the inner product
+of two draws gives the single-edge cost for a unit edge by Schur
+elimination. The coincidence probabilities are \(1/r\) and
+\(1/(r+1)\), giving the two laws.
+
+The map \(A\) compresses \(D\otimes I_r\) by the isometry \(P\)
+sending the \(i\)-th coordinate into block \(i\) along \(u_i\).
+It preserves diagonals and PSD order. Positive diagonal scaling,
+permutation invariance in law, block factorization, diagonal
+values and vanishing follow immediately. Successive pivots give
+the product bound. Along a bounded segment the positive definite
+part is an interval. On it the determinant has bounded derivative
+by the principal cofactor bound, and at a singular endpoint it
+vanishes. This gives local Lipschitz continuity after zero extension.
+At a fixed vertex, if the deleted block fails to be positive
+definite the sample vanishes identically. Otherwise Schur
+elimination gives a positive-part affine function times the
+deleted determinant. In effective width this gives convexity
+and the deletion secant bound.
+
+\subsection{Probes, order and differentiation}
+Fix a base sample \(A=A(D)\succ0\), a probe column \(p\) and
+its independent vector \(u\). Put \(B_{i\alpha}=p_i u_{i\alpha}\)
+and \(c=(Bu)^*A^{-1}Bu\). After removing the factor \(r^n\),
+the augmented value and the loss are respectively
+\begin{equation}\tag{N}\label{eq:sample}
+ (\det A)(T-rc)_+,\qquad (\det A)\min(T,rc).
+\end{equation}
+Both are zero for a base failing positive definiteness.
+For fixed \(Bu\ne0\), rotate it to the first coordinate.
+Then \((\det A)c\) is its squared norm times a principal
+cofactor, increasing in PSD order. For \(Bu=0\) it is zero.
+Thus the loss, the minimum of two increasing quantities, is
+increasing in the base and in \(T\). Moreover
+\[
+ r\EE_u c=\Re\tr(A^{-1}BB^*),\qquad BB^*=A([p]).
+\]
+This proves the finite limit and left derivative identity (8.3).
+At other base samples a backward PSD step stays outside positive
+definiteness and the left derivative is zero.
+
+Decomposition into rank-one directions gives a linear,
+nonnegative, order-preserving left derivative on PSD directions.
+It is lower semicontinuous by continuity on the open definite
+region and nonnegativity elsewhere with zero boundary value.
+Along a PSD direction the determinant on the definite interval
+is locally a positive constant times a product of factors
+\(1+t\lambda_i\) with \(\lambda_i\ge0\), after recentering.
+The slope only jumps upwards on entry, proving convexity.
+Along the identity there are only finitely many sample boundaries.
+If the two-sided derivative exists, no sample can have a positive
+jump. Every singular PSD sample then has nullity at least two
+and contributes \(O(\|H\|_{\op}^2)\) under a small perturbation
+\(H\), by the eigenvalue bound on its small eigenvalues.
+Indefinite samples remain zero locally. This proves the
+differentiability criterion of (8.3).
+
+\subsection{Uniform estimates for a probe}
+For \(p\) supported on \(S\), \(T\ge2\), (8.4) reads
+\[
+ \begin{aligned}
+ \mathcal R(D,p)&\ll\vol(D_{-S}),\\
+ \mathcal R(D-r^{-1}T^{-1/4}I_S,p)
+ &\le\mathcal R_T(D,p)+O(\vol(D_{-S})/\log T).
+ \end{aligned}
+\]
+Indeed \(c\le |S|\sum_{i\in S}|p_i|^2(A^{-1})_{ii}\) by the
+squared norm inequality in the inverse metric. Multiply by
+\(\det A\) and use the deletion bound successively on the
+remaining indices of \(S\). Constants depend only on \(r,|S|\)
+and upper bounds on \(k_i,|p_i|\) there.
+If \(A-\delta I_S\succ0\), \(\delta=T^{-1/4}/r\), then
+\[
+ c=\sup_z(2\Re z^*Bu-z^*Az)\le\|p\|^2/\delta .
+\]
+For large \(T\) the original loss is untruncated and hence
+dominates the shifted limiting loss by order. A shifted sample
+outside the definite cone contributes zero. Bounded \(T\ge2\)
+is covered by the first estimate.
+
+For (8.51) at \cite[lines 48001--48019]{BSD}, take \(h=T^{-1/8}\)
+and \(L=A^{-1/2}B\). Use the \emph{quaternionic operator norm}
+\(\|L\|_{\op}=\sup_{\|z\|=1,\ z\in\HH^r}\|Lz\|\).
+For sufficiently large \(T\) we obtain uniformly in dimension
+\[
+ \mathcal R_T(D,p)\ge
+ \frac{\vol(D)-\vol(D-h[p])}{h}.
+\]
+If \(\|L\|_{\op}^2\le1/h\), then \(rc\le r/h\le T\).
+The backward determinant contains the factor \(\det(I-hLL^*)\)
+and \(1-\det(I-hLL^*)\le h\Re\tr(LL^*)\) by multiplying the
+eigenvalue factors in \([0,1]\), including zero.
+This proves the estimate after averaging over \(u\).
+Otherwise shrink \(L\) proportionally to norm \(1/\sqrt h\).
+This decreases the loss samplewise, and the shrunk average is
+at least \((\det A)/h\) by the trace bound from below by the
+largest eigenvalue. That already bounds the full backward
+secant. A nondefinite base has zero backward secant.
+
+\subsection{PSD evaluation and repeated pivots}
+On a positive definite augmentation all compressions are positive
+definite. Thus \eqref{eq:sample} has no truncation, and
+\(\vol(D[p,T])=T\vol(D)-\mathrm D\vol_D([p])\).
+Starting with the empty matrix, induction on the definite open
+sets identifies this recursion with (8.46). Continuity extends
+\(\vol=F\) to the PSD cone, proving (8.5).
+
+For (8.49)--(8.50) at \cite[lines 47859--47874]{BSD}, append
+\(r\) indices, take \(p\) equal to one on those indices and
+arbitrary on the old ones, and set
+\(X=\diag(D,0_r)+u[p]\), now with scalar \(u>0\).
+Let \(U\) have the new real vectors as rows. The repeated block
+is \(uUU^t\). Singular \(U\) gives zero contribution. Otherwise
+\(U^t(UU^t)^{-1}U=I\), so elimination subtracts exactly the
+added compression on the old indices, leaving \(A(D)\).
+Expanding \((\det U)^2\) in permutations, independence of the
+rows and their second moments kill all cross terms, giving
+\(\EE(\det U)^2=r!/r^r\). Restoring the dimension factor gives
+\[
+ \vol(X)=r!u^r\vol(D),\qquad
+ \vol(X[p,t])=(t-r/u)_+\,\vol(X).
+\]
+Indeed elimination of the repeated block decouples the probe
+from the old block and leaves probe diagonal \(t/r-1/u\).
+The remaining effective width is \(t-r/u\). The linear version
+(8.50) holds in its stated range \(t>r/u\).
+
+\subsection{The expanding block}
+We prove (8.6) at \cite[lines 44721--44747]{BSD}, including
+uniformity. For \(C_0\succ0\) of fixed size \(k\), let \(U\)
+be a quaternionic isometry with disjoint column supports and
+\(\max_{ji}|U_{ji}|\to0\). We claim
+\[
+ \vol\begin{pmatrix}
+ D&BU^*\\ UB^*&I/r+U(C_0-I)U^*
+ \end{pmatrix}
+ \longrightarrow \det(C_0)^r\vol(D-BC_0^{-1}B^*).
+\]
+The absolute error tends to zero uniformly when \(C_0\) stays
+in a compact positive definite set and
+\(\|B\|_{\rm F}\) (Frobenius norm) and
+\(M(D)=\exp\sum_i(rD_{ii}-1)\) stay bounded, even for varying
+base size \(n\).
+
+Let \(v_j\) denote the new independent vectors and put
+\[
+ W_{j,i\alpha}=U_{ji}v_{j\alpha},\qquad
+ C=C_0\otimes I_r,\qquad B_*=P^*(B\otimes I_r).
+\]
+Real coordinates commute with the quaternionic coefficients.
+The compressed lower block and cross block are
+\(L=I/r+W(C-I)W^*\) and \(B_*W^*\).
+The matrix \(G=rW^*W\) is block diagonal, with blocks
+\(r\sum_j|U_{ji}|^2v_jv_j^t\) of expectation \(I_r\).
+Independence gives
+\[
+ \EE\|G-I\|_{\rm F}^2\le r^2\sum_{ji}|U_{ji}|^4
+ \le r^2 k\max_{ji}|U_{ji}|^2\longrightarrow0 .
+\]
+Near \(G=I\), the map \(\sqrt r\,WG^{-1/2}\) is isometric.
+In its image \(rL\) acts as
+\(K=I+G^{1/2}(C-I)G^{1/2}\) and on the complement as identity.
+Thus \(L\succ0\) there and, uniformly in probability,
+\[
+ \begin{aligned}
+ \det(rL)&=\det K\longrightarrow\det(C_0)^r,\\
+ W^*L^{-1}W&=G^{1/2}K^{-1}G^{1/2}\longrightarrow C^{-1}.
+ \end{aligned}
+\]
+The limiting Schur complement is \(A(D-BC_0^{-1}B^*)\).
+
+For domination, whenever \(L\succ0\),
+\(\det(rL)\le\exp(\Re\tr((C-I)G))\), uniformly bounded since
+each block of \(G\) has trace \(r\). The Schur complement is
+at most \(A(D)\), so its truncated determinant times \(r^n\)
+is bounded by \(M(D)\) using \(s\le e^{s-1}\) for \(s>0\).
+Otherwise the sample vanishes. This handles the bad event.
+On the good event an operator error \(\epsilon\) in the inverse
+sandwich bounds the complement error between \(\pm\epsilon H\),
+where \(H=B_*B_*^*\) and
+\(\Re\tr H\le\|B\|_{\rm F}^2\) by summing squared row norms.
+Along \(H\) through the limiting complement, the normalized
+truncated determinant on \([-1/2,1/2]\) has secant slopes at
+most \(2M(D)\exp(r\Re\tr H)\), by convexity, nonnegativity
+and the bound at parameter one. This controls the difference
+even at a singular limiting complement. Taking expectations
+proves the uniform assertion.
+
+\subsection{Three finite differences}
+For (8.32) use the centered form at
+\cite[lines 46657--46680, 47682--47687]{BSD}.
+Let \(\Delta\) increase \(k_x\) by \(s>0\), with other data fixed.
+For \(0<t<T\),
+\[
+ \Delta\vol(D[p,T])\le (T-t)\Delta\vol(D)
+                    +s\vol(D_{-x}[p_{-x},t]).
+\]
+Differentiate almost everywhere in that width. On a positive
+definite large-probe sample the base is positive definite and
+both derivatives are the respective deleted sample values.
+The deleted augmented value increases from \(t\) to \(T\) by
+at most \(T-t\) times the deleted base value. Elsewhere the
+left derivative is zero almost everywhere. Integrate and average.
+
+For two probes of widths \(t,u\ge0\) without a mutual edge,
+write subscripts for the probes present. Then (8.44) at
+\cite[lines 47403--47410]{BSD} becomes
+\[
+ \vol_{12}\ge u\vol_1+t\vol_2-tu\vol .
+\]
+On a positive definite base let the original probe diagonals
+be \(a_0,b_0\), reduced to \(a,b\) with cross term \(z\).
+Cauchy--Schwarz gives \(|z|^2\le(a_0-a)(b_0-b)\).
+If \(a,b>0\), the truncated determinant is at least
+\(ab-|z|^2\ge b_0 a+a_0 b-a_0 b_0\). Otherwise
+\(b_0 a_++a_0 b_+-a_0 b_0\le0\).
+Restore the base factor and powers of \(r\). All terms vanish
+on a base failing positive definiteness.
+
+For (8.45) in Section~\ref{sec:proofinputs}, the sample derivative
+in \(k_x\) of the three-point volume is bounded almost everywhere
+by the normalized \(yz\) sample times the indicator of positive
+definiteness on \(xy\). Conditional on \(u_y\) these factors are
+independent. Orthogonal transitivity makes both conditional means
+constant. The expected indicator is the two-point base derivative
+divided by \(k_y>0\), by the single-pivot formula. Integrating
+gives (8.45) with all three edges allowed.
+
+\subsection{Graphs and the extent of separation}
+On a forest condition successively on the parent vectors.
+The squared inner product on each leaf edge has a fixed conditional
+law by transitivity, giving independence by induction. Real edge
+signs are removed recursively by diagonal signs. This proves
+\eqref{eq:forest} for the models. Given the cut-vertex vector,
+the compressed branch matrices are independent and their
+conditional laws are constant by the same orthogonal symmetry.
+Weight each branch Schur cost by \(r^{n_j}\) times the positive
+definite deleted determinant, where \(n_j\) counts vertices off
+the cut vertex, and give all other samples zero weight. This
+measure is exactly the second derivative of the branch volume
+divided by \(r\). Costs add and weights multiply under elimination,
+proving \eqref{eq:cut}.
+
+For a fixed cut vertex these finite measures admit a numerical
+capacity interpretation. On the power set of positive-weight
+atoms take rank to be total weight and degree to be minus the
+weighted cost sum. Both are modular. Maximizing degree plus
+width times rank selects the positive contributions atom by
+atom, as in (8.10). A penalty for rank outside a target subtracts
+its rate on the excluded atoms. On products, weights multiply
+and costs add, so a cylindrical penalty gives the integral in
+\cite[(8.22), lines 45970--45996]{BSD} by finite summation.
+This supplies no common arithmetic diagonal cuts, wave translations
+or identifications between different integration vertices.
+
+\subsection{Failure of the mean width comparison}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:F}]
+The centered form of \cite[(8.26), lines 46414--46423]{BSD}
+is the following requirement on a candidate \(V\) for \(b=D_{yy}>0\)
+and \(\tau>0\).
+\begin{equation}\tag{P}\label{eq:mean}
+ \frac{V(D+\tau E_y+Q_{xy}(q))}{b+\tau}
+ \ge\frac1b V(D-d|q|^2 E_x/\tau).
+\end{equation}
+It also follows from \eqref{eq:split} by convexity and the mean.
+We test it directly on \(\vol\), without assuming isotropy,
+transitivity or finite support.
+
+Put \(J=J_{r+1}\), \(c=1/\sqrt r<1\), \(0<h<1/c\), and take
+\(q=h,\ \tau=ch,\ D=J-chE_y-Q_{xy}(h)\), so \(b=1-ch>0\).
+The target \(A(J)\) is the Gram matrix of \(r+1\) real vectors
+in dimension \(r\), always singular. Since \(dh^2/(ch)=ch\),
+\eqref{eq:mean} would force
+\[
+ \vol\big(J-hQ_{xy}(1)-ch(E_x+E_y)\big)=0 .
+\]
+Choose linearly independent support vectors \(v_1,\ldots,v_r\).
+Assign \(v_1\) at both \(x,y\) and \(v_2,\ldots,v_r\) elsewhere.
+The Gram matrix has just one null direction \(e_x-e_y\).
+The compressed perturbation acts there by \(h(1-c)>0\)
+and preserves the orthogonal complement. On that complement
+its norm is at most \(h(1+c)\). Taking \(h\) smaller than
+the least positive Gram eigenvalue divided by \(1+c\) makes
+the perturbed matrix positive definite. With this \(h\) fixed,
+an open product neighborhood still gives positive definiteness.
+Independence and the support condition give positive probability
+even for atomless laws. This contradicts the forced zero.
+\end{proof}
+
+\section{Scope and open questions}\label{sec:open}
+Theorem~\ref{thm:F} excludes a specified joint representation.
+Theorem~\ref{thm:C} goes further at \(r=2\), excluding the
+endpoint marginal in every realization satisfying the arithmetic
+inputs, separately for each fixed phase. Neither argument
+establishes the strict support improvement \(m(\theta)>1/r^2\)
+for \(r\ge2\). At rank two, equality of the support endpoint
+would require absence of an atom at one.
+
+For \(r\ge2\), strict positivity of \(f_{r,\theta}(1/r)\),
+the optimal critical upper bound, and uniqueness of the slope
+law across systems remain open. The mean implies concentration
+if \(m(\theta)=1/r\), while positivity at any smaller argument
+rules it out. We have neither constructed two systems satisfying
+all arithmetic compatibilities with distinct laws nor proved
+that those compatibilities determine the law.
+
+\section*{AI assistance disclosure}
+The public byline records project credits. omoriray directed the
+project with AI assistance from OpenAI and Gemini. OpenAI Codex
+prepared the standalone text from the two research drafts and
+the internal adversarial review and synchronized the editions.
+Internal review and source checks do not constitute independent
+peer review or formal verification. Human authors must verify
+the mathematics, references and attribution and assume
+responsibility for any journal submission.
+
+\begin{thebibliography}{BSD}
+\bibitem[BSD]{BSD}
+OpenAI, \emph{On the Birch and Swinnerton-Dyer Conjecture for
+elliptic curves over \(\mathbb Q\)}, preprint, December 19, 2026.
+Source \href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/build/main.tex}{\texttt{build/main.tex}}, 62,370 lines. SHA-256 digest
+\begin{flushleft}\small\ttfamily
+AA26EC0068ED70E5C10946955C071B14\\
+E724C1193859699F76F7AA595C60E756
+\end{flushleft}
+
+\bibitem[RH]{RH}
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over
+\(\mathbb Q\) and their symmetric powers}, preprint, December 19, 2026.
+Source \href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex}{\texttt{build/main.tex}}, 47,907 lines. SHA-256 digest
+\begin{flushleft}\small\ttfamily
+54F32184EB39B15C5A567D847C6425FC\\
+6E8799BA484889BAF247D7A4FD237830
+\end{flushleft}
+\end{thebibliography}
+\end{document}

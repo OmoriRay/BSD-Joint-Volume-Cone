@@ -1,0 +1,31 @@
+{
+  "title": "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-24",
+  "creators": [
+    {
+      "name": "OpenAI"
+    },
+    {
+      "name": "Gemini"
+    },
+    {
+      "name": "omoriray"
+    }
+  ],
+  "description": "Conditional on the stated theorems and proof inequalities in two December 19, 2026 OpenAI preprints, the zero-background arithmetic joint volume has a single-edge slope law supported in [1/r^2,1] for each fixed unit quaternion phase. At rank two the critical volume is at most 391/602. We derive exact forest and cut-vertex formulas and identify first-order and finite-step barriers. Unconditional matrix examples separate a subset of the numerical properties. Every spanning i.i.d. real-vector compression fails the mean width comparison for r >= 2. The byline records project credits for OpenAI, Gemini, and omoriray. The project used AI assistance in research and manuscript preparation. The upstream preprints are assumed, without independent certification.",
+  "keywords": [
+    "joint volume",
+    "elliptic curves",
+    "slope measures",
+    "quaternionic Hermitian matrices",
+    "positive semidefinite cone",
+    "forests",
+    "MSC 2020 11G40",
+    "MSC 2020 14G10",
+    "MSC 2020 15B48",
+    "MSC 2020 05C05"
+  ]
+}
