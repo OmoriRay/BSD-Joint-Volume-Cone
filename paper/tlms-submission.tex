@@ -1,7 +1,7 @@
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{microtype,booktabs}
-\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions},
   pdfauthor={[Human Author(s)]}}
 \setlength{\emergencystretch}{2em}
@@ -32,7 +32,7 @@
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 24, 2026 (v1.0.0)}
+\date{December 24, 2026 (v2.0.0)}
 \subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
 \keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
 slope measures, positive semidefinite cone, forests}
@@ -44,9 +44,11 @@ undetermined. Assuming the arithmetic inputs specified below, we
 represent the single-edge volume by a probability law of mean \(1/r\),
 where \(r\) is the positive analytic rank. Transferring a zero from
 a complete graph gives a support gap of \(1/r^2\) for every fixed
-unit quaternion phase, including in the CM case. At rank two a
-triangle comparison lowers the critical upper bound from \(2/3\)
-to \(391/602\). We compute forest volumes by independent edge
+unit quaternion phase, including in the CM case. A finite probe comparison improves
+the critical bound in every rank at least two. Weakening two
+triangle edges gives a strict rank-two bound of \(0.556239149\).
+We separate the scalar test optima from arithmetic realizability.
+We compute forest volumes by independent edge
 contractions and prove a convolution formula at cut vertices.
 We determine the exact limit of the first-order argument and give
 two obstructions to finite sequences of edge splittings.
@@ -62,7 +64,7 @@ volume are conditional on the theorems and proof inequalities of
 \cite{BSD,RH} specified in Section~\ref{sec:inputs}. The polynomial
 and matrix assertions of Theorem E and all of Theorem F are
 unconditional. We assume no identification of the laws for
-different phases.
+different phases beyond the symmetries proved below.
 
 \tableofcontents
 
@@ -93,7 +95,9 @@ Theorem~\ref{thm:D} gives exact reductions on graphs.
 Theorems~\ref{thm:E} and~\ref{thm:F} address two different questions.
 How far can the support argument go using only PSD derivatives
 and forest tests? Which of the numerical laws can a random
-compression reproduce?
+compression reproduce? Section~\ref{sec:blocks} strengthens the
+bounds of Theorems B and C. Section~\ref{sec:scalar} isolates
+the information supplied by the scalar inequalities alone.
 
 \subsection{Notation}
 We work over the real quaternions, acting on columns on the left.
@@ -599,6 +603,528 @@ at one, the mean gives \(p<1\) and
 \(m\ge1/[4(1-p)]>1/4\).
 \end{proof}
 
+\section{Finite probe blocks and critical bounds}\label{sec:blocks}
+
+We continue under Section~\ref{sec:inputs}, including the cited
+finite-stage rules below. First, if deleting one vertex leaves
+\(B\succeq0\), then \(V(B[p,T])\ge F(B[p,T])\) for \(T\ge0\).
+Indeed, for \(B_\epsilon=B+\epsilon I\), a short step along
+\(-[p]\) stays positive definite. Thus \(R_T\le R\) gives the lower
+bound \(TF(B_\epsilon)-\DF_{B_\epsilon}([p])\). Combine terms by
+(8.46) before passing to the limit by continuity
+\cite[lines 44711--44719, 47639--47655]{BSD}. This avoids
+differentiating at a singular point.
+
+\begin{proposition}[Finite probe comparison]\label{prop:block}
+On \(x,y,S\) allow all edges, with \(S\) any finite block.
+Increase only \(k_x\) between positive values, keeping all other
+effective widths positive and fixed, also under deletion. Then
+\[
+ \Delta V_{xyS}\le\frac{\Delta V_{xy}}{k_y}V_{yS},\qquad
+ \Delta W_{xyS}\le\frac{\Delta W_{xy}}{a_y}W_{yS}.
+\]
+\end{proposition}
+\begin{proof}
+The empty block gives equality. Order vertices \(y,x,S\), with
+one forward wave per edge. Fix one centering term. Integrate at
+\(y\) by (8.17), with actual width \(b=w_y\), dividing degrees
+by the frequency \(R_0\). Write \(T_x,T=\bigotimes_{j\in S}T_j\)
+for the neutral factors, \(A\) for the outgoing kernel at \(x\),
+and \(B'\) for the intersection of outgoing kernels on \(S\)
+with its internal conditions. Impose the \(xj\) diagonals on
+\(A\otimes B'\) to obtain \(C\).
+
+Choose regular inner profiles \(Q_j\Subset P_{xj}\), then finitely
+many disjoint thin regular translates on \(x\) of total mass just
+below the desired step, as in \cite[lines 47543--47561]{BSD}.
+For each slice let \(U\) be its kernel and \(N_j\) the kernel of
+the corresponding center translate of \(Q_j\). For a missing edge
+use zero profile and \(N_j=T_j\). Put \(N=\bigotimes_jN_j\),
+write \(\widehat N_j\) for the cylinder in \(T\), and take
+\(\pi:T_x\to T_x/U\). Apply (10.17) on each edge with neutral
+spectators, right translating slice and inner profile together
+and multiplying both sides of (8.19) by the center frequency.
+A common thinness works for finitely many edges. Tensor exactness gives
+\[
+ (\pi\otimes1)C\subseteq
+ \bigcap_j((T_x/U)\otimes\widehat N_j)=(T_x/U)\otimes N .
+\]
+Only image inclusion is used. Internal edges shrink \(C\) and
+require no factorization of \(B'\). See
+\cite[lines 45921--45932]{BSD} and
+\cite[lines 45801--45805, 46053--46079, 46092--46105]{RH}.
+Use saturated intersections and saturated product-grid tensor and
+quotient representatives throughout. Generic containment in a
+saturated target gives integral factorization. Fixed kernels have
+finite degree by regularity, and so do finite intersections by
+(5.2) and nonpositive subcut degrees in neutral objects
+\cite[lines 31245--31266, 31288--31304, 46957--46964]{RH}.
+
+At each step replace \(A,C\) by their intersections with \(U\)
+(on the first factor), keeping \(B'\) fixed. Before replacement
+take a maximizer \(L\) for \(H(A\cap U,b)\), and set
+\(I=A/L,\ J=(A\cap U)/L\). Adding \(L\) to a maximizer on \(A\)
+preserves maximality by supermodularity, since the intersection
+scores at most \(L\). Hence
+\[
+ H(I,b)=H(A,b)-H(A\cap U,b),\qquad H(J,b)=0.
+\]
+Write \(d_0\) for unscaled degree and vertical bars for rank.
+The map \(I\to T_x/U\) has kernel \(J\), so
+\(H(I,0)\le d_0(T_x/U)/R_0\) by nonnegative quotient slopes.
+Project \(C\) to \(I\otimes T\), then its image to
+\(I\otimes(T/N)\). The kernels lie respectively in \(C\cap U\)
+and \(I\otimes(B'\cap N)\). Modulo \(N\) the first factor belongs
+to both \(A\) and \(U\) before dividing by \(L\), so the last
+image lies in \(J\otimes(T/N)\). Its capacity at \(b\) is at most
+\(|J|d_0(T/N)/R_0\) by \(H(J,b)=0\) and nonnegative quotient slopes.
+For \(B''=B'\cap N\), convexity on \([0,b]\), vanishing below
+zero and the rank bound give
+\[
+ H(B'',b+\lambda)\le (b+\lambda)_+H(B'',b)/b+|T|\lambda_+ .
+\]
+Integrate over the slopes of \(I\). The error is at most
+\(|T|H(I,0)\). Thus the two image inequalities give
+\[
+ H(C,b)-H(C\cap U,b)\le H(I,b)H(B'',b)/b+o(1)
+\]
+by \cite[lines 45022--45046, 45875--45886]{BSD} and
+\cite[(5.3), (10.40), lines 31254--31258, 46547--46551]{RH}.
+
+Sum over the fixed slices and centers, then let \(R_0\to\infty\)
+with only \(y\) active. No error is uniform in growing \(|T|\).
+The differences telescope on the full graph and on \(xy\).
+By (8.17) the remaining capacity gives the same \(yS\) volume
+for each center. In detail, with forward costs \(\nu_{ij},\mu_{ij}\),
+\(b=k_y+\nu_{yx}+\sum_j\nu_{yj}\). Holding actual widths fixed
+and charging \(\mu(Q_j)\) at \(j\) leaves effective widths
+\[
+ yS:\quad k_y+\nu_{yx},\quad k_j+\mu_{xj}-\mu(Q_j).
+\]
+Internal costs remain unchanged. Now approach full profile masses
+from within and the desired step from below. The \(xy\) widths are
+\(k_x^\pm+\sum_j\nu_{xj}\) and \(k_y+\sum_j\nu_{yj}\).
+Finally center, so all saved forward comasses vanish and
+\(b\to k_y\) \cite[lines 44492--44520, 45839--45847,
+46908--46915, 47606--47627]{BSD}. Divide by \(r^{|S|+2}\).
+\end{proof}
+
+\subsection{Matching phases}
+For the phase group \(G\), the law is constant on \(G\theta G\).
+Frequency-one right translation sends \(q\) to \(q\gamma\)
+preserving both costs and wave error. Kernel translation preserves
+the extremum in (10.19), hence the centered single-edge curve
+and its distributional second derivative
+\cite[lines 44330--44364]{BSD},
+\cite[lines 45995--46005, 46092--46098]{RH}.
+Endpoint exchange gives left invariance.
+
+We may factor \(\theta=\beta\alpha\) with both factors in this
+double coset. This is immediate for the full group. For CM,
+in \(\HH=\mathbb C+\mathbb C j\) the two circle angles act by
+their sum and difference, and \(j\) swaps component moduli.
+Reduce to \(c+sj\), \(c\ge s\ge0,\ c^2+s^2=1\).
+Take \(\alpha=ce^{i\phi}+sj,\ \beta=(c+sj)\bar\alpha\).
+The complex modulus of the latter ranges over
+\([2c^2-1,1]\) as \(|c^2e^{-i\phi}+s^2|\), so can equal \(c\),
+including the endpoints. Undo the reduction on the two outer
+sides. This uses no phase invariance of indefinite triangles.
+
+\begin{proposition}[All ranks]\label{prop:all}
+For every unit phase and \(r\ge2\), put \(m=m(\theta)\).
+Then \(m\PP(Z_\theta<1)\ge d^2\), excluding an upper atom
+when \(m=d^2\). With \(h=d^2/2\),
+\[
+ 0\le f_{r,\theta}(d)\le
+ (r-1)\frac{1-d-h(d-h)}{1-d^2-hd}<\frac{r(r-1)}{r+1}.
+\]
+\end{proposition}
+\begin{proof}
+Take \(P=[(1,\alpha,\theta,\ldots,\theta)^t]\) of order \(r+1\)
+with first vertices \(x,y,z\). Initially allow
+\(0<h<2d,\ hm<s<2d-h\), so \(X_0=1-hm/s>0\).
+Set \(A(X)=P+(X-1)E_x-hsE_y-Q_{xy}(h\alpha)\).
+The rank-one zero and \eqref{eq:zero} give \(V(A(X_0))=0\).
+At \(X=1\) deletion of \(y\) leaves a PSD block. The linear
+terms in \(F\) are \(2r!h-r\,r!hs\) by the rank-one calculation
+in Section~\ref{sec:gap}. The quadratic term is
+\(-rh^2 F_{-xy}(P)=-rh^2 r!\) by the single-edge expansion in
+Section~\ref{sec:barriers}. Thus with \(A_r=r!/r^r\),
+\[
+ W_{r+1}(A(1))\ge F(A(1))/r^{r+1}=A_r h(2d-s-h).
+\]
+Integrate at \(z\) in Proposition~\ref{prop:block}, leaving \(y\)
+in the probe block. The \(xz\) difference gives
+\begin{align*}
+ h(2d-s-h)&\le D_\theta(hm/s) B_r(hs),\\
+ D_\theta(t)&=1-d-g_\theta(1-t)=\EE\min(t,1-Z_\theta),\\
+ B_r(u)&=W_r(P_{-x}-uE_y)/A_r .
+\end{align*}
+Here \(B_r(0)=1\). The \(yz\) volume at \(u=1-m\) vanishes,
+and the secant bound propagates zero one vertex at a time.
+Thus \(B_r(u)\le(1-u/(1-m))_+\) on \([0,1]\).
+At rank two \(B_2(u)=2g_\theta(1-u)\). Separately choosing
+\(\alpha=\theta\) gives \(2g_1(1-u)\) and recovers
+\eqref{eq:triangle} without assuming \(1\in G\theta G\).
+
+Set \(s=d\), divide by \(h\) and let \(h\downarrow0\).
+Since \(D_\theta'(0+)=\PP(Z_\theta<1)\), the atom bound follows.
+Now take \(h=d^2/2\). Using \(B_r\le1\) and \(X_0\ge1-h>d\),
+the chord from \(m\) to \(X_0\) gives
+\[
+ f_{r,\theta}(d)\le r^2\frac{d-m}{1-(1+h/d)m}[1-d-h(d-h)] .
+\]
+The ratio decreases in \(m\) since \(d+h-1<0\). Substitute
+\(m=d^2\). Strict improvement reduces to \(h<d^2/(1+d)\).
+\end{proof}
+
+\subsection{Weakening two edges}
+\begin{proposition}[Rank two, all phases]\label{prop:two}
+Independently of Proposition~\ref{prop:block},
+\[
+ 0\le f_{2,\theta}(1/2)<M=\frac{556239149}{10^9}=0.556239149 .
+\]
+If \(m=1/4\), then \(f_{2,\theta}(1/2)\le2\sqrt5-4<0.472136\).
+\end{proposition}
+\begin{proof}
+For \(u,v,q,w\in(0,1)\) write
+\[
+ a=1-v,\quad S=(1-u)a,\quad
+ C_0=\frac{(1-q)^2}{u}+\frac{(1-w)^2}{v},\quad Y=1-mC_0 .
+\]
+Start at the rank-one zero on \(1,\alpha,\theta\) above.
+Apply \eqref{eq:zero} from \(y\) towards \(x,z\) successively
+with phases \(\bar\alpha,\beta\), reducing their original unit
+diagonals by \(u,v\). The charges at \(y\) sum to \(mC_0\).
+The resulting zero has diagonal \((1-u,Y,a)\) and entries
+\(q\alpha,w\beta,\theta\) at \(yx,zy,zx\). For \(Y>0\)
+raise \(x\) to \(1/a\). The final \(xz\) block is singular PSD.
+In \(F/8\) the diagonal product has coefficient one, each diagonal
+times the opposite squared modulus has coefficient \(-1/2\),
+and the real cycle has coefficient \(1/2\) by (8.46).
+Since \(\bar\theta\beta\alpha=1\), the singular-block bound
+and the original three-vertex (8.45) give, writing \(g=g_\theta\),
+\begin{equation}\tag{Q}\label{eq:twotest}
+ \tfrac12(Y-aq^2-w^2/a+qw)\le W_3
+ \le [1/2-g(S)]W_{yz}/a .
+\end{equation}
+Here \(W_{yz}=w^2g(aY/w^2)\). When \(aY\ge w^2\) this equals
+\(aY-w^2/2\), so
+\[
+ g(S)\le N/(D-2mC_0),\quad
+ N=aq^2+w^2/(2a)-qw,\quad D=2-w^2/a ,
+\]
+with denominator at least \(w^2/a>0\).
+
+For \(m\ge1/3\) the chord to one gives \(4g(1/2)\le1/2\).
+Otherwise take
+\[
+ 10^9(u,v,q,w)=(146457484,184757920,747318128,681238713).
+\]
+Then \(S=0.695843776112273280\) and \(a(1-C_0/3)>w^2\).
+The chord from \(m\) to \(S\) gives
+\[
+ 4g(1/2)\le\frac{4(1/2-m)N}{(S-m)(D-2mC_0)}<M .
+\]
+Indeed \(M(S-m)(D-2mC_0)-4(1/2-m)N\) has leading coefficient
+\(2MC_0>0\) and discriminant between \(-9.1\) and \(-9.0\)
+times \(10^{-10}\) by integer substitution (checked in
+\texttt{.github/check.mjs}).
+
+For \(m=1/4\) take \(q=1/\sqrt5,\ w=(3-\sqrt5)/2\),
+\(u=(1-q)/2,\ v=(1-w)/2\). Then \(S=1/2\),
+\(Y=(q+w)/2>w,\ a>w\). Substitution using \(5q^2=1\)
+and \(w^2=3w-1\) gives \(4N/(2Y-w^2/a)=2\sqrt5-4\).
+\end{proof}
+
+\section{Limits of the scalar tests}\label{sec:scalar}
+At rank two retain only a common marginal of mean \(1/2\)
+on \([1/4,1]\) with essential infimum \(m\). We optimize
+\(4g(1/2)\) without requiring arithmetic realization.
+Write \(D(t)=1/2-g(1-t)\) for \(t\ge0\).
+It is increasing in the weak sense, concave and 1-Lipschitz,
+starting at zero and first reaching \(1/2\) at \(1-m\).
+Conversely these properties suffice by taking
+\(\PP(1-Z>t)=D'_+(t)\) and placing the remaining mass at zero
+for \(1-Z\).
+
+\subsection{The one-edge maximum}
+By matching phases in the rank-two comparison above, set
+\(t=hm/s,\ u=hs\) to obtain
+\begin{equation}\tag{R}\label{eq:self}
+ D(t)(1-2D(u))\ge L_m(t,u)=\sqrt{tu/m}-(1+t/m)u .
+\end{equation}
+Test \(0<t<1,\ u\ge0\). For positive right side the inverse
+\(h=\sqrt{tu/m},\ s=\sqrt{mu/t}\) meets the stated restrictions.
+The literal \eqref{eq:triangle} uses the real phase in the second
+factor and is already self-consistent for that phase.
+
+\begin{proposition}\label{prop:fixed}
+On \(I=[0,1/8]\) set
+\[
+ (TF)(t)=\max_{u\in I}\frac{2\sqrt{tu}-(1+4t)u}{1-2F(u)},
+ \qquad F_*=\lim_n T^n\mathrm{id}.
+\]
+The maximum under \eqref{eq:self} is
+\[
+ c_*=\min_{t\in I}\frac{1/2-F_*(t)}{3/4-t},
+ \qquad 0.646849384240\le c_*<0.646849384270 .
+\]
+\end{proposition}
+\begin{proof}
+On continuous \(0\le F(t)\le t\), the same bounds hold for \(TF\)
+since \(t(1-2u)-L_{1/4}(t,u)=(\sqrt t-\sqrt u)^2+2tu\).
+Restricting to nonnegative numerators shows monotonicity and,
+by comparing denominators, a sup norm contraction factor at most
+\(2(1/8)/(1-2/8)=1/3\). Iteration from zero or the identity
+therefore gives the unique fixed point.
+
+Suppose also that \(F\) is nondecreasing, concave and 1-Lipschitz.
+For \(t>0\) put \(p=TF(t)>0\). The maximizer maximizes
+\(L_{1/4}(t,u)+2pF(u)\) with value \(p\). Strict concavity,
+infinite initial slope and left slope at most \(-4t+2p<0\)
+at \(t\) give uniqueness and \(0<u<t\). Choose an upper support
+\(A+Bv\) at \(u\) by the one-sided slope conditions, so
+\[
+ \sqrt{t/u}=1+4t-2pB,\quad
+ 0\le B\le1,\quad 0\le A\le1/8,\quad
+ u\le t/(1+2t)^2\le2/25 .
+\]
+Compactness and uniqueness imply continuous dependence on \(t\).
+Bounding difference quotients by the old and new maximizers yields
+\(b=(TF)'(t)=(\sqrt{u/t}-4u)/(1-2F(u))\in(0,4/3]\),
+one-sided at the endpoint. Put \(\ell(x)=p+b(x-t)\). Then
+for all \(x,v\ge0\),
+\begin{equation}\tag{S}\label{eq:support}
+ \ell(x)(1-2A-2Bv)\ge 2\sqrt{xv}-(1+4x)v .
+\end{equation}
+Indeed \(H(x)=1+4x-2B\ell(x)\) has positive slope and
+\(H(0)\ge1-2p>0\). Completing the square in \(\sqrt v\)
+reduces the claim to \((1-2A)\ell(x)H(x)-x\ge0\).
+This upward quadratic vanishes at \(t\) since
+\(H(t)=\sqrt{t/u}\) and \((1-2A)p=\sqrt{tu}\).
+Its derivative there is
+\((1-2A)[bH(t)+p(4-2Bb)]-1=0\).
+Taking \(v=0\) gives \(\ell\ge0\), hence \(\ell\) supports
+\(TF\) from above on \(I\). Thus \(TF\) is concave, increasing
+and 1-Lipschitz by \(TF(t)\le t\). Uniform convergence transfers
+these properties to \(F_*\), where the argument applies again.
+
+We give the numerical certificates here. For the upper bound
+take \(t_i=k_i^2/10^{16}\) with successive integers
+\[
+\begin{gathered}
+29377644,23737986,20744700,18763811,17311614,16180699,\\
+15263894,14498993,13846878,13281399,12782521,12267176 .
+\end{gathered}
+\]
+With \(R=10^{12}\), start at the last value \(v_{11}=0\)
+and take \(v_i=\lfloor R L_{1/4}(t_i,t_{i+1})/
+(1-2v_{i+1}/R)\rfloor\). All numerators are positive, so
+\(v_i/R\le F_*(t_i)\). Substituting \(v_0=70689037040\)
+at \(t_0\) gives the strict upper bound by cross multiplication.
+The left endpoint ratio is \(2/3\). At the right endpoint it is
+at least \((1+\sqrt5)/5\), since \(F_*\le T\mathrm{id}\)
+and \(T\mathrm{id}(t)=(1+4t-\sqrt{1+16t^2})/4\)
+by the smaller root with \(A=0,B=1\). Thus a minimizer
+\(t_*\) is interior and \(F_*'(t_*)=c_*\).
+
+For arbitrary \(m\) let \(\delta=m-1/4\) and
+\(E=\max_I(F_*-D)_+\). At the fixed-point maximizer,
+\(2\sqrt{tu}\le1/5\) and \(|\partial_m m^{-1/2}|\le4\),
+so \(L_{1/4}-L_m\le2\delta/5\). Subtraction gives
+\[
+ (1-2F_*(u))(F_*(t)-D(t))
+ \le 2\delta/5+2D(t)(F_*(u)-D(u)).
+\]
+Hence \((21/25-1/4)E\le2\delta/5\), giving \(E\le0.7\delta\).
+Put \(B_*=3/4-t_*\ge5/8\). The chord from \(m\) to \(1-t_*\)
+gives
+\[
+ 4g(1/2)\le
+ \frac{(1-4\delta)(c_*B_*+0.7\delta)}{B_*-\delta}\le c_* ,
+\]
+since \(F_*\le\mathrm{id}\) implies \(c_*\ge3/5\) and
+\(c_*(4B_*-1)\ge0.9\).
+
+For attainment use \(F_*\) up to \(t_*\), its tangent
+\(1/2-c_*(3/4-x)\) up to \(3/4\), then \(1/2\).
+The joined function is concave and admissible with \(m=1/4\).
+For \(0<x<3/4\) use \eqref{eq:support} at
+\(t=\min(x,t_*)\). Since \(u<t\), the line at \(u\) supports
+the entire joined function and \(\ell(x)\) equals its value.
+On the plateau use \(2\sqrt{xv}-4xv\le1/4\) and \(D(v)\le v\).
+This proves \eqref{eq:self} and yields \(4g(1/2)=c_*\).
+
+For the numerical lower bound take the minimum of \(1/2\)
+and the following lines, given by intercept and slope times \(R\):
+\[
+\begin{array}{rr@{\qquad}rr}
+0&1000000000000&764311837&921864554000\\
+780569030&919768918000&937597549&911912082000\\
+1155500379&902077571000&1464339200&889594360000\\
+1925217917&873178560000&2663651324&850518060000\\
+3976221118&816958857000&6736745249&761354979000\\
+14862961820&646849384240&&
+\end{array}
+\]
+Read across rows. For each active line \(\ell\) use its predecessor
+as \(A+Bv\) in \eqref{eq:support}. Direct integer substitution
+gives positive \(H(0)\), positive leading coefficient and
+nonpositive discriminant in the same quadratic. The first line
+uses itself by the initial square identity. The plateau argument
+still applies. All slopes lie in \((0,1]\), the last line is
+minimal at \(1/2\) and first reaches the cap at \(3/4\), where
+all others are at least as high. Thus this law gives the stated
+lower bound. Both certificates are reproduced in
+\texttt{.github/check.mjs}.
+\end{proof}
+
+\subsection{The two-edge supremum}
+Eliminate \(W_3\) in \eqref{eq:twotest} and impose the resulting
+scalar inequality for every parameter choice with \(Y>0\),
+including non-PSD \(yz\) and one-edge limits. Denote the supremum
+of \(4g(1/2)\) by \(C_{\rm two}\). Then
+\[
+ 0.556239148\le C_{\rm two}\le0.556239149 .
+\]
+Proposition~\ref{prop:two} uses only the PSD subfamily for its
+upper estimate. Strictness for each law allows equality of the
+supremum with the upper endpoint.
+
+\begin{proof}
+If the left side is positive then \(Y>3w^2/(4a)\) by completing
+the square in \(q\). Jensen gives \(W_{yz}/a\ge Y-w^2/(2a)>0\),
+so it suffices to prove \(g(S)(2Y-w^2/a)\le N\).
+Write \(b=1-u,\ S=ab,\ z=(q,w)^t,\ e=(1,1)^t\).
+For the branch \(g(S)=S-1/2>0\), reduce \(m\) to \(1/4\)
+to increase \(Y\). With \(t=2S-1\) and
+\(K=\left(\begin{smallmatrix}a&-1/2\\-1/2&b\end{smallmatrix}\right)\succ0\),
+we need \(z^tKz+tC_0/4\ge t\). Cauchy applied to
+\(e^tz+e^t(e-z)=2\) bounds the left side below by
+\(4t/[t e^tK^{-1}e+4(u+v)]\). The denominator is at most four since
+\[
+ 4(S-1/4)(a+b-1)-t(a+b+1)=2[1-ab(3-a-b)]\ge0
+\]
+by arithmetic-geometric means. The zero branch is automatic,
+so the point mass at \(1/2\) passes.
+
+For the lower certificate take
+\[
+ m=0.289806,\quad k=\frac{0.556239148}{4(1/2-m)},\qquad
+ T_0=\frac{1/2-km}{1-k}.
+\]
+Here \(0<k<1,\ 1/2<T_0<1\). The law
+\(k\delta_m+(1-k)\delta_{T_0}\) has mean \(1/2\) and
+\(g(S)=\max(0,k(S-m),S-1/2)\), giving the claimed lower value.
+On its middle branch keep the actual \(m\), put \(p=k(S-m)>0\)
+and use
+\[
+ K_p=\begin{pmatrix}a&-1/2\\-1/2&(1/2+p)/a\end{pmatrix},
+ \qquad \det K_p=1/4+p .
+\]
+We need \(z^tK_pz+2pmC_0\ge2p\). The same Cauchy argument
+suffices if \(2p e^tK_p^{-1}e+(u+v)/m\le4\).
+Substitute \(b=S/a\) and multiply by \(m(1+4p)\) to obtain
+\(Aa+B/a\ge C\), where
+\begin{align*}
+ A&=1+(4-8m)p,\qquad B=m+p/k+(4/k-8m)p^2,\\
+ C&=2-4m+(8-8m)p .
+\end{align*}
+Since \(A,B>0\), check \(4AB-C^2\ge0\). Scale all three
+coefficients by \(10^9\cdot556239148\), call the resulting cubic
+\(P\), and put \(G=10^5,\ Q(x)=G^3P(x/G)\).
+On each of the 50000 unit intervals covering \([0,G/2]\)
+the cubic Bernstein coefficients are
+\[
+ Q(i),\quad Q(i)+Q'(i)/3,\quad Q(i+1)-Q'(i+1)/3,\quad Q(i+1).
+\]
+These follow from endpoint values and derivatives. The integer
+loop in \texttt{.github/\allowbreak check.mjs} verifies \(3Q(i)>|Q'(i)|\)
+at every endpoint. Nonnegative basis functions summing to one
+give positivity throughout. Limits follow by continuity, taking
+a residual length of one before sending its debit to zero.
+\end{proof}
+
+Even \(m=1/4\) is possible in this test. Take masses \(1/100\)
+and \(99/100\) at \(1/4,199/396\), respectively, of mean \(1/2\).
+Only \(g(S)=(S-1/4)/100>0\) needs checking. Here \(a\ge1/4\)
+and \(u+v\le2(1-\sqrt S)\le1\). Cauchy gives
+\(1-Y\ge(2-q-w)^2/[4(u+v)]\), hence \(Y\le q+w\) and
+\(q+w\ge2(1-\sqrt{2(1-\sqrt S)})\ge2\sqrt S-1\).
+The inverse matrix of the form \(N\) has entry sum
+\(4(a+1+1/(2a))\le16\). Thus
+\(N/(2Y-w^2/a)\ge(q+w)/32\ge(S-1/4)/24\)
+when the left side of \eqref{eq:twotest} is positive.
+These examples supply no joint arithmetic volumes.
+
+\subsection{Spreading and one-sided comparisons}
+For a two-vertex block \(A\) with \(A_{yy}=b\), spread a block
+\(C\succ0\) as \(I/r+U(C-I)U^*\) with coupling \(BU^*\)
+as in \cite[(8.6), lines 44721--44747, 48365--48374]{BSD}.
+Put \(H=BC^{-1}B^*\) and require positive diagonals after
+subtraction at both endpoints. Center at each fixed dimension,
+then apply the spreading limit to the unnormalized volumes in
+Proposition~\ref{prop:block}. Cancel the common \(\det(C)^r\)
+on the full and deleted graphs to get
+\[
+ \frac{\Delta W_2(A-H)}{b-H_{yy}}\le\frac{\Delta W_2(A)}b .
+\]
+For entry \(q\ne0\) at \(yx\), right and left slopes in \(a_x\)
+after division by the other diagonal give respectively the
+probabilities of \(Z_{q/|q|}\le a_xa_y/|q|^2\) and the strict
+event. Both increase weakly under PSD addition, taking probability
+one for zero edges. For a phase-independent marginal this follows
+samplewise, since multiplying the edge by \(\sqrt Z\) is a convex
+combination of identity and diagonal projection, preserving PSD order.
+
+Spreading one endpoint with \(C=1\) gives \(l\) leaves of diagonal
+\(1/r\) and edge \(\theta/\sqrt l\). By \eqref{eq:leaf} the volume
+is \(r\EE(a-r\sum_j Z_j/l)_+\) for independent copies.
+It differs from \(r(a-1)_+\) by at most
+\(r^2\sqrt{\Var Z/l}\). The finite positivity threshold \(rm\)
+can therefore be strictly below the limiting threshold one.
+
+For a step \(\ell\) in \(k_x\) put \(A_0=\Delta V(D)/\ell\).
+Rearranging (8.32) and sending the large width to infinity by
+(8.3) gives \cite[lines 46673--46697]{BSD}
+\[
+ \Delta R(D,p)/\ell\ge
+ \sup_{t>0}\{tA_0-V(D_{-x}[p_{-x},t])\}.
+\]
+For a two-point base with \(k_y=rb>0,\ p_y\ne0\), put
+\(\lambda=A_0/k_y,\ c=r|p_y|^2/b\).
+The deleted volume is \(k_y\EE(t-cZ)_+\) for that edge.
+Taking \(t/c\) at a lower \(\lambda\)-quantile gives supremum
+\(k_y c\int_0^\lambda Q(v)\,dv\) for lower quantile function \(Q\),
+including fractional atoms and endpoint limits. This is at most
+\(A_0cd\) by the mean, the bound obtained directly from (8.45)
+by taking the large probe limit. Both bounds vanish for \(p_y=0\).
+
+\subsection{Variance and the scope of template estimates}
+Sample integration and the mean give
+\[
+ \int_0^1[g(s)-(s-d)_+]\,ds=\tfrac12\Var Z,\qquad
+ g(d)=\tfrac12\EE|Z-d|.
+\]
+The integrand vanishes up to \(m\) and at one. Bound it by
+chords separately on \([m,d]\) and \([d,1]\). Together with
+Cauchy this gives, in every rank,
+\[
+ 4g(d)^2\le\Var Z\le(1-m)g(d).
+\]
+At rank two this is below \(0.104295\), and at \(m=1/4\)
+at most \(3(2\sqrt5-4)/16\).
+For a fixed template, (9.18) bounds the upper-right
+difference-quotient limsup, without assuming differentiability
+\cite[lines 48633--48638, 48731--48738, 48936--48938]{BSD}.
+The paired-interval concentration argument (9.55)--(9.60)
+uses repeated coordinates. Equation (9.61) concerns only
+second diagonal derivatives for coordinate probes
+\cite[lines 49524--49610]{BSD}. Applying these estimates here
+would require a distribution-preserving representation of the
+single edge under queries and control of endpoint losses.
+
 \section{Forests, cut vertices and remaining cycles}\label{sec:graphs}
 
 For Hermitian \(A\) define \(\pdet(A)=\det A\) if \(A\succ0\)
@@ -788,6 +1314,63 @@ whenever all three independent unit costs are sufficiently near
 \(m\), since \((1-2m)^2-m=(1-m)(1-4m)>0\).
 The positive probability of this event contradicts
 \eqref{eq:iteration} and \eqref{eq:forest}.
+
+\section{Adjacent probes and indefinite complete graphs}
+
+Use the repeated-pivot volume identity (8.49) of
+\cite[lines 47859--47879, 47958--47988]{BSD}. For any base \(D\),
+column \(p\) and \(u>0\), it gives
+\[
+ X=(D\oplus0_r)+u[c],\qquad c=\binom p{\one_r},\qquad
+ V(X)=r!u^r V(D),
+\]
+where \(\one_r\) is the column of ones. In particular
+\(V(X[c,t])=(t-r/u)_+V(X)\) for \(t\ge0\).
+Indeed include the probe among the old vertices with new column
+coordinate \(1/u\). The residual block is
+\(D\oplus(t/r-1/u)\), giving also the truncated part of (8.50).
+
+\begin{proposition}[Two adjacent probes]\label{prop:adjacent}
+Write \(W,W_1,W_2,W_{12}\) for normalized volumes on the base
+and its extensions by either or both probes. For diagonals
+\(a,b>0\), entry \(q\) in position \(21\) of the probe block
+and arbitrary base couplings, put \(L_1=aW-W_1,\ L_2=bW-W_2\).
+Then
+\[
+ W_{12}\ge abW-bL_1-aL_2-|q|^2W-2|q|\sqrt{L_1L_2}.
+\]
+\end{proposition}
+\begin{proof}
+The losses are nonnegative by secant bounds. For \(q=0\) use
+(8.44) directly \cite[lines 47403--47448]{BSD}. Otherwise take
+\(\alpha,\beta>0,\ \alpha\beta=|q|^2\). Add the repeated pivot
+with \(u=1\), zero old base coordinates and probe coordinates
+\(\sqrt\alpha,-q/\sqrt\alpha\). This cancels the edge.
+Include the new vertices in the base, apply (8.44), then cancel
+the common \(r!/r^r\) from all four terms by (8.49). Thus
+\[
+ W_{12}\ge(b+\beta)W_1+(a+\alpha)W_2-(a+\alpha)(b+\beta)W .
+\]
+Minimize \(\beta L_1+\alpha L_2\) by taking its infimum,
+including limits for zero losses.
+\end{proof}
+
+At rank two take \(u=1,p=1,D=(s-1)\). The unit-edge triangle
+with diagonal \((s,1,1)\) has volume \(4(s-1)_+\).
+For \(1/2<s<1\) it is indefinite with all pair volumes positive
+by Jensen. A nonrepeated zero uses the rational parameters of
+Proposition~\ref{prop:two} at the starting point with \(Y\)
+lowered to \(1-C_0/2\) by monotonicity. The \(xz\) block is
+indefinite, yet \(S>1/2,\ (1-u)Y>q^2/2,\ aY>w^2/2\)
+by substitution, so all pair volumes remain positive.
+
+Conversely take \(u=1,\ p=(1,1)^t\) and
+\(D=\left(\begin{smallmatrix}s&1\\1&1\end{smallmatrix}\right)\)
+with \(d<s<1\). The complete graph on \(r+2\) vertices has
+\(V(X)=r!f_{r,1}(s)\ge r!r^2(s-d)>0\). Extend a negative
+direction of \(D\) by one new coordinate canceling the rank-one
+term to see indefiniteness. Any forest base similarly reduces
+by Theorem~\ref{thm:D} to the single-edge laws.
 
 \section{First-order and finite-step barriers}\label{sec:barriers}
 
@@ -1365,7 +1948,7 @@ Theorem~\ref{thm:C} goes further at \(r=2\), excluding the
 endpoint marginal in every realization satisfying the arithmetic
 inputs, separately for each fixed phase. Neither argument
 establishes the strict support improvement \(m(\theta)>1/r^2\)
-for \(r\ge2\). At rank two, equality of the support endpoint
+for \(r\ge2\). In all these ranks, equality of the support endpoint
 would require absence of an atom at one.
 
 For \(r\ge2\), strict positivity of \(f_{r,\theta}(1/r)\),
@@ -1379,8 +1962,8 @@ that those compatibilities determine the law.
 \section*{AI assistance disclosure}
 The public byline records project credits. omoriray directed the
 project with AI assistance from OpenAI and Gemini. OpenAI Codex
-prepared the standalone text from the two research drafts and
-the internal adversarial review and synchronized the editions.
+prepared the standalone text from the research drafts and
+internal adversarial reviews and synchronized the editions.
 Internal review and source checks do not constitute independent
 peer review or formal verification. Human authors must verify
 the mathematics, references and attribution and assume

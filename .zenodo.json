@@ -2,7 +2,7 @@
   "title": "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-24",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "name": "omoriray"
     }
   ],
-  "description": "Conditional on the stated theorems and proof inequalities in two December 19, 2026 OpenAI preprints, the zero-background arithmetic joint volume has a single-edge slope law supported in [1/r^2,1] for each fixed unit quaternion phase. At rank two the critical volume is at most 391/602. We derive exact forest and cut-vertex formulas and identify first-order and finite-step barriers. Unconditional matrix examples separate a subset of the numerical properties. Every spanning i.i.d. real-vector compression fails the mean width comparison for r >= 2. The byline records project credits for OpenAI, Gemini, and omoriray. The project used AI assistance in research and manuscript preparation. The upstream preprints are assumed, without independent certification.",
+  "description": "Conditional on the stated theorems and proof inequalities in two December 19, 2026 OpenAI preprints, the zero-background arithmetic joint volume has a single-edge slope law supported in [1/r^2,1] for each fixed unit quaternion phase. Under the stated arithmetic hypotheses at zero background, finite probe blocks improve the critical bound in every rank r >= 2 for every unit quaternion phase, including CM. The lower endpoint m satisfies m Pr(Z < 1) >= 1/r^2. The three-vertex comparison alone with two edge reductions gives a rank-two critical value below 0.556239149 and at most 2 sqrt(5) - 4 when m = 1/4. The one-edge scalar maximum lies in [0.646849384240, 0.646849384270) and the two-edge scalar supremum in [0.556239148, 0.556239149]. Arithmetic attainment and critical positivity remain open. We bound variance, treat adjacent probes and evaluate indefinite complete graphs by repeated pivots. We derive exact forest and cut-vertex formulas and identify first-order and finite-step barriers. Unconditional matrix examples separate a subset of the numerical properties. Every spanning i.i.d. real-vector compression fails the mean width comparison for r >= 2. The byline records project credits for OpenAI, Gemini, and omoriray. The project used AI assistance in research and manuscript preparation. The upstream preprints are assumed, without independent certification.",
   "keywords": [
     "joint volume",
     "elliptic curves",

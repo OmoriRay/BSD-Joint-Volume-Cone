@@ -1,10 +1,10 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[![Preprint source](https://img.shields.io/badge/source-v1.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v2.0.0-blue)](paper/main.tex)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 1.0.0, December 24, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
+**Version 2.0.0, December 24, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 
@@ -38,6 +38,31 @@ Neither upstream preprint is independently certified here.
 | E | The division-free PSD derivative bound is sharp. The ratio is formed only for a positive denominator. Finite splittings from PSD zeros cannot reach positive-volume PSD or forest endpoints. |
 | F | Two unconditional random compression models have distinct slope laws. Every spanning i.i.d. real-vector compression fails the mean width comparison for $r$ at least two. |
 
+### Version 2 results
+
+For every unit phase, including CM, let $d=1/r$, $h=d^2/2$ and
+$m$ be the essential infimum of the slope. Extending (8.45) to
+arbitrary finite probe blocks gives, for $r \ge 2$,
+
+$$
+m\Pr(Z<1)\ge d^2,\qquad
+0\le f_{r,\theta}(d)\le (r-1)\frac{1-d-h(d-h)}{1-d^2-hd}
+<\frac{r(r-1)}{r+1}.
+$$
+
+Thus $m=d^2$ excludes an atom at one. Weakening two triangle
+edges uses only the original three-vertex (8.45) and the other
+stated arithmetic inputs. It strengthens Theorem C to
+$0\le f_{2,\theta}(1/2)<0.556239149$, with upper bound
+$2\sqrt{5}-4<0.472136$ if $m=1/4$.
+
+The one-edge scalar maximum is a fixed-point constant in
+[0.646849384240, 0.646849384270). The common-marginal two-edge
+scalar supremum lies in [0.556239148, 0.556239149]. Neither
+test establishes arithmetic attainment. We also prove
+$\operatorname{Var}(Z)\le(1-m)g(d)$, a lower bound for two
+adjacent probes and exact reductions for indefinite complete graphs.
+
 The polynomial and matrix parts of E and all of F are unconditional.
 The examples in F only separate the listed numerical properties.
 Strict improvement of the support gap, positivity at the critical point,
@@ -51,7 +76,7 @@ are self-contained. They differ only in the PDF author field and the
 byline block. Each contains its own proofs, bibliography and disclosure.
 The public byline records project credits. omoriray directed the project
 with AI assistance from OpenAI and Gemini. OpenAI Codex prepared both
-editions from two research drafts and an internal adversarial review.
+editions from research drafts and internal adversarial reviews.
 The review was internal and provides no formal verification.
 
 Before submission, human authors should verify the mathematics, references
@@ -65,12 +90,14 @@ Run the source checks from the repository root with Node.js 22 or later.
 No package installation is required.
 
 ```sh
+node --check .github/check.mjs
 node .github/check.mjs
 ```
 
 The checker scans ASCII source bytes, TeX structure, cross-references,
 bibliography order, release metadata, the two permitted edition changes,
-exact arithmetic in the triangle bound and the simultaneous quadratic
+BigInt scalar certificates, 50,000 Bernstein subintervals, the strict
+comparison at ranks 2 through 1000, triangle arithmetic and the simultaneous quadratic
 formula by permutation expansion at ranks two through six. These checks
 do not verify proofs.
 
