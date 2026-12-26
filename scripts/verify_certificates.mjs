@@ -872,9 +872,62 @@ verifyCostIdentities();
   console.log('Round 12', JSON.stringify(count));
   console.log('PASS Round 12 assertions =', round12);
   polynomialCertificates();
+  round15Certificates();
   const tangent = tangentCertificate();
   console.log('PASS tangent interval checks =', tangent);
   console.log('PASS total certificate assertions =', assertions + round12 + tangent, '(0 failures)');
+}
+
+function round15Certificates() {
+  const start = assertions;
+  const close = (x,y) => assert.ok(Math.abs(x-y) < 1e-11 * Math.max(1,Math.abs(y)));
+  for (const L of [1,2,8,32]) {
+    for (const s of [-2*L,-0.5,0,L*Math.exp(-L),L,2*L]) {
+      const width = Math.min(Math.abs(s),L);
+      const integral = 8/L * 4*Math.exp(L-width/4)*Math.sinh(width/4);
+      close(integral,-16*Math.exp(L)*Math.expm1(-width/2)/L);
+    }
+  }
+  for (let n=1; n<=128; ++n) {
+    let trace = 0;
+    for (let j=0; j<=n; ++j) trace += (n-2*j)**2;
+    assert.equal(3*trace,n*(n+1)*(n+2));
+    for (const d of (n%2 ? [2,n+1] : [n+1])) {
+      const self = d**4 / d**2 / d, mixed = d**2 / d;
+      assert.equal(self/2,d/2);
+      assert.equal(mixed,self);
+      assert.equal(self/(2*d),0.5);
+    }
+  }
+  assert.equal(2*32*3*2,384);
+  assert.ok(3*60/40-43/20 >= 60/32);
+  for (let i=0; i<=512; ++i) {
+    const v=i/64, t=v*v, S=x=>x/(x*x+t);
+    const k=S(1)-0.75*S(2)-0.1*S(0.1);
+    close(k,(5-t)/(2*(1+t)*(4+t))-1/(1+100*t));
+    assert.ok(k<=1 && (t<5 || k<0));
+    if (!i) close(k,-3/8);
+    const z=i/512;
+    close(4*z/3+(1-z)**2,8/9+(z-1/3)**2);
+    assert.ok(!i || 2.5*z+(1-z)**2>1);
+  }
+  // Rank units of 1/5. Include equality and the negative-weight obstruction.
+  const cases = new Set();
+  for (let p=3; p<10; ++p) for (let l=1; 2*l<p; ++l)
+    for (let y=l; l+y<p; ++y) for (let x=1; x<=10-p; ++x) {
+      const b=10, s=x/(b-p), aB=1-(b-x)*(1-s)/b, cD=(b-x)*s/p;
+      const aD=l*(2*p-l-y)/(p*(p-y)), a2=(y-l)*(p-l-y)/(y*(p-y));
+      close(aB*b+(aD-cD)*p+a2*y,l+y+x);
+      close(aB-cD,-x*(b-p-x)/(b*p));
+      const sign=Math.sign(l*(2*p-l-y)*(b-p)-(b-x)*x*(p-y));
+      cases.add(sign);
+      assert.ok(aB>=0 && a2>=0 && aB+aD-cD+a2<=1+1e-12);
+      if (sign>=0) assert.ok(aD>=cD-1e-12);
+      if (p===5 && l===2 && y===2 && x===1)
+        assert.deepEqual([aB,aD,cD,a2].map(a=>Math.round(25*a)),[7,20,9,0]);
+    }
+  assert.equal(cases.size,3);
+  console.log('PASS Round 15 spectral, shift and interpolation assertions =',assertions-start);
 }
 
 // Directed rational intervals. Only the 64 line checks are samples.
@@ -1040,22 +1093,25 @@ function calc(a,sign){
  // strictly positive original untangented defect, certified at w=1/10
  function bracket(u,step=1n){
   ok(lt(r(1,100),u)&&lt(u,r(1,5)))
-  let lo=60000000000n,hi=99999999999n
+  let lo=600000000000000000n,hi=999999999999999999n
   while(hi-lo>step){
-   let k=(lo+hi)/2n,B=r(k,100000000000n)
+   let k=(lo+hi)/2n,B=r(k,10n**18n)
    let L=plus(u,neg(mul(h,B,ln(plus(one,div(u,mul(h,B)))))),neg(one),B,neg(mul(B,ln(B))))
    if(lt(zero,L))hi=k
    else if(lt(L,zero))lo=k
    else throw Error("inconclusive")
   }
-  return box(lo,hi,100000000000n)
+  return box(lo,hi,10n**18n)
  }
- let u=r(1,10),B1=bracket(u),A1=sub(one,B1)
- let y=div(mul(h,sq(A1)),u),B2=bracket(y,512n)
+ let u=r(1,10),B1=bracket(u,10000n),A1=sub(one,B1)
+ let y=div(mul(h,sq(A1)),u),B2=bracket(y,10000000n)
  let slope=div(mul(B1,u),sub(plus(mul(h,A1,B1),mul(u,A1)),sq(u)))
  let defect=sub(sub(B2,B1),mul(sub(u,y),slope))
- ok(lt(y,u)&&lt(u,w)&&lt(r(554,10000000),defect))
- console.log("10^36 M",H.map(String),"defect",defect.map(String))
+ const increment=mul(B1,defect)
+ ok(lt(y,u)&&lt(u,w))
+ ok(lt(r(554488,1e10),defect)&&lt(defect,r(554490,1e10)))
+ ok(lt(r(462135,1e10),increment)&&lt(increment,r(462137,1e10)))
+ console.log("10^36 M",H.map(String),"defect",defect.map(String),"increment",increment.map(String))
  }
 }
 let a=box(574313144172443578125n,574313144172443585938n,10n**21n)

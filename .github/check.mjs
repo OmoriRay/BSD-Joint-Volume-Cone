@@ -53,10 +53,10 @@ function checkPaper(file, metadata) {
   assert.deepEqual(matches(/\\noindent\\textbf\{\(A(\d+)\)\}/g), ['1', '2', '3', '4', '5', '6']);
   const tags = matches(/\\tag\{([^}]+)\}/g);
   assert.doesNotMatch(tex, /\\begin\{equation\}(?!\\tag)/);
-  assert.deepEqual(tags.slice().sort(), ['0', '2a', ...Array.from({length: 28}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
+  assert.deepEqual(tags.slice().sort(), ['0', '2a', ...Array.from({length: 29}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
   for (const label of ['envelope', 'vanish', 'positive', 'leaf', 'gap', 'split', 'zero', 'increment', 'lower', 'weights',
     'triangle', 'forest', 'cut', 'iteration', 'divisionfree', 'hessian', 'model', 'mean',
-    'twotest', 'self', 'support', 'cross', 'ode', 'transfer', 'test', 'repeat', 'simplex',
+    'joint-spectrum', 'twotest', 'self', 'support', 'cross', 'ode', 'transfer', 'test', 'repeat', 'simplex',
     'triGram', 'aligned', 'energyshift', 'movingshift', 'frequency', 'pairing', 'strictcost', 'dual', 'saturation', 'lone', 'energyinc', 'mixed', 'rectangle', 'score', 'energy', 'single']) {
     assert.ok(labels.includes('eq:' + label), 'missing equation ' + label);
   }
@@ -69,7 +69,8 @@ function checkPaper(file, metadata) {
     'hypertexnames=false', 'prop:cross', 'prop:strict', 'prop:shift', 'prop:equal', 'prop:test',
     'Three tiers of dependence', '(A1)--(A6)', '101/376', '1/24', '1/12',
     'prop:wavebarrier', 'prop:merge', 'prop:localcost', 'prop:atomless', 'prop:threepass',
-    'prop:mixedcycle', 'prop:complexsplit', 'eq:blind', 'eq:ray', '0.493763501049512', '0.493763501049513', '0.0000554',
+    'prop:mixedcycle', 'prop:complexsplit', 'eq:blind', 'eq:ray', '0.493763501049512', '0.493763501049513', '0.0000554488', '0.0000554490', '0.0000462135', '0.0000462137',
+    'sec:rates', 'sec:joint', 'Cubic CM wave barrier', 'Non-CM high-gain mass',
     'prop:frequency', 'prop:sums', 'prop:flags', 'lem:osc',
     'sec:margin', 'sec:cmrigid', 'sec:quotient', '9\\sqrt3-14', 'prop:variance', 'app:strict', 'prop:shiftenergy', '0.493763501050', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
     '45702--45720', 'w_L=\\mu_{P_L}+r', 'Human authors must verify', 'prop:block', 'prop:all', 'prop:two', 'prop:fixed',
@@ -92,7 +93,7 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '7.0.0');
+assert.equal(metadata.version, '8.0.0');
 assert.equal(metadata.publication_date, '2026-12-26');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
@@ -132,5 +133,5 @@ assert.ok(main.includes(byline + '\n\\date{'));
 assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
 const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
 assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
-console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, wave barrier, disjoint bands, mixed cycles, lattice examples, dual sync)');
+console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, wave barrier, disjoint bands, mixed cycles, lattice examples, joint spectrum, finite-width rates, dual sync)');
 

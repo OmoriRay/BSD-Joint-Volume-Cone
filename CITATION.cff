@@ -5,9 +5,9 @@ authors:
   - name: "OpenAI"
   - name: "Gemini"
   - name: "omoriray"
-version: "7.0.0"
+version: "8.0.0"
 date-released: "2026-12-26"
-abstract: "Under the stated joint volume hypotheses, the rank-two critical value f(1/2) is strictly below 0.493763501050 for every unit phase, including CM. At lower endpoint 1/4 the four-vertex bound is 6 - 4 sqrt(2). Shifted pivots give rank-three bounds of 1.432614 for all phases and 1.357314 for equal costs. With additional scalar and elliptic rectangle estimates, wave kernels prove critical positivity for ranks at least two except possibly for equimodular CM phases at rank two. Rank-two variance is below 1/12 and at most 1/24 at the lower endpoint 1/4. An open matrix test permits saturation in every dimension. Under the additional wave hypotheses, two-kernel sums preserve the regular threshold at finite width. The tangent relaxation attains its ceiling, which the original comparison strictly excludes. Mixed triangles admit concentration. The full spectrum limits regular wave scores near equimodularity and bounds short-band mass. Abstract lattices passing all two-point comparisons allow a three-kernel gain and an atomless endpoint of 1/4. The gap for general slope prefixes remains open."
+abstract: "Under the stated joint volume hypotheses, the rank-two critical value f(1/2) is strictly below 0.493763501050 for every unit phase, including CM. At lower endpoint 1/4 the four-vertex bound is 6 - 4 sqrt(2). Shifted pivots give rank-three bounds of 1.432614 for all phases and 1.357314 for equal costs. With additional scalar and elliptic rectangle estimates, wave kernels prove critical positivity for ranks at least two except possibly for equimodular CM phases at rank two. Rank-two variance is below 1/12 and at most 1/24 at the lower endpoint 1/4. An open matrix test permits saturation in every dimension. Under the additional wave hypotheses, two-kernel sums preserve the regular threshold at finite width. The tangent relaxation attains its ceiling, which the original comparison strictly excludes. Mixed triangles admit concentration. The full spectrum limits regular wave scores near equimodularity and bounds short-band mass. Under additional symmetric-power or CM Hecke inputs the joint zero spectrum gives a cubic CM wave bound, equimodular single-kernel rigidity and non-CM cost and mass bounds at every width L >= 1. Separate abstract lattices passing the stated two-point comparison family (8.26)--(8.27) exhibit three-kernel overshoot and an atomless endpoint of 1/4. Their static degrees preclude arithmetic translation scaling. The gap for general slope prefixes remains open."
 preferred-citation:
   type: unpublished
   title: "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions"
@@ -17,4 +17,4 @@ preferred-citation:
     - name: "omoriray"
   year: 2026
   month: 12
-  notes: "Paper 4, preprint v7.0.0, December 26, 2026."
+  notes: "Paper 4, preprint v8.0.0, December 26, 2026."

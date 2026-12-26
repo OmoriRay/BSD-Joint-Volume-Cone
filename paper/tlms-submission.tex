@@ -17,6 +17,7 @@
 \newtheorem{proposition}[lemma]{Proposition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+\newtheorem*{definition}{Definition}
 \newcommand{\R}{\mathbb R}
 \newcommand{\HH}{\mathbb H}
 \newcommand{\EE}{\mathbb E}
@@ -35,7 +36,7 @@
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 26, 2026 (v7.0.0)}
+\date{December 26, 2026 (v8.0.0)}
 \subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
 \keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
 slope measures, positive semidefinite cone, forests}
@@ -56,14 +57,15 @@ Shifted pivots give strict rank-three bounds of \(1.432614\)
 in general and \(1.357314\) for equal costs. Under additional
 arithmetic hypotheses, wave kernels give \(f_{r,\theta}(1/r)>0\)
 for \(r\ge2\) except possibly at equimodular CM phases of rank two.
-At each finite width, sums of two regular kernels preserve both
-the optimal score and the infimum of average cost. The full
-spectrum bounds their critical score near equimodularity by
-\(O_E(\delta^{5/2}/\log(1/\delta))\) for squared component
-imbalance \(\delta\downarrow0\). Disjoint bands improve the
-mean CDF bound near one. Abstract lattices passing all two-point
-comparisons still allow a three-kernel gain and, separately,
-an atomless lower endpoint of \(1/4\). A labeled mixed triangle
+At finite width, two regular kernels preserve the single-kernel
+score supremum and positive-rank cost infimum. Under additional
+higher-mode hypotheses a joint spectral bound gives a rank-two
+CM score ceiling \(O_E(\delta^3/\log(1/\delta))\) near equimodularity
+for \(\delta=2C^2-1\downarrow0\) and a strict non-CM cost margin at every \(L\ge1\).
+Among abstract lattices passing the stated two-point comparison family (8.26)--(8.27),
+Proposition~\ref{prop:threepass} exhibits overshoot for \(k=3\)
+and Proposition~\ref{prop:atomless} gives a distinct atomless model
+with \(m=1/4\). A labeled mixed triangle
 realizes concentration under all six increment bounds.
 Unconditionally, Hadamard examples exhibit non-openness while
 a compact matrix test permits saturation even with openness.
@@ -135,10 +137,18 @@ We characterize strict gains from mixing frequencies, quantify
 rank loss at equimodular CM criticality and give a rank test for
 the missing quotient estimate \eqref{eq:dual}. The central
 relaxation recovers the complex quantile law at every source.
-The full spectrum gives Proposition~\ref{prop:wavebarrier} and
+The elliptic spectrum gives Proposition~\ref{prop:wavebarrier} and
 the short-interval cost of Proposition~\ref{prop:localcost}.
 Section~\ref{sec:ray} separates changing-profile comparison
 from control of arbitrary prefixes.
+With the extra Tier 2 inputs, \eqref{eq:joint-spectrum} combines
+all odd CM modes or all positive symmetric powers in one energy.
+It gives finite-width CM rigidity and a non-CM high-gain mass cap.
+Two interpolations control a class of arithmetic triples.
+The \(k=3\) overshoot in Proposition~\ref{prop:threepass} and the
+atomless \(m=1/4\) law in Proposition~\ref{prop:atomless} belong to
+distinct degree-preserving models.
+
 
 \subsection{Three tiers of dependence}
 \begin{center}
@@ -156,7 +166,12 @@ from \cite{BSD} and background identities
 2 & \raggedright Tier 1 plus (8.26)--(8.27), saturation, \cite{RH},
 \texttt{st:11.1}, (11.4)--(11.5), (11.8)--(11.9) and the explicit formula
 & H, energy shifts, wave ceiling, spectral cost, CM rigidity
-and band merging\\
+and band merging (elliptic inputs)\\
+\addlinespace
+2+ & \raggedright Tier 2 plus higher symmetric-power or primitive
+CM Hecke data of Section~\ref{sec:joint} from \cite{RH}
+& \raggedright Joint part of H, cubic CM ceiling, single-kernel rigidity,
+finite-width non-CM margin and mass cap\tabularnewline
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1087,6 +1102,21 @@ Integrating the logarithmic derivative of \(1+U/a^2\) gives
 \end{equation}
 At zero take \(H_a(0)=1\). No density assumption entered.
 
+\begin{definition}[Tangent feasibility]
+Take a probability law on \([1/4,1]\) of mean \(1/2\), with
+\(H=a^2=\inf\operatorname{supp}Z\), and put
+\(g(t)=\EE(t-Z)_+\), \(B=2g(1-w)\), \(A=1-B\).
+Require, almost everywhere on \(0<w<1/2\), simultaneously
+for \(0<k<1/\sqrt w\),
+\[
+ [2kw/a-A-(k^2-1)wA']B\le w[1+(k^2/H-2k/a)w]A'.
+\]
+Require also \eqref{eq:transfer} with \(g_\theta=g\) for every
+\(a<s<v<1\), and the support secants
+\(g(t)/(t-H)\le g(z)/(z-H)\) for \(H<t<z\le1\).
+The objective is \(4g(1/2)\). No untangented comparison is imposed.
+\end{definition}
+
 \begin{proposition}[Strict half-bound]\label{prop:strict}
 At rank two every phase, including CM, satisfies
 \(f_{2,\theta}(1/2)<M<0.493763501050\), where \(M\) is the
@@ -1238,8 +1268,13 @@ piece. But there \(0<k^*<1\) and \(D\) is strictly concave.
 With \(y=(k^*)^2w\), the defect
 \(\Delta=2[D(w)+(y-w)D'(w)-D(y)]>0\)
 strictly increases the left side of the tangent equality in
-\eqref{eq:cross} by \(\Delta B\). At \(w=1/10\) it exceeds
-\(0.0000554\). This excludes equality without quantifying a
+\eqref{eq:cross} by \(B\Delta\). At \(w=1/10\) the bare defect
+and the actual comparison increment satisfy, respectively,
+\[
+ 0.0000554488<\Delta<0.0000554490,\qquad
+ 0.0000462135<B\Delta<0.0000462137 .
+\]
+This excludes equality without quantifying a
 uniform gap below \(M\).
 \end{proof}
 
@@ -1669,7 +1704,7 @@ Appendix~\ref{app:scalar} supplies the matching numerical lower estimate.
 \begin{proposition}[Two-edge comparison]\label{prop:two}
 Independently of Proposition~\ref{prop:block},
 \[
- 0\le f_{2,\theta}(1/2)<M=\frac{556239149}{10^9}=0.556239149 .
+ 0\le f_{2,\theta}(1/2)<M_2=\frac{556239149}{10^9}=0.556239149 .
 \]
 If \(m=1/4\), then \(f_{2,\theta}(1/2)\le2\sqrt5-4<0.472136\).
 \end{proposition}
@@ -1712,10 +1747,10 @@ Otherwise take
 Then \(S=0.695843776112273280\) and \(a(1-C_0/3)>w^2\).
 The chord from \(m\) to \(S\) gives
 \[
- 4g(1/2)\le\frac{4(1/2-m)N}{(S-m)(D-2mC_0)}<M .
+ 4g(1/2)\le\frac{4(1/2-m)N}{(S-m)(D-2mC_0)}<M_2 .
 \]
-Indeed \(M(S-m)(D-2mC_0)-4(1/2-m)N\) has leading coefficient
-\(2MC_0>0\) and discriminant between \(-9.1\) and \(-9.0\)
+Indeed \(M_2(S-m)(D-2mC_0)-4(1/2-m)N\) has leading coefficient
+\(2M_2C_0>0\) and discriminant between \(-9.1\) and \(-9.0\)
 times \(10^{-10}\) by direct substitution.
 
 For \(m=1/4\) take \(q=1/\sqrt5,\ w=(3-\sqrt5)/2\),
@@ -3424,6 +3459,8 @@ In particular, the following conclusion is conditional on the
 rectangle estimates below.
 
 \subsection{Additional hypotheses and normalizations}
+The higher-mode part of Theorem~\ref{thm:H} additionally uses
+the Tier 2+ hypotheses of Section~\ref{sec:joint}.
 Use the original restriction family or its image under the fixed
 strong extension. Assume preservation of the local calculations,
 kernels and translations \cite[lines 45702--45720, 45995--46005,
@@ -3519,9 +3556,12 @@ squared and complexifying the four real coordinates. For each such
 \[
  \bar c(X)>d+\frac{9\sqrt3-14}{4r(1+4\tau^2)} .
 \]
+Under Tier 2+ the energy also satisfies \eqref{eq:joint-spectrum}
+simultaneously over all indicated angular orders, with the
+finite-width consequences of Section~\ref{sec:rates}.
 \end{theorem}
 We distinguish the class \(\mathcal R_L\) from the numerical
-excess \(\mathcal R_L(u)\). The last assertions follow in
+excess \(\mathcal R_L(u)\). The remaining assertions follow in
 Sections~\ref{sec:sums} and~\ref{sec:frequency}.
 
 \subsection{The slope measure at fixed effective width}
@@ -3957,6 +3997,39 @@ bounds transfer. For \(2y<a\), writing \(e=\bar c-1\), one gets
 At \(h=1\) a positive \(J_1(A)\) then requires \(e(Y)>e(B)\)
 with the subtracted term exceeding all remaining terms.
 
+\paragraph{Two interpolations for arithmetic triples.}
+For three positive summands with profiles above \(P\), put
+\(T_0=\min_i T_i,\ B=K_w(T_0),\ D=K_w(T_1\wedge T_2)\),
+\(C=A_1+A_2,\ S=C+A_3\). Denote the ranks of \(B,D,A_1,A_2,A_3\)
+by \(b,p,l,y,x\), respectively, with \(l\le y\).
+After excluding collapsing pairs suppose \(l+y<p\) and
+\(0<x\le b-p\). Interpolate from \(T_0\) towards \(T_1\wedge T_2\)
+at \(s=x/(b-p)\), obtaining \(B'\) of rank \(b-x\).
+The increment is disjoint from \(T_3-T_0\), so the maximum
+with \(T_3\) has mass \(w\). Thus \(B'\) complements \(A_3\)
+in \(B\). Since \(C\le D\le B'\), \(S\cap B'=C\)
+and \(|S|=l+y+x\). Supermodularity gives
+\(J_u(S)\le J_u(B)+J_u(C)-J_u(B')\).
+Apply (8.27) to \(B'\) and the two-kernel proof to \(C\):
+\begin{align*}
+ J_u(S)&\le a_BJ_u(B)+(a_D-c_D)J_u(D)+a_2J_u(A_2),\\
+ a_B&=1-(b-x)(1-s)/b,\qquad c_D=(b-x)s/p,\\
+ a_D&=\frac{l(2p-l-y)}{p(p-y)},\qquad
+ a_2=\frac{(y-l)(p-l-y)}{y(p-y)} .
+\end{align*}
+If \(a_D\ge c_D\), these nonnegative weights transfer uniform
+single-kernel score upper bounds (including zero) and cost lower
+bounds. Their rank sum is \(|S|\), and their sum is at most one
+since \(a_D+a_2\le1\) and \(a_B-c_D=-x(b-p-x)/(bp)\).
+For \(r=2\) use four disjoint open intervals with regular
+increments \(c_i\one_{I_i}/\rho\) of masses \(1,3/5,3/5,9/5\)
+by (11.5). Add intervals \(1,2\), \(1,3\) and \(4\), respectively,
+to \(P_L\). This gives \((b,p,l,y,x)=(2,1,2/5,2/5,1/5)\)
+and \((a_B,a_D,c_D,a_2)=(7/25,4/5,9/25,0)\).
+No pair collapses. For \(p=b\) this direction is unavailable,
+and for \(a_D<c_D\) a cost lower bound on \(D\) has the wrong sign.
+No ordinary profile moment of \(S\) is assumed.
+
 \subsection{Three pairwise opposite flags}
 \begin{proposition}[Boundary of the lattice argument]\label{prop:flags}
 Rank and intersection rules, saturated supermodularity, simultaneous
@@ -4150,12 +4223,12 @@ widths and gives \(1/70\) at \(m=t=2,u=1\). Yet at
 old source \(m^2/2-hb^2/2\), the new minus old normalized
 value is \(-669/412671875\).
 
-\begin{proposition}[Three kernels after all two-point comparisons]
+\begin{proposition}[Three kernels under the stated two-point comparisons]
 \label{prop:threepass}
 Even with bounded concave energy, finite submodular \(\xi\),
 separate width monotonicity, convexity and deletion bounds,
 zero capacity at zero effective source, full lattice supermodularity
-and every two-point (8.26), one can have
+and the stated two-point comparison family (8.26)--(8.27), one can have
 \(J_1(S)=1/10000\) while every nonzero single or double kernel
 sum has \(\bar c\ge1\).
 \end{proposition}
@@ -4340,7 +4413,8 @@ its origin jump is measurable. Capacity integrates exactly by
 measurable choice among zero, full and intersection with \(W\).
 All comparisons survive integration.
 
-At \(P=(0,0,1/450),t=2\), \(\kappa m^2=4,\ y=y_0,\ q=99/1000\).
+At \(w=2+1/450,\ P=(0,0,1/450),t=2\), we have
+\(\kappa m^2=4,\ y=y_0,\ q=99/1000\).
 Single costs are at least one by the same increasing cost formula
 with factor \(\kappa\), hence so are double costs. The two slope
 breaks in \(u/2\) carry masses \(q,1-q\) at
@@ -4357,6 +4431,111 @@ upper bound, also at larger \(u\) by monotonicity. Neither
 lattice supplies arithmetic multipoint translations, a genuine
 low-error wave limit or common zero-spectrum moments.
 \end{proof}
+
+\subsection{Covariance of the two abstract models}
+We extend Propositions~\ref{prop:threepass} and \ref{prop:atomless}
+to faithful continuous isometric right actions of \(\R\times G\)
+preserving rank and degree, fixing every degree-zero cut and
+carrying \(K_w(P)\) to \(K_w(P_y)\). The comparison claim concerns
+the stated two-point specialization of (8.26) and (8.27) only.
+
+\paragraph{Common construction.}
+On the label spaces below take bounded nonnegative compactly
+supported measurable profiles modulo null sets. Select rows by
+subgraphs \(0<h<P(\omega)\). Use a measure-preserving action
+preserving each fixed row class, with strong \(L^1\) continuity
+on subgraph indicators (by density of continuous compactly
+supported functions for these translations). At reference width
+\(w_0\) subdivide any finite family of subgraphs and fixed blocks
+into Boolean atoms of their union. With rank unit \(1/k\) use
+\(\lfloor k\,{\rm mass}\rfloor\) rows per atom, distributing
+rounding deficits within fixed blocks among positive atoms to
+make their integer totals exact. In \(kw_0\) columns use independent
+indeterminates in allowed positions over a rational function field.
+Take common nullspaces.
+
+Use an ultrafilter containing every tail under enlargement of the
+finite family and increasing precision, with divisible \(k\)
+large enough that total normalized rounding error tends to zero.
+Quotient by zero limiting rank distance and complete the lattice
+generated by kernels and the specified fixed spaces. Meets and
+joins are nonexpanding in each argument. Arbitrary joins exist:
+accumulate finite joins approaching the supremum of finite join
+ranks. Their increasing sequence is Cauchy by rank differences
+and adding any given member cannot increase the limiting rank.
+This gives the least upper bound, and meets follow dually.
+
+Compare any finite expression with its translate by aggregating
+atoms by membership and row class on a common tail. Retain the
+smaller row count in each matching class. The discarded normalized
+rank is \(o(1)\) per occurrence. Renaming independent variables
+identifies the ranks, keeping auxiliary parameters fixed. Thus all
+distances agree, giving an isometry on the quotient. Inverse
+translations and the group law extend from generators to the
+completion, preserving arbitrary meets and joins. Kernel distance
+is bounded by subgraph symmetric difference mass, hence continuity
+extends by isometry and density. At width \(w>0\) use \(w_0P/w\)
+and scale rank and degree by \(w/w_0\) and its square.
+
+\paragraph{Three kernels.}
+Take \(w_0=4,\ k=4n\) and four colors \(0,1,2,3\), each carrying
+Haar probability on \((\R/\mathbb Z)^2\times G\). Translate by
+\((s,\sqrt2s)\) on the torus and multiply on the right on \(G\).
+Use column blocks \(O,A_1,A_2,A_3,U\) of dimensions
+\(8n,2n,2n,2n,2n\), with \(S=\sum A_i\).
+Color zero up to height two uses only \(O\), color \(i>0\)
+up to height \(3/2\) uses all except \(A_i\), and other rows
+are free. Any at most \(16n\) rows are independent by Hall's
+theorem. A subfamily confined to color zero has at most \(8n\)
+rows, one restricted positive color with possible zero has at most
+\(14n\), and two positive colors or a free row see all columns.
+A matching gives a unique determinant monomial.
+Thus ranks equal \((w-\mu_P)_+\), and meets use profile maxima.
+
+Take \(W\) from an independent generic map modulo \(S\) to
+dimension \(2n\). For \(m_0\) zero-class rows and \(m'\) others,
+restriction to \(S\) has rank at least \(\min(m',4n)\) since
+each other row sees at least \(4n\) columns there. If \(m'<4n\)
+the kernel modulo \(S\) has dimension \(10n-m_0\ge2n\).
+Otherwise intersection with \(S\) has dimension at most \(2n\).
+Maximal restriction rank of the map therefore gives \(D=1/2\)
+or \(y\le1/2\), exactly the dichotomy needed for the degree table.
+The complete zero block gives \(K=S+U\), and adding each full
+positive block gives \(A_i\). Hence \(J_1(S)=1/10000\) persists.
+
+\paragraph{Atomless model.}
+Use \(w_0=1,\ k=10n\) and the full \(\R\times G\) with product
+Haar measure and free rows. Appending \(bk\) independent rows
+defining \(W\) gives \(|B\cap W|=(|B|-b)_+\) for each kernel.
+Thus the same table applies. In the measurable product use
+integrated distance and the fiberwise action. Completeness follows
+by a summable-distance subsequence, arbitrary joins by the finite
+rank approximation above, and continuity by bounded convergence.
+At \(w=2+1/450\) use any profile of mass \(1/450\), for instance
+\(\one_{(-L,0)}/(450L)\). This preserves the atomless endpoint
+\(1/4\). Constant sections detect faithfulness. In both spaces
+a nonidentity translation moves a small open set off itself
+(the torus flow has trivial kernel). For subgraphs there of small
+height and union mass below width, kernel distance equals positive
+symmetric difference mass.
+
+Both tables depend only on rank and intersection rank with fixed
+\(W\). To see that all degree-zero objects are fixed, write
+\(y=|X\cap W|,\ D=|X|-y\), and \(b\) for the respective corank.
+On \(D=0,\ y>0\), substitution of the extra corner at \(t=y+b\)
+and zero source bounds degree by
+\(-\kappa N(w_0-b-y)y\) (use \(e>0\) on the active piece).
+Equality at \(y=w_0-b\) gives \(W\). On \(D=b\) only the full
+space has zero degree. Strict convexity in \(D\) excludes interior
+zeros. In the product, nonpositive degrees of integral zero vanish
+almost everywhere.
+
+Finally \cite[lines 45997--46005]{RH} requires
+\(\deg X_s=e^s\deg X\). Each static table assigns a fixed strictly
+negative degree to a kernel of fixed width and mass \(0<\mu_P<w\).
+Translation preserves both parameters, contradicting this identity
+for \(s\ne0\). This excludes the unchanged tables only. Existence
+of other models with arithmetic homogeneity remains open.
 
 \section{The full zero spectrum and the quotient problem}\label{sec:frequency}
 \subsection{Oscillatory waves and spectral energy}
@@ -4514,7 +4693,7 @@ of a moving family.
 
 \subsection{Uniform strict cost margin and gains from several frequencies}
 \label{sec:margin}
-\begin{proof}[Completion of Theorem~\ref{thm:H}]
+\begin{proof}[Elliptic margin in Theorem~\ref{thm:H}]
 Fix \(r\ge2\). In the notation of \eqref{eq:single} put
 \(A=K_w(T)\le K,\ t=|A|>0,\ d\alpha=(T-P)d\kappa,\ v=\rho\gamma\).
 Then \(M=\int d\alpha=r-t,\ q=\int v\,d\alpha,\ Q=\theta+q\).
@@ -4802,6 +4981,68 @@ By \eqref{eq:frequency},
 \(M^2N(c_0/\sqrt\delta)\ll\delta M\), giving the result.
 \end{proof}
 
+\paragraph{Translation and stability of prefixes.}
+On translatable core cuts use the continuous isometric right action
+of \cite[lines 45791--45799, 45995--46005, 46092--46122]{RH},
+with the common labels and local hypotheses there. For \(y=(s,g)\)
+write \(P_y(x,\gamma)=P(x-s,\gamma g^{-1})\). Then
+\begin{align*}
+ (\mu,\nu,q)(P_y)&=(\mu_P,e^s\nu_P,e^{s/2}q_Pg),\\
+ K_w(P)_y&=K_w(P_y),\qquad \deg(X_y)=e^s\deg X .
+\end{align*}
+Rank, meets and joins are preserved. Thus energy scales by \(e^s\),
+as do score and capacity on changing source to \(e^su\).
+Both extremal maximizing prefixes translate accordingly. The right
+angular stabilizer of the background is trivial since \(\theta g=\theta\)
+forces \(g=1\).
+
+For horizontal translation set
+\[
+ a_L(s)=\frac{16e^L}{L}(1-e^{-\min(|s|,L)/2}),\qquad
+ \Delta(K_L,(K_L)_s)=2\min(r,a_L(s)).
+\]
+Indeed for \(0<s<L\), \(P_s=e^{s/2}P\) on the overlap.
+The left strip integrates to \(a_L(s)\) by Haar averaging,
+and disjoint supports give the full mass \(16(e^L-e^{L/2})/L\).
+Symmetry gives \(\|P-P_s\|_1=2a_L(s)\), so the maximum rule
+gives intersection rank \((r-a_L(s))_+\) and the asserted rank
+distance. Fixed nonzero shifts eventually give zero intersection,
+hence prefix distance \(2|A_L|\), tending to zero exactly for
+vanishing ranks. At \(s/(Le^{-L})\to c\) the lost profile mass
+tends to \(8|c|\).
+
+For \(s=o(Le^{-L})\) let \(C=K\cap K_s\).
+For positive shifts the maximum is \(P_s+U\) with \(U\) the
+left strip, \(\mu_U=a_L(s)=o(1)\), \(\nu_U\le e^{-2L+s}\mu_U\).
+By (11.5) on the fixed squared angular polynomial,
+\(\xi(U)\le O_E(L^{-2})\). Dropping savings in (11.4) gives
+\[
+ -\deg C\le-\deg K_s+w\nu_U+\xi(U)\le-\deg K+o(1).
+\]
+Translate the positive-shift intersection back for negative shifts.
+Since \(H_L(r)-J_r(K)=o(1)\) by the mean and support of \(Z_\theta\),
+for fixed \(u>0,\ X\le K\),
+\[
+ J_u(X)-J_u(X\cap C)\le J_u(X+C)-J_u(C)\le o(1)
+\]
+by comparison at \(r\), paying at most \(|u-r|\mu_U\)
+(with strip mass for \(|s|\)). The translated side uses \(e^sr,e^su\)
+and the same estimate. The two scores on \(C\) differ uniformly
+by \(o(1)\), as do their optima on the respective backgrounds.
+Thus for a translatable near optimizer \(X\) of loss \(o(1)\),
+both restrictions of \(X,X_s\) to \(C\) are near optimizers
+in \(K\), each losing rank at most \(a_L(s)\).
+Their meet and join are also near optimizers by supermodularity.
+For either such \(Z\) and \(0<h<u\),
+\[
+ \frac{H_L(u)-H_L(u-h)-o(1)}h\le |Z|
+ \le\frac{H_L(u+h)-H_L(u)+o(1)}h .
+\]
+Take \(L\to\infty\) before \(h\downarrow0\). At differentiability
+points of \(H(u)=f_{r,\theta}(u/r)\) the rank difference vanishes,
+so \(\Delta(X,X_s)=o(1)\). This scale cannot move a fixed band
+to low frequency.
+
 \subsection{The quotient bound and short-band tests}\label{sec:quotient}
 For a rational cut \(A\le K\) take \(Q_A=\widetilde K/\widetilde A\)
 and put \(c_L(Y)=-\deg Y-\nu_P|Y|\) for either object.
@@ -4899,6 +5140,38 @@ again proves \eqref{eq:dual}. Since \(k_B\le q\), the displayed
 condition follows already from
 \(|A\cap B|\ge(r-\beta)q/(d+\Delta-u)\).
 Neither test requires the unknown quotient degree.
+
+\paragraph{What low frequency supplies.}
+Assume the general-position rule (10.8) of
+\cite[lines 46000--46003, 46213--46217]{RH} and
+\cite[lines 45888--45918]{BSD}. Fix \(L\), visible \(A\le K\)
+and regular \(Q\) of mass \(0<q<r\). Write \(y=(s,g),a=e^s\)
+and use colon for image rank in the quotient. Then
+\[
+ \lim_{a\to0}|A:K_w(Q_y)|=\sup_y|A:K_w(Q_y)|
+ \ge |A|/\lceil r/q\rceil\ge |A|q/(r+q).
+\]
+Indeed take that many disjoint translates off the background.
+The final intersection with \(A\) vanishes by the maximum rule.
+Each successive loss is bounded by the original image rank.
+For such a translate the loss equals that against \(B=K_w(P+Q_y)\).
+Yet with \(e_L=E(P,r)-r\) the central bound gives
+\begin{align*}
+ G_L(B)&:=J_u(B)-J_u(K)+uq\\
+ &=E(P,r)-E(P+Q_y,r-q)-(r-q)a\nu_Q\\
+ &\le e_L+2r\sqrt a\,|q_Q|.
+\end{align*}
+Thus \(\limsup_{L\to\infty}\limsup_{a\to0}G_L(B)/q\le0\)
+for fixed \(Q\). For varying profiles choose translations low enough
+for both an \(o(q)\) projection error and \(\sqrt a|q_Q|=o(q)\)
+at fixed mass. Conversely for a maximizing prefix of rank at least
+\(\alpha>0\), \(h=r\) and \(d<u<\min(1,d+\Delta)\), fix
+\(u<\beta<r\) with \((r-\beta)/(r-u)<\alpha/(2r)\),
+then fix sufficiently small \(q\). The preceding high-gain test
+loses at most this smaller fraction plus \(o(1)\), whereas the
+low-frequency limit loses at least \(\alpha/(r+q)\) per unit mass.
+This separates the positions. The supremum gives no lower bound
+at the high-gain position required for \eqref{eq:dual}.
 
 \subsection{Merging bands and the cost of localization}\label{sec:merge}
 \begin{proposition}[Disjoint bands]\label{prop:merge}
@@ -5033,13 +5306,364 @@ The ball has center \((g-\beta)/(2k)\) and radius
 \(\sqrt{I_2}/(2k)\). Moving along the positive constant attains
 the bound. This optimization makes no claim for outside tails.
 
+\subsection{Joint spectrum under higher-mode inputs}\label{sec:joint}
+Here and below \(n\) locally denotes angular order. Tier 2+ adds
+the following data of \cite[lines 275--321, 47211--47228,
+47263--47338]{RH}. The elliptic rectangle estimates alone do
+not supply these inputs. Use the unitary variable (arithmetic
+variable minus \(n/2\)), entire completions, reflection about
+\(1/2\) with constant root number, critical-line zeros and local
+inverse roots of modulus at most one, including bad primes
+(use inertia invariants and the monodromy kernel after taking
+symmetric powers). Assume (11.11) uniformly for disjoint intervals
+of lengths at most the chosen short length, and (11.5) for each
+fixed angular degree.
+
+For non-CM take every \(\operatorname{Sym}^n E,\ n\ge1,\ d_n=n+1\).
+For CM use just odd \(n\ge1,\ d_n=2\), the self-dual induction of
+the primitive character underlying \(\chi^n\) for the unitary Hecke
+character of the CM field \(K_0\). Assume the direct sum decomposition
+also at ramified places, conductor compatibility and reflection
+for these entire factors. The two reciprocal weight lines are
+exchanged, giving one new block between orders \(n-2,n\)
+(start with the elliptic block). Entire factorization transfers
+the critical line. Its conductor is
+\(D_n=|\operatorname{disc}K_0|\,{\rm N}\mathfrak f(\chi^n)\).
+Write \(\Lambda_*=C_*L_*\), with conductor factor \(D_n^{s/2}\)
+also in the non-CM case. The gamma factors and ordinary gamma
+arguments at \(s=1/2+X\) are
+\[
+\begin{array}{lll}
+ {\rm CM}&\Gamma_{\mathbb C}(s+n/2)&X+(n+1)/2\\
+ {\rm non\!-\!CM},\ 0\le k<n/2&
+ \Gamma_{\mathbb C}(s+n/2-k)&X+1/2+n/2-k\\
+ {\rm extra,\ even}\ n\ {\rm(non\!-\!CM)}&
+ \Gamma_{\R}(s+\epsilon)&(X+1/2+\epsilon)/2
+\end{array}
+\]
+where \(\epsilon=(n/2\bmod 2)\),
+\(\Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s)\),
+\(\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)\).
+Write \(b_*(p^k)\) for the sum of local inverse roots to power \(k\).
+
+\paragraph{Order and the common second primitive.}
+Put \(F(z)=\Lambda_*(1/2+z)\). For fixed sufficiently small
+\(H<\min(\ell/10,(\log2)/2)\), (11.11) applied to two length
+\(a\) intervals separated by center distance \(v\) gives
+\[
+ B_a(v)=\sum_{p,k}(\log p)p^{-k/2}b_*(p^k)
+ (a-|v-k\log p|)_+=O_{*,H}(1),\quad 0<a\le H,\ v\ge0 .
+\]
+Take the trace difference in CM, restoring finitely many primes
+by absolute summability. For \(v<a\) the sum vanishes.
+Its Laplace transform for \(\sigma=\Re z>0\) is
+\(-[2\sinh(az/2)/z]^2(L_*'/L_*)(1/2+z)\)
+by continuation from absolute convergence. For \(|T|=|\Im z|\ge\pi/H\)
+choose \(a=\pi/|T|\), so the hyperbolic sine has modulus at least
+one. Thus the logarithmic derivative is \(O_*((1+T^2)/\sigma)\)
+for \(0<\sigma\le1\). Horizontal integration from one, the
+Euler product, bounded gamma factors and reflection give
+\[
+ \log^+|F(z)|\ll_*(1+T^2)(1+\log(1/|\sigma|)),\quad 0<|\sigma|\le1 .
+\]
+Compactness handles low heights. Area submeans on radius \(1/2\)
+disks for \(|\sigma|\le1/2\) absorb the integrable logarithm.
+Apply maximum modulus to \(F(z)e^{-\epsilon z^4}\) in this
+full strip \(|\sigma|\le1\). On horizontal edges
+\(\Re z^4\ge T^4-6T^2\), on vertical edges \(\Re z^4\ge-8\).
+Send height to infinity before \(\epsilon\downarrow0\).
+Outside this strip, real-axis Stirling,
+\(|\Gamma(x+iy)|\le\Gamma(x)\) for \(x>0\), and reflection
+give growth \(\exp(O_*((1+|z|)\log(2+|z|)))\), hence order at most one.
+
+Let \(m_\lambda=m_{n,\lambda}\) count zeros at \(i\lambda\) of \(F\).
+For each ordinary gamma argument \(\alpha+\beta z\) list
+\((\alpha+k)/\beta,\ k\ge0\), with repetitions in \(\mathcal D\).
+For \(K_*=-\sum b_*(p^k)D_{p,k}\) including bad primes,
+\begin{align*}
+ H_*(x)&=\int_0^{|x|}(|x|-v)K_*(dv)\\
+ &=m_0x^2/2-(C_*'/C_*)(1/2)|x|\\
+ &\quad+\sum_{\lambda>0}\frac{2m_\lambda(1-\cos\lambda x)}{\lambda^2}
+ -\sum_{a\in\mathcal D}\frac{1-e^{-a|x|}}{a^2}.
+\end{align*}
+Indeed Hadamard pairing and reflection give
+\(F'/F=m_0/z+\sum_{\lambda>0}2m_\lambda z/(z^2+\lambda^2)\).
+Subtract the completion derivative, whose increment is
+\(\sum_a(1/a-1/(z+a))\), and divide by \(z^2\).
+This is the one-sided Laplace transform of both sides for
+\(\Re z>1/2\). Both series converge absolutely uniformly by
+order and the gamma list. Deleting primes preserves the empty
+neighborhood of zero but adds the corresponding integrated atoms
+to the primitive, possibly unbounded. Their second derivatives
+cost \(O_*(1/N)\) against \(b_{\lambda,N}\) by finite variation.
+The truncation and resonance proof of \eqref{eq:pairing} therefore
+gives the same uniform pairing with \(\widetilde K_*,m_\lambda\).
+
+\paragraph{Angular coordinates.}
+In CM use \(Y_n=\psi_n\) in four real coordinates,
+\(\psi_n(zj^a)=z^nj^a,\ |z|=1,\ a=0,1\).
+The relations \(j^2=-1,\ jz=\bar z j\) give a homomorphism
+precisely for odd orders. Averaging conjugations by \(1,i,j,ij\)
+kills imaginary parts. The trace is \(2\Re\psi_n(h_p^k)\)
+for good Frobenius \(h_p\), by the trace difference. The real
+part vanishes if the powered element lies in \(U(1)j\).
+In particular \(h_p\in U(1)j\) gives real part \(-1\) at \(k=2\).
+
+Otherwise use \(\pi_n=\operatorname{Sym}^n(\mathbb C^2)\)
+in a unitary basis and real orthonormal coordinates of
+\(Y_n=\pi_n/\sqrt{d_n}\) for the real Hilbert--Schmidt product.
+Indeed the standard commuting antiunitary
+\((z,w)\mapsto(-\bar w,\bar z)\) induces one with square
+\((-1)^n\). Conjugation by it fixes a real form of dimension
+\(d_n^2\) on which the Hermitian product is real. Schur
+orthogonality implies full complex span, hence full real span
+in that form. The same orthogonality (circle integration with
+half weight on each component in CM) gives unit length, zero
+mean and
+\[
+ \int Y_nY_l^{t}=\one_{n=l}I/d_n^2,\qquad
+ \int_G Y_n(\gamma v h_p^{\pm k}v^{-1})\,dv
+ =b_*(p^k)Y_n(\gamma)/d_n .
+\]
+The latter follows by Haar conjugation and trace, invariant
+under inversion. Entries are angular polynomials of degree at
+most \(n\). Fourier transform complexifies these real coordinates:
+\[
+ U_n(x)=\int_G\rho Y_n T\,d\gamma,\qquad
+ Q_{n,\lambda}(T)=\int e^{-i\lambda x}U_n(x)\,dx .
+\]
+
+\begin{proposition}[Joint part of Theorem H]
+For every regular \(T\) and \(t>0\),
+\begin{equation}\tag{29}\label{eq:joint-spectrum}
+ E(T,t)\ge\sum_n\frac{d_n}{2}
+ \sum_{\lambda\ {\rm signed}}m_{n,\lambda}\|Q_{n,\lambda}(T)\|^2 .
+\end{equation}
+Count the center once per block and retain coincidences across
+blocks. Order one recovers \eqref{eq:frequency}. Per signed
+ordinate the CM coefficient is one, and the raw non-CM matrix
+Hilbert--Schmidt coefficient is \(1/2\), since complexifying the
+real basis preserves the norm and normalization divides its
+square by \(d_n\). At every \(L\ge1\), \(Q_{n,\lambda}(P_L)=0\)
+for every indicated \(n>1\) and all real \(\lambda\).
+\end{proposition}
+\begin{proof}
+The last identity follows from angular orthogonality to constants
+and order one. Fix finitely many signed frequencies in finitely
+many blocks, symmetric in each block. Put
+\(z_{n,\lambda}=Q_{n,\lambda}(T)\),
+\(f_n=-\sum_\lambda z_{n,\lambda}b_{\lambda,N}\), real by conjugacy.
+Use a single window to the right as in Lemma~\ref{lem:osc},
+\[
+ \rho W=B\one_I/N+\sum_n d_n^2Y_n\cdot f_n,\qquad
+ S_j=\sum_{n,\lambda}d_n^2|\lambda|^j\|z_{n,\lambda}\|
+ \quad(j=0,1)
+\]
+with unit weights at \(j=0\). Take \(B>1+\|\phi\|_\infty S_0\).
+The lemma's subdivision proof applies verbatim with degree
+\(2\max n\), upper bound \(U=B+\|\phi\|_\infty S_0\) and bound \(2U(\|\phi'\|_\infty S_0+\|\phi\|_\infty S_1)\)
+for the derivative of \((N\rho W)^2\). Thus the piece costs total
+\(O(1/N)\) and \(\mu_W<t\) eventually.
+
+Apply (11.4) at \(\mu_T+t\) as for \eqref{eq:frequency}.
+The omitted mixed terms cost at most
+\(2\|\rho W\|_\infty\|\rho T\|_1
+\sum_{\log p\le{\rm diam}_x T}\log p/(\sqrt p-1)=O(1/N)\).
+The scalar terms have the same \(O(1/N)\) upper bound for some
+origin by averaging over a unit interval. Haar averaging removes
+cross orders. At positive lag the self coefficient is
+\(d_n^4d_n^{-2}b_*/d_n=d_nb_*\), and each mixed order gives
+\(d_n^2b_*/d_n=d_nb_*\). The even kernel doubles the self term
+and supplies both mixed orders. Thus the angular increment is
+\[
+ \sum_n(d_n/2)\{\widetilde K_*[f_n,f_n]+2\widetilde K_*[U_n,f_n]\}.
+\]
+By the uniform pairing and bounded \(L^1\) norms the braces equal
+\(D'_n-2D'_n+o(1)\), where
+\(D'_n=\sum_\lambda m_{n,\lambda}\|z_{n,\lambda}\|^2\),
+since opposite signs pair by the bilinear dot product.
+Now \(0\le E(T+W,t-\mu_W)\le E(T,t)-\sum_n d_nD'_n/2+o(1)\).
+Take \(N\to\infty\) before the supremum over finite sets.
+\end{proof}
+
+
+\begin{lemma}[Uniform positive heights]
+For \(T\ge3e^{60}\), uniformly in the indicated orders,
+\(N_n^+(T):=\sum_{0<\lambda\le T}m_{n,\lambda}
+\ge d_nT\log T/384\).
+\end{lemma}
+\begin{proof}
+Put \(S(X)=F'(X)/F(X)=\sum_\lambda m_\lambda X/(X^2+\lambda^2)\).
+The gamma arguments in the table have derivative weights \(1,1,1/2\)
+respectively, totaling \(d_n/2\) per block. For \(x\ge2\),
+\[
+ |(L_*'/L_*)(1/2+x)|/d_n
+ \le2^{2-x}\sum_{k\ge2}(\log k)k^{-5/2}\le2^{2-x}
+\]
+by \(\log k\le\sqrt k\) and integral comparison.
+Euler's limit for the digamma function, comparing the sum of
+\(1/(y+k)\) with its integral, gives
+\(\log y-1/y\le\Psi(y)\le\log y\), with \(\Psi\) increasing.
+For \(X\ge40\) every argument is at least \(X/2\) and at most
+doubles on doubling \(X\). Thus
+\[
+ S(X)/d_n\ge\tfrac12\log X-3,\qquad
+ \max(S(2X),S(X/10))-S(X)\le2d_n .
+\]
+Indeed the gamma constants cost at most \(\log(2\pi)\) per unit
+weight, the digamma increase at most \(\log2+2/X\), and
+\((\log D_n)/2\ge0\) cancels in differences.
+For \(\log X\ge60\),
+\[
+ S(X)-\tfrac34S(2X)-\tfrac1{10}S(X/10)
+ \ge d_n(3\log X/40-43/20)\ge d_n\log X/32 .
+\]
+Each signed zero contributes per multiplicity \(k(\lambda/X)/X\),
+\[
+ k(v)=\frac1{1+v^2}-\frac{3/2}{4+v^2}-\frac1{1+100v^2}.
+\]
+Here \(k(0)=-3/8,\ k\le1\), and the first two terms sum to
+\((5-v^2)/(2(1+v^2)(4+v^2))\). Hence
+\(2N_n^+(\sqrt5 X)\ge d_n X\log X/32\).
+Take \(X=T/3\) and \(\log X\ge(\log T)/2\).
+\end{proof}
+For fixed \(c>0\), summing on the upper half of the order range
+gives respectively in CM and non-CM, as \(U\to\infty\),
+\[
+ \sum_{\substack{3\le n\le U\\n\ {\rm odd}}}N_n^+(cU)
+ \gg_c U^2\log U,\qquad
+ \sum_{2\le n\le U}\frac{n+1}2N_n^+(cU)\gg_c U^4\log U .
+\]
+
+\paragraph{Exact global Lipschitz constant.}
+Extend \(\Phi_{n,\lambda}(\rho\gamma)=\rho^{1-2i\lambda}Y_n(\gamma)\)
+by zero at zero. Its optimal constant is
+\[
+ H_{n,\lambda}=\max(\sqrt{1+4\lambda^2},a_n),\qquad
+ a_n=\begin{cases}n&{\rm CM},\\
+ \sqrt{n(n+2)/3}&{\rm non\!-\!CM}.\end{cases}
+\]
+Radial and tangential derivatives are orthogonal by real unit
+length. In CM the circle speed is \(n\). Otherwise translate a
+unit tangent to the identity and conjugate to \(\diag(i,-i)\).
+The squared speed is \(\sum_{k=0}^n(n-2k)^2/(n+1)=n(n+2)/3\).
+Integrate on segments avoiding zero and use norm preservation
+through zero. Across CM planes the images remain orthogonal,
+so distance is preserved. Local quotients give sharpness.
+
+\subsection{Four finite-width consequences}\label{sec:rates}
+Assume Tier 2+ and \(L\ge1\) throughout. Use the notation of
+Sections~\ref{sec:margin} and~\ref{sec:cmrigid}, with
+\(\mathcal E=E(T,t)-r|\theta+q|^2,\ c_0=1/64\).
+For \(n>1,\ n,|\lambda|\le U\), the entire moment comes from
+\(d\alpha\), and \(H_{n,\lambda}\le\sqrt5 U\).
+
+\begin{proposition}[Cubic CM wave barrier]
+At \(r=2\) in CM, for \(\delta=2C^2-1\downarrow0\),
+\[
+ 0\le\sup_{X\in\mathcal S_L}J_1(X)\ll_E\delta^3/\log(1/\delta).
+\]
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:sums} consider a positive single score.
+In Proposition~\ref{prop:wavebarrier} take \(0<\delta\le1/4\).
+Then \(0<x<2\delta,\ x\le M\),
+\((\mathcal E+\mathcal D)/t\le\delta M,\ J_1\le2\delta M\).
+The quantity \(\mathcal D/t\) dominates the mean square integral
+about the centers \(-2\omega_i/(2\pm x)\), each within \(2\delta\)
+of \(-\omega_i\). Thus
+\(D_0=\sum_i\int_i|v+\omega_i|^2d\alpha
+\le(2\delta+8\delta^2)M\le4\delta M\).
+Take \(U=c_0/\sqrt\delta\). Each indicated odd moment differs from
+\(\sum_iM_i\Phi_{n,\lambda}(-\omega_i)\) by at most
+\(\sqrt5 U\sqrt{MD_0}<M/8\).
+Orthogonality gives target norm at least \(SM/\sqrt2\ge3M/8\)
+for all sufficiently small \(\delta\). Hence \eqref{eq:joint-spectrum}
+and the count give \(M^2U^2\log U\ll_E\mathcal E\le2\delta M\).
+This proves the upper bound. Zero is admissible.
+\end{proof}
+
+\begin{proposition}[Equimodular CM single kernels]
+At \(r=2,\ C=S\) in CM, for a positive-rank single kernel \(A\),
+\[
+ 2-|A|\ll_E\varepsilon^{2/3}/\log^{1/3}(1/\varepsilon),
+ \qquad \varepsilon=\bar c(A)-1\downarrow0 .
+\]
+\end{proposition}
+\begin{proof}
+Now \(D_0=D_{\rm CM}\le\varepsilon,\ \mathcal E\le2\varepsilon\)
+and target norm is at least \(M/2\). At zero error any positive
+height in order three forces \(M=0\). For \(M\le\varepsilon^{3/4}\)
+the claim follows directly. Otherwise \(U=c_0\sqrt{M/\varepsilon}
+>c_0\varepsilon^{-1/8}\), so the preceding error is below \(M/8\)
+and \(M^2U^2\log U\ll_E2\varepsilon\). Since
+\(\log U\ge\log(1/\varepsilon)/16\) eventually, the result follows.
+There is no width remainder or assertion of this rate for sums.
+\end{proof}
+
+\begin{proposition}[Non-CM margin at every width]
+For any zero of the non-CM block of angular order \(n\ge2\) and ordinate \(\lambda\),
+\[
+ \bar c(X)>d+\frac{8}{9rH_{n,\lambda}^2}
+ \qquad(X\in\mathcal S_L,\ |X|>0).
+\]
+For \(n\ge3\) one may replace \(8/9\) by one.
+\end{proposition}
+\begin{proof}
+Set \(H=H_{n,\lambda},\ b=(n+1)m_{n,\lambda}/2,\ z=t/r\).
+Comparison at \(-\theta/r\) gives
+\(M/r\le H\sqrt{MD}+\|Q_{n,\lambda}(T)\|\).
+Cauchy applied to \(D+b\|Q_{n,\lambda}(T)\|^2/t\) and
+the cost identity of Section~\ref{sec:margin} give
+\[
+ rH^2(\bar c(A)-d)\ge
+ \frac{r-1}rH^2z+\frac{(1-z)^2}{1-z+z/(bH^2)} .
+\]
+Since \(H^2\ge8/3\), the denominator is strictly below one for
+\(z>0\). For \(z<1\) the result follows from
+\(4z/3+(1-z)^2=8/9+(z-1/3)^2\), and at one from the first term.
+For \(n\ge3\) the linear coefficient is at least \(5/2\).
+Transfer by the probability weights of Proposition~\ref{prop:sums}.
+\end{proof}
+
+\begin{proposition}[Non-CM high-gain mass]
+Let \(T\ge P_L\) be regular with \(0<M=\mu_T-\mu_P<r\).
+For \(G=G_L(K_w(T)),\ e_L=E(P,r)-r\),
+\[
+ M\ll_{E,r}\eta^3/\log(1/\eta),\qquad
+ \eta=r-(G-e_L)/M\downarrow0 .
+\]
+No localization in \(U_\beta\) is required.
+\end{proposition}
+\begin{proof}
+Set \(b=t+rM=r+(r-1)M\). Direct expansion yields
+\[
+ \eta M=(r-r^2/b)M+t\int|v+r\theta/b|^2d\alpha
+ +r|q+rM\theta/b|^2+\mathcal E .
+\]
+Thus \(\eta>0,\ M\le r\eta/((r-1)(r-\eta))\) for small \(\eta\),
+so \(t\ge r/2,\ r/b\ge1/2\). With \(U=c_0/\sqrt\eta\)
+comparison at \(-r\theta/b\) costs at most
+\(\sqrt{10/r}\,c_0M<M/8\). Each moment has norm at least \(3M/8\).
+Consequently \(M^2U^4\log U\ll_E\mathcal E\le\eta M\).
+For \(G\ge\beta M-o(1)\) first fix \(1<\beta<r\) near \(r\),
+then pass to a positive limiting mass subsequence, where \(e_L=o(1)\).
+This bounds \(\limsup M\) by the same order in \(r-\beta\)
+as \(\beta\uparrow r\), also for the merged kernel of
+Proposition~\ref{prop:merge}. Zero limiting mass is automatic.
+\end{proof}
+
 \section{Scope and open questions}\label{sec:open}
 Under Tier 2, Proposition~\ref{prop:sums} and
 Section~\ref{sec:margin} give a uniform strict gap for two kernels
 and for finite sums passing the stated rank and weight tests.
 Propositions~\ref{prop:threepass} and \ref{prop:atomless}
-show that even all two-point comparisons allow a three-kernel
-overshoot and an atomless endpoint in separate abstract lattices.
+give distinct abstract lattices passing the stated two-point comparison family (8.26)--(8.27).
+The former permits three-kernel overshoot and the latter an atomless
+endpoint. Arithmetic degree scaling excludes both static tables.
+The Tier 2+ estimates hold uniformly for \(L\ge1\), but neither
+the two-interpolation criterion nor low-frequency separation
+settles general arithmetic triples or arbitrary optimal prefixes.
 Merging improves the CDF near one but does not yield a support
 gap. For arithmetic
 slope prefixes it remains to prove the intersection hypotheses
@@ -5148,12 +5772,13 @@ All 744 lower endpoints are positive.
 For the defect, bracket \(B^a(u)\) first at \(u=1/10\), then at
 \(u=H(1-B^a(1/10))^2/(1/10)\), by the sign of
 \(\mathcal L\) (positive means lower the upper end).
-Start at \(60000000000\) and \(99999999999\) in units of
-\(10^{-11}\), valid since \(1-2u<B^a(u)<1-u\) and
+Start at \(6\cdot10^{17}\) and \(10^{18}-1\) in units of
+\(10^{-18}\), valid since \(1-2u<B^a(u)<1-u\) and
 \(0.01<u<0.2\). Bisect rounding midpoints down to integer units
-until widths are at most one and 512 units respectively.
+until widths are at most \(10^4\) and \(10^7\) units respectively.
 Substitution in \(B^a(y)-B^a(w)-(w-y)A'(w)\) using the equality
-ODE gives the stated lower bound. See
+ODE encloses \(\Delta\). Multiply by \(B^a(w)\) to enclose
+the comparison increment \(B\Delta\). See
 \texttt{scripts/verify\_certificates.mjs} for the integer operations.
 
 \section*{AI assistance disclosure}
