@@ -5,9 +5,9 @@ authors:
   - name: "OpenAI"
   - name: "Gemini"
   - name: "omoriray"
-version: "3.0.0"
-date-released: "2026-12-24"
-abstract: "Under the stated arithmetic hypotheses at zero background, a four-vertex repeated pivot gives a quadratic envelope and bounds the rank-two critical value by 1/2 for every unit quaternion phase, including CM. Equality requires masses 3/4 at 1/3 and 1/4 at one. If the lower support endpoint is 1/4, the bound falls to 6 - 4 sqrt(2), neither endpoint carries mass, and the triangle threshold is exact. Arithmetic attainment remains open. Finite probe blocks improve the support chord in every rank at least two."
+version: "4.0.0"
+date-released: "2026-12-26"
+abstract: "Under the stated joint volume hypotheses, the rank-two critical value f(1/2) is strictly below 247/500 for every unit phase, including CM. At lower endpoint 1/4 the four-vertex bound is 6 - 4 sqrt(2). Shifted pivots give rank-three bounds of 1.432614 for all phases and 1.357314 for equal costs. With additional scalar and elliptic rectangle estimates, wave kernels prove critical positivity for ranks at least two except possibly for equimodular CM phases at rank two. A matrix zero test identifies the limits of positivity arguments in every dimension."
 preferred-citation:
   type: unpublished
   title: "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions"
@@ -17,4 +17,4 @@ preferred-citation:
     - name: "omoriray"
   year: 2026
   month: 12
-  notes: "Paper 4, preprint v3.0.0, December 24, 2026."
+  notes: "Paper 4, preprint v4.0.0, December 26, 2026."

@@ -2,8 +2,8 @@
   "title": "Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "3.0.0",
-  "publication_date": "2026-12-24",
+  "version": "4.0.0",
+  "publication_date": "2026-12-26",
   "creators": [
     {
       "name": "OpenAI"
@@ -15,7 +15,7 @@
       "name": "omoriray"
     }
   ],
-  "description": "Conditional on the stated theorems and proof inequalities in two December 19, 2026 OpenAI preprints, the zero-background arithmetic joint volume has a single-edge slope law supported in [1/r^2,1] for each fixed unit quaternion phase. Under the stated arithmetic hypotheses at zero background, a four-vertex repeated pivot gives a quadratic envelope and bounds the rank-two critical value by 1/2 for every unit quaternion phase, including CM. Equality requires masses 3/4 at 1/3 and 1/4 at one. If the lower support endpoint is 1/4, the bound falls to 6 - 4 sqrt(2), neither endpoint carries mass, and the triangle threshold is exact. Arithmetic attainment remains open. Finite probe blocks improve the support chord in every rank at least two. We derive exact forest and cut-vertex formulas and identify first-order and finite-step barriers. Unconditional matrix examples separate a subset of the numerical properties. Every spanning i.i.d. real-vector compression fails the mean width comparison for r >= 2. The byline records project credits for OpenAI, Gemini, and omoriray. The project used AI assistance in research and manuscript preparation. The upstream preprints are assumed, without independent certification.",
+  "description": "Conditional on the stated theorems and proof inequalities in two December 19, 2026 OpenAI preprints, the zero-background arithmetic joint volume has a single-edge slope law supported in [1/r^2,1] for each fixed unit quaternion phase. Under the stated joint volume hypotheses, the rank-two critical value f(1/2) is strictly below 247/500 for every unit phase, including CM. At lower endpoint 1/4 the four-vertex bound is 6 - 4 sqrt(2). Shifted pivots give rank-three bounds of 1.432614 for all phases and 1.357314 for equal costs. With additional scalar and elliptic rectangle estimates, wave kernels prove critical positivity for ranks at least two except possibly for equimodular CM phases at rank two. A matrix zero test identifies the limits of positivity arguments in every dimension. We derive exact forest and cut-vertex formulas and identify first-order and finite-step barriers. Unconditional matrix examples separate a subset of the numerical properties. Every spanning i.i.d. real-vector compression fails the mean width comparison for r >= 2. The byline records project credits for OpenAI, Gemini, and omoriray. The project used AI assistance in research and manuscript preparation. The upstream preprints are assumed, without independent certification.",
   "keywords": [
     "joint volume",
     "elliptic curves",

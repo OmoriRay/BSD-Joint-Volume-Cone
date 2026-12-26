@@ -1,11 +1,11 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[![Preprint source](https://img.shields.io/badge/source-v3.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v4.0.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 3.0.0, December 24, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
+**Version 4.0.0, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 
@@ -34,39 +34,40 @@ Neither upstream preprint is independently certified here.
 | --- | --- |
 | A | Each single-edge curve determines a unique probability law of mean $1/r$. Leaf attachment integrates the old volume against this law. |
 | B | For each fixed unit quaternion phase, including CM, the slope lies in $[1/r^2,1]$ almost surely. The square root of the least supported cost is a norm. |
-| C | A four-vertex repeated pivot gives the rank-two half-bound for every unit phase. Equality requires the law $(3/4)\delta_{1/3}+(1/4)\delta_1$. |
+| C | A four-vertex repeated pivot gives the rank-two envelope. Section 7 proves the strict bound for every unit phase. |
 | D | Forests admit an exact expectation of the determinant on positive definite samples. Branch measures convolve at a cut vertex, including branches of zero mass. |
 | E | The division-free PSD derivative bound is sharp. The ratio is formed only for a positive denominator. Finite splittings from PSD zeros cannot reach positive-volume PSD or forest endpoints. |
 | F | Two unconditional random compression models have distinct slope laws. Every spanning i.i.d. real-vector compression fails the mean width comparison for $r$ at least two. |
 
-### Version 3 results
+### Version 4 results
 
-At rank two set $a=\sqrt m$, $c=1-2m$ and $z=(t-a)/(1-a)$.
-On $a\le t\le1$, Theorem C gives
+All endpoint, shifted-pivot and wave results below assume $r\ge2$.
+Rank one has the point mass at one. Write $d=1/r$, $a=\sqrt{m(\theta)}$,
+$e=\sqrt{m(1)}$ and $p_\omega=\Pr(Z_\omega<1)$.
 
-$$
-g(t^2)\le z^2/2+\frac{a-c}{1-c}z(1-z),\qquad f_{2,\theta}(1/2)\le1/2.
-$$
-
-The proof uses (8.3) and (8.49) on an indefinite base after zero
-transfer, independently of (8.45) and Proposition 6.1. If $m=1/4$,
-the critical bound drops to 6 - 4 sqrt(2), neither endpoint carries
-mass, and for $1/2<t\le1$ the matched triangle has positive volume
-exactly when $Y>1/(2t-1)$. Vanishing at $(3/4,9/4)$ forces
-$m\ge121/400$.
-
-For every unit phase, including CM, let $d=1/r$, $h=d^2/2$ and
-$m$ be the essential infimum of the slope. Extending (8.45) to
-arbitrary finite probe blocks gives, for $r \ge 2$,
-
-$$
-m\Pr(Z<1)\ge d^2,\qquad
-0\le f_{r,\theta}(d)\le (r-1)\frac{1-d-h(d-h)}{1-d^2-hd}
-<\frac{r(r-1)}{r+1}.
-$$
-
-Thus $m=d^2$ excludes an atom at one. The direct repeated-pivot
-recursion does not uniformly improve Proposition 6.2 for ranks at least four.
+- For every unit factorization $\theta=\beta\alpha$,
+  $m(\theta)p_\alpha p_\beta\ge d^2$. Matching the double cosets gives
+  $p_\theta\ge d/a$. If $a=d$, no phase has an atom at one.
+- At rank two the four-vertex comparison on a finite interval and
+  the integrated loss inequality give $f_{2,\theta}(1/2)<247/500$.
+  The former equality law is impossible. If $m=1/4$, the upper bound
+  drops to 6 - 4 sqrt(2) and the matched triangle is positive exactly
+  for $Y>1/(2t-1)$ when $1/2<t\le1$.
+- Shifted pivots give $f_{3,\theta}(1/3)<1.432614$ in general and
+  $<1.357314$ for equal costs. For $e=a$ and $r\ge3$ the improvement
+  over Proposition 6.2 is $4/r^2+O(r^{-3})$. Section 8 derives the
+  exact CM ratio threshold and lower endpoint rigidity when $a=e=d$.
+- Section 15 additionally assumes restriction costs, wave energy,
+  short interval bounds and both [rectangle estimates (11.8) and (11.9)](https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L47137-L47147),
+  including prime deletions and the elliptic critical-line hypothesis.
+  With $C_\theta=\max_{\gamma\in G}\langle\theta,\gamma\rangle$,
+  the essential supremum is at least $C_\theta^2$. Critical positivity
+  follows for all non-CM curves, CM curves of rank at least three,
+  and non-equimodular phases at CM rank two.
+- The all-dimensional matrix test respects PSD, forests, zero transfer,
+  repeated pivots and Schur positivity. It assigns no numerical volumes.
+  The strict rank-two gap $m>1/4$, positivity of Candidate A and
+  critical positivity for equimodular CM phases at rank two remain open.
 
 Under restricted scalar tests, the one-edge maximum is a fixed-point constant in
 [0.646849384240, 0.646849384270). The common-marginal two-edge
@@ -77,9 +78,7 @@ adjacent probes and exact reductions for indefinite complete graphs.
 
 The polynomial and matrix parts of E and all of F are unconditional.
 The examples in F only separate the listed numerical properties.
-Strict improvement of the support gap, positivity at the critical point,
-the optimal constant and uniqueness across arithmetic systems remain open
-for ranks at least two.
+The optimal critical bounds and uniqueness across systems remain open.
 
 ## Editions and attribution
 
@@ -111,7 +110,9 @@ bibliography order, release metadata, the two permitted edition changes,
 BigInt scalar certificates, the 101/376 square completion, the strict
 comparison at ranks 2 through 1000, triangle arithmetic and the simultaneous quadratic
 formula by permutation expansion at ranks two through six. These checks
-do not verify proofs.
+also cover the rank-three brackets, CM thresholds, the 20 and 17 positive
+coefficients, and algebra, Gram and quaternion identities. Floating-point
+regressions are separate from integer certificates. These checks do not verify proofs.
 
 Build the PDFs from the repository root with Tectonic.
 

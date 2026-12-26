@@ -33,7 +33,7 @@
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 24, 2026 (v3.0.0)}
+\date{December 26, 2026 (v4.0.0)}
 \subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
 \keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
 slope measures, positive semidefinite cone, forests}
@@ -45,14 +45,16 @@ undetermined. Assuming the arithmetic inputs specified below, we
 represent the single-edge volume by a probability law of mean \(1/r\),
 where \(r\) is the positive analytic rank. Transferring a zero from
 a complete graph gives a support gap of \(1/r^2\) for every fixed
-unit quaternion phase, including CM. At rank two a repeated pivot
-on four vertices gives a quadratic envelope for the entire critical
-arc. In particular \(f_{2,\theta}(1/2)\le1/2\), with equality only
-for the law \(\tfrac34\delta_{1/3}+\tfrac14\delta_1\).
+unit quaternion phase, including CM. For \(r\ge2\), a comparison
+on an indefinite base controls the upper tail across phases.
+At rank two a finite repeated pivot gives \(f_{2,\theta}(1/2)<247/500\).
 If the support reaches \(1/4\), the bound drops to \(6-4\sqrt2\)
 and we determine the exact threshold for positive triangle volume.
-A finite probe comparison improves the support chord in every rank
-at least two. We separate the scalar test optima from arithmetic realizability.
+Shifted pivots give strict rank-three bounds of \(1.432614\)
+in general and \(1.357314\) for equal costs. Under additional
+arithmetic hypotheses, wave kernels give \(f_{r,\theta}(1/r)>0\)
+for \(r\ge2\) except possibly at equimodular CM phases of rank two.
+An all-dimensional matrix test isolates the limits of positivity arguments.
 We compute forest volumes by independent edge
 contractions and prove a convolution formula at cut vertices.
 We determine the exact limit of the first-order argument and give
@@ -108,6 +110,17 @@ compression reproduce? Section~\ref{sec:blocks} treats general ranks.
 Section~\ref{sec:scalar} isolates the information supplied by the
 scalar inequalities alone.
 
+\subsection{Dependency map}
+Sections~\ref{sec:leaf}--\ref{sec:blocks} supply the edge law,
+zero transfer, matched pivots and finite probe comparison.
+Section~\ref{sec:cross} combines the last two to prove the strict
+half-bound. Section~\ref{sec:shift} uses zero transfer and repeated
+pivots independently of the differential estimate.
+Section~\ref{sec:test} uses the coloring and derivative formulas
+of Section~\ref{sec:barriers} for an unconditional matrix test.
+Only Section~\ref{sec:wave} adds the restriction cost and both
+arithmetic rectangle estimates to obtain lower bounds.
+
 \subsection{Notation}
 We work over the real quaternions, acting on columns on the left.
 The star denotes conjugate transpose. A nonzero off-diagonal pair
@@ -130,6 +143,11 @@ Symbol & Meaning \\
 \(t_+,\ J_n\) & \(\max(t,0)\), the all-ones matrix of order \(n\) \\
 \(Z_\theta,\ C(q)\) & Unit-edge slope and edge cost (Theorem~\ref{thm:A}) \\
 \(m(q),\ N(q)\) & Essential infimum of \(C(q)\) and its square root \\
+\(p_\theta,\ D_\theta\) & Mass below one and truncated upper endpoint loss \\
+\(a,\ e,\ A_r\) & \(N(\theta),\ N(1),\ r!/r^r\) in the pivot arguments \\
+\(K_r(s),\ P_r\) & Shifted coefficient and bound of Proposition~\ref{prop:all} \\
+\(\mathcal P(M)\) & Matrix positivity test of Section~\ref{sec:test} \\
+\(C_\theta,\ \mu_Q,\nu_Q,q_Q\) & Group support function, mass, comass and mixed degree \\
 \(\pdet,\ \vol\) & Determinant restricted to positive definite samples
 and model volume \\
 \bottomrule
@@ -531,7 +549,9 @@ In particular,
 \end{theorem}
 
 The constant is the exact intersection value of two upper bounds.
-Arithmetic attainment remains open. After the zero transfer of
+Proposition~\ref{prop:cross} excludes its equality law and
+Proposition~\ref{prop:strict} gives a uniform gap.
+After the zero transfer of
 Theorem~\ref{thm:B}, the only probe inputs are (8.3) and (8.49).
 Neither (8.45) nor Proposition~\ref{prop:block} enters the proof.
 
@@ -911,8 +931,248 @@ The ratio decreases in \(m\) since \(d+h-1<0\). Substitute
 \(m=d^2\). Strict improvement reduces to \(h<d^2/(1+d)\).
 \end{proof}
 
-\subsection{Why the same recursion does not suffice in higher rank}
-For \(r\ge2\) retain \(a=\sqrt m,B(t),p,z\) from Section~\ref{sec:triangle}.
+\section{Cross-comparison and the strict half-bound}\label{sec:cross}
+Throughout this section \(r\ge2\) and all phases and factors are unit
+quaternions. Write \(a=N(\theta),\ m=a^2,\ A_r=r!/r^r\) and
+\[
+ D_\omega(w)=\EE\min(w,1-Z_\omega)=1-d-g_\omega(1-w),
+ \qquad p_\omega=D_\omega'(0+)=\PP(Z_\omega<1).
+\]
+The loss \(D_\omega\) is concave and nondecreasing on \([0,1]\).
+
+\begin{proposition}[Cross-phase endpoints]\label{prop:cross}
+For every factorization \(\theta=\beta\alpha\),
+\[
+ m p_\alpha p_\beta\ge d^2,\qquad p_\theta\ge d/a .
+\]
+If \(m=d^2\), every phase \(\beta\) has no atom at one and
+\[
+ \PP(Z_\beta\ge1-\delta)\le\frac{4r(r-1)\delta}{1-2r\delta}
+ \qquad(0<\delta<1/(2r)).
+\]
+\end{proposition}
+\begin{proof}
+On \(x,y,z_1,\ldots,z_{r-1}\) start with the rank-one zero
+\(P=[(1,\theta,\alpha,\ldots,\alpha)^t]\). Take \(0<u,v<1\),
+\(h=\sqrt{uv}/a\). By \eqref{eq:zero}, subtracting
+\(uE_x+vE_y+Q_{xy}(h\theta)\) preserves zero. Restore just
+\(vE_y\) to obtain \(M\). Set \(B=P_{-y}-uE_x\),
+\(B_r(u)=W_r(B)/A_r\). The \(xz_1\) minor has determinant \(-u\).
+With center \(z_1\), Proposition~\ref{prop:block} first at \(y\)
+and then at \(x\) on the deleted block gives
+\begin{align*}
+ W_{r+1}(M)&\le A_r D_\beta(v)B_r(u),\\
+ 0\le B_r(u_1)-B_r(u_2)&\le r(D_\alpha(u_2)-D_\alpha(u_1))
+ \qquad(0\le u_1<u_2<1).
+\end{align*}
+Indeed the two phases are \(\theta\bar\alpha=\beta\) and \(\alpha\)
+up to conjugation. The rank-one coefficients give \(B_r(0)=1\)
+and deleted volume \(rA_r\) after both deletions.
+
+Now probe the indefinite \(B\) at \(y\). Write \(q=1-h,\ X=1-u\),
+\(p=(q,\alpha,\ldots,\alpha)^t\bar\theta\). For small real \(s\),
+scale the auxiliary coordinates by \(\sqrt{1+s}\) and the first
+by \((1+qs)/\sqrt{1+s}\) to obtain
+\[
+ \frac{W_r(B+s[p])}{A_r}=(1+s)^{r-2}(1+qs)^2
+ B_r\left(1-\frac{(X+q^2s)(1+s)}{(1+qs)^2}\right).
+\]
+Subtracting \(X\) from the fraction leaves numerator
+\(sJ+s^2q^2u\), where
+\(J=u(1-2h)+h^2=(h-u)^2+u(1-u)>0\).
+Thus the left derivative divided by \(A_r\) is
+\((r-2h)B_r-JB'_{r,+}\). The right derivative exists by convexity
+along the diagonal. By (8.3),
+\(W_{r+1}(M)\ge W_r(B)-d\partial^-_{[p]}W_r(B)\), whence
+\begin{equation}\tag{8}\label{eq:cross}
+ (2h-rD_\beta(v))B_r(u)\le J(-B'_{r,+}(u)).
+\end{equation}
+Put \(u=sh,\ v=mh/s\) for fixed \(s>0\). Divide by \(rh\)
+and let \(h\downarrow0\), using
+\(-B'_{r,+}\le rD'_{\alpha,+}\le rp_\alpha\). This gives
+\(2d\le sp_\alpha+mp_\beta/s\). Minimize over \(s\), then use
+the matched factorization of Section~\ref{sec:triangle} for the
+second assertion. In particular the putative equality law of
+Theorem~\ref{thm:C} would require \(3/4\ge\sqrt3/2\).
+
+If \(m=d^2\), take any \(\beta\) and \(\alpha=\bar\beta\theta\).
+Both probabilities equal one. In \eqref{eq:cross} take
+\(u=v=w<d,\ h=rw\). Since \(B_r\ge1-rw\) and \(-B'_{r,+}\le r\),
+\[
+ D_\beta(w)\ge 2w-\frac{w+(r^2-2r)w^2}{1-rw}
+ =w-\frac{r(r-1)w^2}{1-rw}.
+\]
+Use \(w-D_\beta(w)=\EE(Z_\beta-1+w)_+\) at \(w=2\delta\).
+At rank one the auxiliary center is absent and \(p_\omega=0\)
+for the law \(\delta_1\), explaining the rank restriction.
+\end{proof}
+
+\subsection{Integrating the loss}
+Fix \(\theta=\beta\alpha\) with \(\alpha,\beta\in G\theta G\).
+In \eqref{eq:cross} take \(u=v=w,\ h=w/a\), write \(D=D_\theta\)
+and \(b=(1-2a)/a^2\). For \(0<w<d\), \(J=w(1+bw)>0\).
+Since \(B_r\ge1-rD>0\) and \(-B'_r\le rD'\), almost everywhere
+\[
+ (2w/a-rD)(1-rD)\le rw(1+bw)D'.
+\]
+For a negative first factor this follows from \(D'\ge0\).
+The locally absolutely continuous \(U=w/(1-rD)\) satisfies
+\((1+bw)U'\ge1+U/a^2,\ U(0)=0\), since \(b+2/a=1/a^2\).
+Integrating the logarithmic derivative of \(1+U/a^2\) gives
+\(U\ge wH_a(w)\), hence
+\begin{equation}\tag{9}\label{eq:ode}
+ g_\theta(1-w)\le1-2d+\frac d{H_a(w)},\quad
+ H_a(w)=\frac{a^2}w
+ \begin{cases}
+ (1+bw)^{1/(1-2a)}-1,&a\ne1/2,\\
+ e^{4w}-1,&a=1/2.
+ \end{cases}
+\end{equation}
+At zero take \(H_a(0)=1\). No density assumption entered.
+
+\begin{proposition}[Strict half-bound]\label{prop:strict}
+At rank two every phase, including CM, satisfies
+\(f_{2,\theta}(1/2)<247/500=0.494\).
+\end{proposition}
+\begin{proof}
+Fix again the matched double-coset factorization
+\(\theta=\beta\alpha,\ \alpha,\beta\in G\theta G\),
+\(p=(\bar\alpha,\beta)^t\). This choice is essential in
+\eqref{eq:vanish}. Put \(B_a=1-(1-a)/(2a^2)\).
+In the proof of Theorem~\ref{thm:C} retain the finite upper limit
+in \(H(u)/u^2\le H(R)/R^2+B_a(1/u-1/R)\). With
+\(u=(s-a)/(1-s),\ R=(v-a)/(1-v)\), for \(a<s<v<1\) this gives
+\begin{equation}\tag{10}\label{eq:transfer}
+ g_\theta(s^2)\le\frac{(s-a)^2}{(v-a)^2}g_\theta(v^2)
+ +B_a\frac{(s-a)(v-s)}{(1-a)(v-a)}.
+\end{equation}
+Here \(1/2\le a\le1/\sqrt2\), so \(0\le-b\le1\).
+Expanding the equality solution \(wH_a\) of the differential
+equation gives a convergent series with nonnegative coefficients
+for \(0<w<1/2\), including the exponential case. Thus
+\[
+ H_a(w)\ge N/D=\sum_{k=0}^7 c_kw^k,\quad D=8!a^{14},\quad
+ c_0=1,\quad c_k=c_{k-1}\frac{1+k(2a-1)}{(k+1)a^2}.
+\]
+Choose \(s=707107/10^6,\ v=904000/10^6,\ a_*=574415/10^6\)
+and \(w=1-v^2\). Then \(s^2>1/2\) and \(0<w<1/2\).
+Use monotonicity and \eqref{eq:transfer} below the split, and
+the chord from \(a^2\) to \(v^2\) above it. By \eqref{eq:ode},
+\[
+ f_{2,\theta}(1/2)\le
+ \begin{cases}
+ \dfrac{2(s-a)^2D}{(v-a)^2N}
+ +\dfrac{4B_a(s-a)(v-s)}{(1-a)(v-a)},&a\le a_*,\\[5pt]
+ \dfrac{(1-2a^2)D}{(v^2-a^2)N},&a\ge a_*.
+ \end{cases}
+\]
+Clearing positive denominators against \(247/500\) leaves
+\begin{align*}
+ P_1={}&494a^2(1-a)(v-a)^2N\\
+ &-2000\{a^2(1-a)(s-a)^2D+(2a^2+a-1)(s-a)(v-s)(v-a)N\},\\
+ P_2={}&247(v^2-a^2)N-500(1-2a^2)D .
+\end{align*}
+Here is a reproducible integer certificate. For
+\((P,l,h,n)=(P_1,1/2,a_*,19),(P_2,a_*,s,16)\), set \(B=10^6\),
+\(p(X)=B^{21+j}P(X/B)\) with \(j=5,2\), respectively.
+Writing \(p_i=[X^i]p\), the sums
+\[
+ \sum_{i=0}^n p_i\sum_{k=0}^{\min(i,m)}
+ \binom ik(Bl)^{i-k}(Bh)^k\binom{n-i}{m-k}
+ \qquad(0\le m\le n)
+\]
+are strictly positive in all 20 and 17 positions, respectively
+(out-of-range binomials vanish). The accompanying certificate
+script evaluates these integers by homogeneous Horner recursion.
+They are the coefficients of
+\((1+t)^np(B(l+ht)/(1+t))\). The constant and leading terms cover
+both endpoints, and \(t>0\) covers each interior.
+\end{proof}
+
+\subsection{Asymmetric critical bases}\label{sec:asym}
+Still at rank two fix \(\theta=\beta\alpha\) with
+\(\alpha,\beta\in G\theta G\) and \(p=(\bar\alpha,\beta)^t\),
+so both new edges have cost \(m\). Replace \(B(a)\) by the base
+with the same edge and diagonals \(x_1=\lambda a,\ x_2=a/\lambda\),
+\(\lambda>0\). Its volume is zero. Writing \(S=x_1+x_2\), the
+same two probes yield almost everywhere
+\[
+ L_\lambda'\ge0,\quad H_\lambda'\ge2H_\lambda/u-2L_\lambda,\quad
+ H_\lambda=(1+u)^2g_\theta((m+Su+u^2)/(1+u)^2),
+\]
+where \(H_\lambda,L_\lambda\) denote the modified \(H,L\).
+
+For \(S<2\) put \(L_0=2-S\), choose \(h_i>x_i\) with sum two
+and fix real \(\sigma\). Start with the rank-one zero generated by
+\((\sqrt{u+h_1}\,p_1,\sqrt{u+h_2(u)}\,p_2,\sqrt{u+\sigma})^t\),
+where \(h_1(u)=h_1,\ u+h_2(u)=(u+1)^2/(u+h_1)\).
+The old edge is exact and \(h_2(u)\to h_2\). Charge
+\(h_i(u)-x_i\) at each old vertex in \eqref{eq:zero} to leave
+new edges \(up_i\) (just decrease the diagonal for zero difference).
+All charges are bounded for large \(u\), so all intermediate
+diagonals stay positive. The last diagonal becomes \(u-K_u\), with
+\[
+ K_u=\sum_i\frac{m(\sqrt{(u+h_i(u))(u+\sigma)}-u)^2}{h_i(u)-x_i}
+ -\sigma\ \longrightarrow\
+ K=\frac m4\sum_i\frac{(h_i+\sigma)^2}{h_i-x_i}-\sigma .
+\]
+Restoration or monotonicity gives
+\(L_\lambda\le[K_u]_+H_\lambda/u^2\). Since \(H_\lambda/u^2\to1/2\),
+monotonicity and integration give \(H_\lambda\le u^2/2+[K]_+u\).
+Cauchy's inequality gives
+\[
+ K\ge m(1+\sigma)^2/L_0-\sigma
+ =K_*+(m/L_0)(1+\sigma-L_0/(2m))^2,\quad
+ K_*=1-L_0/(4m)\ge B_a .
+\]
+For both \(x_i<1\) equality is possible with
+\(\sigma=L_0/(2m)-1,\ h_i-x_i=L_0(x_i+\sigma)/(S+2\sigma)\),
+positive since \(L_0>1-x_i,\ 2m\le1\). Else we use \(K_*\)
+only to measure the best conceivable improvement.
+
+Replace \(g_\theta(s)\) in \(H_\lambda\) by its support chord
+\((s-m)/(2(1-m))\), obtaining \(C_\lambda\). Then
+\[
+ u^2/2+K_*u-C_\lambda(u)=\frac{(3m-1)(2-S)u}{4m(1-m)}.
+\]
+At \(m=1/3\) the former equality law gives exactly
+\(H_\lambda=u^2/2+(3S-2)u/4\) and
+\(H_\lambda/u-H_\lambda'/2=K_*/2\). Thus this comparison alone
+cannot exclude it. For \(m<1/3\) the gain at argument \(1/2\)
+is proportional to \((2-S)u/(1+u)^2\). The positive root of
+\(u^2+2(S-1)u+2m-1=0\) decreases with \(S\ge2a\ge1\)
+and lies below one, where \(u/(1+u)^2\) increases. Symmetry
+therefore maximizes the gain. For \(m\ge1/3\) there is no gain,
+and for \(S\ge2\) the prescribed charges are unavailable.
+
+\section{Shifted pivots in higher rank}\label{sec:shift}
+Fix \(r\ge2\), put \(n=r-1,\ D=1-d,\ a=N(\theta),\ e=N(1)\)
+and retain the matched \(p,B(t),z\) of Section~\ref{sec:triangle}.
+Here \(d\le a,e\le\sqrt d\). For the full group \(e=a\).
+In the CM case reduce \(\theta=z_0+w_0j\) to \(C+Sj\) with
+\(C=\max(|z_0|,|w_0|)\ge S\ge0\). Since
+\(i(C+Sj)(-i)=C-Sj\), the norm inequality gives
+\[
+ 2Ce=N(2C)\le2a,\qquad e\le a/C\le\sqrt2\,a.
+\]
+This is sharp among norms with the given symmetries and bounds.
+Indeed \(N_0(z_0+w_0j)=\sqrt2\,d\max(|z_0|,|w_0|)\) is invariant
+under both group actions and conjugation, lies between \(d|q|\)
+and \(\sqrt d\,|q|\) at \(q=z_0+w_0j\), and realizes the ratio
+\(1/C\). Its arithmetic realizability is unknown.
+
+\begin{proposition}[Shifted-pivot envelope]\label{prop:shift}
+For \(s\ge0\) set
+\[
+ A=\frac{n^2a^2}{2(1-a)},\quad L=n(1-(n-1)e),\quad
+ K_r(s)=A(1+s)^2-Ls\ge\tfrac D2(s-1)^2 .
+\]
+Then for \(a\le t\le1,\ z=(t-a)/(1-a)\),
+\[
+ g_\theta(t^2)\le Dz^2+K_r(s)z(1-z).
+\]
+\end{proposition}
+\begin{proof}
 Stack \(k\) ones below \(p\) to form \(v_k\), and set
 \[
  X_k=(B(a)\oplus0_k)+u[v_k],\quad
@@ -925,32 +1185,217 @@ In particular \(J_{r-1}\) is nondecreasing. Scaling \(X_k\) by
 \(1/u\) and using continuity and the rank-one PSD coefficient gives
 \(J_{r-2}(\infty)=A_r\) and \(J_k(\infty)=0\) for \(k<r-2\).
 
-Put \(n=r-1,\ \delta=\sqrt{u(u+1)}-u\). Start with the rank-one
-zero generated by stacking \(n\) copies of \(\sqrt u\) below
-\(\sqrt{u+1}\,p\). On each old-new edge reduce the modulus by
-\(\delta\), charging \((1-a)/n\) at the old end and
-\(mn\delta^2/(1-a)\) at the new end by \eqref{eq:zero}.
-For large \(u\) all diagonals remain positive. This gives \(X_n\)
-with each new diagonal reduced by \(2mn\delta^2/(1-a)\).
-Restore them successively. Each deleted volume is at most \(H_{n-1}\)
-by monotonicity, so \(J_n\le2mn^2\delta^2J_{n-1}/(1-a)\).
-Since \(\delta\to1/2\), monotonicity gives \(J_n\le A_r K_r\)
-everywhere, where \(K_r=n^2m/(2(1-a))\).
+To control the remaining boundary term start with the rank-one
+zero generated by stacking \(n\) copies of \(\sqrt{u+s}\) below
+\(\sqrt{u+1}\,p\). The old edge already agrees with \(X_n\).
+On every pair of new vertices remove \(s\) by \eqref{eq:zero},
+charging \(es\) at each end since \(m(s)=e^2s^2\). Skip this
+step for \(s=0\). Each new diagonal loses \((n-1)es\).
+On each old-new edge remove \(\delta p_i\) in the old row, where
+\[
+ \sqrt s\le\delta=\sqrt{(u+1)(u+s)}-u\le(1+s)/2,\qquad
+ \delta\longrightarrow(1+s)/2 .
+\]
+The lower inequality follows by squaring. Charge \((1-a)/n\)
+at the old end and \(na^2\delta^2/(1-a)\) at the new end.
+All partial charges are bounded independently of \(u\), so for
+large \(u\) each step leaves positive diagonals. Equal charges
+minimize the total new cost for each fixed old budget by Cauchy's
+inequality. The result is \(X_n\) with all new diagonals reduced by
+\[
+ \Delta_u=\frac{2na^2\delta^2}{1-a}-(1-(n-1)e)s,\quad
+ n\Delta_u=4A\delta^2-Ls\longrightarrow K_r(s).
+\]
+Since \(A\ge D/2,\ L\le2D\), we have \(n\Delta_u\ge2D(\delta^2-s)\)
+and the asserted lower bound on \(K_r\). Restore the diagonals
+successively. Each deleted volume is at most \(H_{n-1}\), so
+\(J_n\le n\Delta_u J_{n-1}\) for large \(u\). By monotonicity
+\(J_n\le A_rK_r(s)\) everywhere.
 
-Integrating from \(u\) to infinity replaces each upper term
-\(u^{-j}\) at the next level by \(ru^{-j-1}/(j+1)\), adding
-the boundary value at the current level. Thus
+Integrate on finite intervals and send the upper limit to infinity
+one level at a time. Each term \(u^{-j}\) contributes
+\(ru^{-j-1}/(j+1)\) at the next level in addition to its boundary
+value. Thus
 \[
  H_0\le A_r\frac{r^{r-2}}{(r-2)!}u^2+
- A_r K_r\frac{r^{r-1}}{(r-1)!}u=(1-d)u^2+K_ru .
+ A_rK_r(s)\frac{r^{r-1}}{(r-1)!}u=Du^2+K_r(s)u .
 \]
-After rescaling this gives \(g_\theta(t^2)\le(1-d)z^2+K_rz(1-z)\).
-At \(m=d^2\), \(K_r=(1-d)/2\), whereas the support chord has
-mixed coefficient \(2d(1-d)/(1+d)\). They agree for \(r=3\).
-For \(r\ge4\) the recursion is weaker even than the chord at
-\(t=\sqrt d\), so cannot uniformly improve Proposition~\ref{prop:all}.
-Scaling a single new vertex as in \eqref{eq:vanish} would also
-change its edges to the other new vertices.
+Divide by \((1+u)^2\) with \(t=(a+u)/(1+u)\) and use continuity.
+\end{proof}
+
+Completing the square gives
+\[
+ s_*=(L/(2A)-1)_+\le1,\qquad K(a,e)=\min_{s\ge0}K_r(s)
+ =A(1-s_*^2).
+\]
+The minimum is nondecreasing in \(e\) since each coefficient
+\(K_r(s)\) is. At rank two the unconstrained minimizer
+\((1-a)/a^2-1\) becomes negative above \((\sqrt5-1)/2\).
+Here there are no new-new edges, so any fixed \(s>-1\) works
+for large \(u\) with \(\delta>0\) and \(\Delta_u\ge0\).
+This recovers \eqref{eq:envelope} throughout. With more new
+vertices the charge would involve \(e|s|\).
+
+\subsection{Lower endpoint rigidity}
+When \(a=e=d\) (only \(a=d\) is needed at rank two), \(K_r(1)=0\).
+Thus \(g_\theta(t^2)\le(t-d)^2/D\) for \(d\le t\le1\), and
+\[
+ f_{r,\theta}(d)\le r\frac{\sqrt r-1}{\sqrt r+1},\qquad
+ \PP(Z_\theta\le d^2+h)\le\frac{r^3}{r-1}h\quad(h>0).
+\]
+Indeed up to \(h=(1-d^2)/2\), multiply the probability by \(h\)
+and bound by \(g_\theta(d^2+2h)\le h^2/(Dd^2)\) by rationalizing.
+Beyond this use \((1-d^2)/2\ge Dd^2\). There is no lower atom.
+Replacing \(2h\) by \(\lambda h\), \(\lambda>1\), costs the factor
+\(\lambda^2/(4(\lambda-1))\ge1\).
+
+\subsection{The critical intersection}
+Now \(r\ge3,\ t=\sqrt d\). Use \(E(a)=t\) or
+\(E(a)=\min(\rho a,t)\), \(\rho\ge1\), as an upper bound for \(e\).
+Write \(K=K(a,E(a))\) and use \(F\) locally for the scalar chord.
+On \(d\le a\le t\) set
+\[
+ Q=Dz^2+Kz(1-z),\quad M=\frac{2Da}{1+a},\quad
+ F(a)=n\frac{1-ra^2}{1-a^2}=r^2(Dz^2+Mz(1-z)).
+\]
+Averaging the chord on \([a^2,1]\) gives
+\[
+ f_{r,\theta}(d)\le\min(r^2Q,F(a)),\qquad
+ F(d)-F(a)=\frac{n^2(a^2-d^2)}{(1-d^2)(1-a^2)}.
+\]
+
+\begin{lemma}\label{lem:intersection}
+If \(K(d,E(d))\ge M(d)\), the maximum of this minimum is \(F(d)\).
+Otherwise it is \(F(\alpha)\) at the unique crossing \(K=M\),
+where \(d<\alpha<9d/8\).
+\end{lemma}
+\begin{proof}
+As \(A\) increases and \(L\) does not increase, \(s_*\) decreases
+until clipped. Thus \(K/M=(A/M)(1-s_*^2)\) increases strictly,
+since \(M/A=4(1-a)/(rna(1+a))\) decreases and \(s_*<1\) for \(a>d\).
+At \(b=9d/8<t\), using \(E(b)\ge b\),
+\[
+ 1+s_*(b)\le\max\left(1,\frac{(18-r)(8r-9)}{81(r-1)}\right)
+ \le25/18,\qquad
+ \frac{M(b)}{A(b)}=\frac{32(8r-9)}{9(r-1)(8r+9)}\le80/99 .
+\]
+For the first estimate check \(r=3\) and use \(14\cdot8/81\)
+for the fraction thereafter. For the second check \(3,4,5\)
+and then use \(32/45\). Since \(80/99<1-(7/18)^2\), \(K(b)>M(b)\).
+
+Before the crossing \(z<1/2,\ K<M\). On each smooth piece,
+\(K'=A'(1+s_*)^2-L's_*\ge(r-1/2)(1+s_*)^2\), since
+\(A'=n^2((1-a)^{-2}-1)/2\). Using \(z'=-(1-z)/(1-a)\),
+\[
+ \frac{Q'}{z(1-z)}
+ =K'-\frac{2D+K(1-2z)/z}{1-a}
+ \ge K'-\frac{2Dt}{(1+a)(t-a)} .
+\]
+The subtracted term is at most
+\(2(r-1)/((r+1)(1-9/(8\sqrt r)))\), hence at most \(64/21\)
+for \(r=4,5\), at most \(32/7\) thereafter, and below three
+for \(r=3\). In rank three, for \(a\le7/20\),
+\(1+s_*\ge(5/12)(13/20)/(2(7/20)^2)>11/10\) by \(E<7/12\).
+Above that point \(1-s_*^2\le M/A\le(M/A)(7/20)<99/100\).
+Thus \(K'>3\) there as well. Continuity proves strict increase
+up to the crossing, after which \(F\) decreases.
+\end{proof}
+
+\subsection{Rank three}
+At \(d\), \(M=A\) and each choice below gives \(s_*>0\).
+On the active branch \(B(1-a)>2a^2,\ B=1-E(a)\), the sign of
+\(K-M\) is the sign of
+\(12Ba^2(1+a)-3B^2(1-a^2)-8a^3\).
+The following brackets give \(x<10^{12}\alpha<x+1\) and
+\(|10^{12}F(\alpha)-y|<7\).
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\(E(a)\)&\(x\)&\(y\)&Strict upper bound\\
+\midrule
+\(1/\sqrt3\)&340978085232&1473750871673&1.473751\\
+\(\min(\sqrt2 a,1/\sqrt3)\)&352456496738&1432613789334&1.432614\\
+\(a\)&372061561300&1357313861296&1.357314\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an integer check enclose each radical between consecutive
+multiples of \(10^{-18}\) by squaring. At both ends of each
+\(a\)-interval the branch inequality holds for both enclosures,
+and \(6a^2<1\) in row two. Substitution gives negative signs on
+the left and positive on the right for both enclosures. Monotonicity
+in \(e\) and the decreasing rational \(F\) give the brackets.
+Thus row two covers all phases and row three covers equal costs,
+including the full group.
+
+\subsection{Equal costs and the CM threshold}
+Denote the bound of Proposition~\ref{prop:all} by \(P_r=p_r/q_r\),
+where \(p_r=n(4r^4-4r^3-2r+1)\), \(q_r=4r^4-4r^2-2r\).
+Solving \(F(a_P)=P_r\) gives
+\[
+ a_P^2=\frac{nq_r-p_r}{nrq_r-p_r},\quad
+ F(d)-P_r=\frac{n^2}{(r+1)q_r},\quad
+ a_P^2-d^2=\frac{(1-d^2)(1-a_P^2)}{(r+1)q_r}.
+\]
+Thus \(0<a_P-d<1/(6r^4)\) since \(q_r>3r^4\).
+
+\begin{proposition}\label{prop:equal}
+For \(e=a,\ r\ge3\), with crossing \(\alpha_r\) and
+\(x_r=d+1/(2r^3)\),
+\[
+ f_{r,\theta}(d)\le F(\alpha_r)<F(x_r)<P_r,\qquad
+ P_r-F(\alpha_r)=4/r^2+O(r^{-3}).
+\]
+\end{proposition}
+\begin{proof}
+Here \(K(d,d)=0\) and \(K_r(1)=n(ra-1)(1+a)/(1-a)\).
+At \(a=x_r\in(a_P,9d/8)\), \(K_r(1)<M\) reduces to
+\((1+x_r)^2<4rx_r(1-x_r)\), since \((11/8)^2<4(5/8)\).
+Apply Lemma~\ref{lem:intersection}. Uniformly for bounded
+\(c\ge0,\ a=d+c/r^3\), we have \(A=1/2+O(1/r)\),
+\(L=2+O(1/r)\), \(s_*=1+O(1/r)\). Hence
+\[
+ K=K_r(1)-A(1-s_*)^2=c/r+O(r^{-2}),\quad M=2/r+O(r^{-2}).
+\]
+Bracket with \(c=1,3\) and substitute again to obtain
+\(\alpha_r=d+2/r^3+O(r^{-4})\). The chord differences now give
+\(F(d)-F(\alpha_r)=4/r^2+O(r^{-3})\) and
+\(F(d)-P_r=1/(4r^3)+O(r^{-4})\), a gain ratio \(16r+O(1)\).
+\end{proof}
+
+For \(E(a)=\min(\rho a,t)\), \(1\le\rho\le\sqrt2\), at \(a=d\)
+we have \(s_*=[1-(r-2)(\rho-1)]_+\) and \(M/A=4/(r+1)\).
+Thus the combined bound improves \(F(d)\) exactly for
+\[
+ \rho<1+\frac{1-\sqrt{(r-3)/(r+1)}}{r-2}.
+\]
+At \(\rho=\sqrt2\) this fails for \(r\ge4\), since \(s_*=3-2\sqrt2\)
+at four and vanishes thereafter. The norm \(N_0\) explains why
+norm information alone leaves this possibility.
+
+For \(r\ge4\) write \(A_P=A(a_P),\ M_P=M(a_P)\). The maximum
+in Lemma~\ref{lem:intersection} beats \(P_r\) exactly for
+\[
+ \rho<\rho_r^*=
+ \frac{1-(2A_P/n)(1+\sqrt{1-M_P/A_P})}{(r-2)a_P}.
+\]
+Indeed \(\sqrt2 a_P<t,\ M_P/A_P<4/(r+1)<1\). The comparison
+\(K(a_P,\rho a_P)<M_P\) is equivalent to
+\(L/(2A_P)-1>\sqrt{1-M_P/A_P}\), giving the formula and equality
+at the threshold. The two extreme cases imply \(1<\rho_r^*<\sqrt2\).
+For the phase bound this means \(C>1/\rho_r^*\).
+Bracketing \(a_P\) by consecutive multiples of \(10^{-18}\)
+and testing \(K-M\) at the upper endpoint for the lower ratio
+and conversely gives
+\[
+ \lfloor10^6\rho_r^*\rfloor=1271011,\ 1138799,\ 1085301
+ \quad(r=4,5,6\text{ respectively}).
+\]
+Finally \(a_P=d+O(r^{-4}),\ 4A_P=2D+O(r^{-3})\) and
+\(M_P=2/r+O(r^{-2})\). Expanding the radical yields
+\(n(r-2)(\rho_r^*a_P-d)=2/r+O(r^{-2})\), so
+\(\rho_r^*=1+2/r^2+O(r^{-3})\).
+
 
 \section{Optimality of restricted scalar methods}\label{sec:scalar}
 Theorem~\ref{thm:C} supersedes both bounds below. To measure what
@@ -2089,22 +2534,491 @@ Independence and the support condition give positive probability
 even for atomless laws. This contradicts the forced zero.
 \end{proof}
 
-\section{Scope and open questions}\label{sec:open}
-Theorem~\ref{thm:F} excludes a specified joint representation.
-Theorem~\ref{thm:C} goes further at \(r=2\), excluding the
-endpoint marginal in every realization satisfying the arithmetic
-inputs, separately for each fixed phase. Neither argument
-establishes the strict support improvement \(m(\theta)>1/r^2\)
-for \(r\ge2\). In all these ranks, equality of the support endpoint
-would require absence of an atom at one.
+\section{A zero test in every dimension}\label{sec:test}
+Fix \(r\ge2\). We ask whether positivity implications alone can
+exclude \(m=d^2\). Define \(\mathcal P(M)\) by requiring
+\(\Re\tr(MX)>0\) for every nonzero Hermitian test \(X\) satisfying
+\begin{equation}\tag{11}\label{eq:test}
+ \begin{gathered}
+ X\succeq0,\qquad |X_{ij}|\le d\sqrt{X_{ii}X_{jj}}\quad(i\ne j),\\
+ r\,\operatorname{rank}_{\HH}X_S>(r-1)|S|
+ \quad(\varnothing\ne S\subseteq\{i:X_{ii}>0\}).
+ \end{gathered}
+\end{equation}
+The empty matrix passes. Failure means zero in this model.
+Strict positivity is tested individually, with no uniform infimum.
 
-For \(r\ge2\), strict positivity of \(f_{r,\theta}(1/r)\),
-the optimal critical upper bound, and uniqueness of the slope
-law across systems remain open. The mean implies concentration
-if \(m(\theta)=1/r\), while positivity at any smaller argument
-rules it out. We have neither constructed two systems satisfying
-all arithmetic compatibilities with distinct laws nor proved
-that those compatibilities determine the law.
+\subsection{Basic operations and forests}
+Nonzero restrictions and zero extensions preserve admissibility.
+Thus passing descends to principal blocks, direct sums pass exactly
+when both blocks pass, and a nonpositive diagonal forces failure.
+Permutations and positive diagonal congruences preserve the test.
+Adding a PSD matrix preserves passing, as does adding
+\(\alpha E_i+\beta E_j+Q_{ij}(q)\) for positive charges with
+\(\alpha\beta\ge d^2|q|^2\), by
+\(\alpha X_{ii}+\beta X_{jj}\ge2d|q|\sqrt{X_{ii}X_{jj}}\).
+This implements the contrapositive of \eqref{eq:zero} at cost
+\(d^2|q|^2\).
+
+Keep the diagonal of \(M\) and replace off-diagonal entries by
+\(-d|M_{ij}|\) to form \(A\). Then
+\(\Re\tr(MX)\ge s^tAs\) for \(s_i=\sqrt{X_{ii}}\).
+On a forest, if \(A\) is not positive definite choose nonzero
+\(s\ge0\) with \(s^tAs\le0\) by taking absolute values.
+Construct unit columns \(v_i\) from roots to leaves, with
+\(v_i^*v_j=-dM_{ij}/|M_{ij}|\) on each parent-child edge.
+Use fresh orthogonal roots and for each child multiply the parent
+on the right by the desired coefficient and add a fresh orthogonal
+component of length \(\sqrt{1-d^2}\). Path products bound all
+correlations by \(d\) and the columns are independent. The Gram
+matrix of \(s_iv_i\) witnesses failure with pairing \(s^tAs\).
+This agrees with the forest threshold of Section~\ref{sec:graphs}.
+
+\subsection{Repeated pivots and Schur complements}
+For arbitrary \(D,p\), stack \(r\) ones under \(p\) to form \(c\).
+For \(u>0\) the positivity content of (8.49) holds exactly:
+\begin{equation}\tag{12}\label{eq:repeat}
+ \mathcal P((D\oplus0_r)+u[c])\iff\mathcal P(D).
+\end{equation}
+Indeed if \(D\) passes and the old restriction is nonzero, it
+contributes strictly positively. Otherwise at most \(r\) nonzero
+new Gram columns occur, independent by \eqref{eq:test}, so their
+sum is nonzero. The same argument with one new column proves
+positivity from a passing Schur complement at a positive pivot.
+
+Conversely take Gram columns \(v_i\) witnessing failure for \(D\).
+Put \(R=-\sum_i v_ip_i\) and append, in fresh orthogonal directions,
+\begin{equation}\tag{13}\label{eq:simplex}
+ z_j=R/r+\sqrt{(r+1)/r}\,\|R\|
+ \left(e_j-r^{-1}\sum_{\ell=1}^r e_\ell\right).
+\end{equation}
+Their sum cancels the pivot. If \(R=0\) these are zero extensions.
+Otherwise their squared norms are \(\|R\|^2\), mutual products
+\(-\|R\|^2/r\), and old-new correlations at most \(d\) by Cauchy.
+Any \(k<r\) new columns are independent modulo the old space.
+All \(r\) increase rank by at least \(r-1\), preserving any
+strict old surplus in \eqref{eq:test}. Alone they are independent
+since their sum is nonzero and the projected simplex has only
+the constant relation. This proves the equivalence under arbitrary
+finite iteration.
+
+\begin{proposition}[PSD agreement]\label{prop:test}
+For \(M\succeq0\), \(\mathcal P(M)\) holds exactly when \(F(M)>0\).
+\end{proposition}
+\begin{proof}
+Write \(M=B^*B\) with columns \(b_i\). By the coloring expansion
+in Section~\ref{sec:barriers}, positivity is equivalent to partition
+into \(r\) independent groups. Then on the nonzero diagonal support
+\(S\) of a test, \(\operatorname{rank}M_S\ge |S|/r\).
+Zero pairing would force orthogonal images on \(S\) by PSD,
+contradicting \eqref{eq:test}.
+
+Conversely restrict to a minimal uncolorable \(S\). Represent
+\(\DF_{M_S}\) by \(X\) under the real trace pairing.
+Monotonicity of the coloring products in PSD directions gives
+\(X\succeq0\). Theorem~\ref{thm:E} gives the correlation bound
+and \(X_{ii}=rF(M_{S\setminus i})>0\). Homogeneity gives zero
+pairing. We prove the strict rank conditions directly.
+
+Leave one column uncolored and partition the others into independent
+groups. In every reachable state the uncolored column belongs to
+each group's right span, or the coloring could be completed.
+Exchange it with any column having nonzero coefficient in its
+unique expansion in one group. Independence and span persist.
+Let \(T\) consist of all indices reachable as uncolored. All
+nonzero expansion coefficients involve members of \(T\), so the
+span of each group's \(T\)-part is invariant through exchanges.
+It contains every reachable uncolored column. Thus each such part
+is a basis of the span of \(T\), and
+\(|T|=r\operatorname{rank}M_T+1\). This excludes coloring \(T\),
+so \(T=S\) by minimality. Put \(k=\operatorname{rank}M_S\).
+Each group is a basis and \(|S|=rk+1\).
+
+We claim \(\ker X=\operatorname{im}M_S\). Orthogonality gives
+one inclusion. For \(v\in\ker X\) the derivative of
+\(F(M_S+t[v])\) at zero is zero. Each coloring product is
+nondecreasing for \(t\ge0\), so each derivative vanishes. Insert
+the uncolored column of any reachable state in any group. Other
+determinants are positive and this enlarged group has a unique
+relation \(c\), extended by zero. Unitary diagonalization gives
+linear coefficient equal to the product of nonzero eigenvalues
+times \(|v^*c|^2/\|c\|^2\), forcing \(v^*c=0\).
+Interpolate the values \(\bar v_i\) on one initial basis by a
+right-linear functional. It gives the prescribed value on every
+successive uncolored column by the relation just proved, and
+retains its values through each basis exchange. Since \(T=S\),
+\(v^*\) is in the row span of \(B\) restricted to \(S\).
+This proves the claim, also for the singleton zero column.
+
+For nonempty \(A\subseteq S\), PSD identifies \(\ker X_A\) by
+zero extension with vectors of \(\ker X\) supported on \(A\).
+Projection to the complement therefore gives
+\[
+ \dim\ker X_A=k-\operatorname{rank}M_{S\setminus A}
+ \le k-(|S|-|A|)/r=(|A|-1)/r
+\]
+by colorability of the complement. This is the strict rank bound.
+Extend the witness by zero to the original matrix.
+\end{proof}
+
+\subsection{Candidate A and the limits of the test}
+In rank two consider \(T(t,Y)\) with matched phases, \(1/2<t\le1\),
+\(Y>0\). Write \(c=(p_1,p_2,1)^t,\ s=(1,1,1/Y)\). Use
+\begin{equation}\tag{14}\label{eq:candidate}
+ b_i=\sqrt{3/2}(e_i-\one_3/3)\in\R^3,\qquad 1\le i\le3 ,
+\end{equation}
+where \(\one_3\) is the all-ones column. These unit vectors have
+pairwise inner product \(-1/2\). The Gram columns \(s_i b_i\bar c_i\)
+have rank two with independent pairs and give an admissible test
+with pairing \(2t-1-1/Y\). Thus the model fails up to
+\(Y=1/(2t-1)\). Above it the Schur complement passes since
+\(t-1/Y>(1-1/Y)/2\). In particular Candidate A, \(T(3/4,2)\),
+is zero in the model. Proposition~\ref{prop:adjacent} also gives
+only \(9/8-3/4-2-1=-21/8\) there, using \(W=2,\ W_i=1,\ L_i=1/2\).
+
+Consequently the listed positivity implications cannot prove a
+strict gap, even through indefinite cyclic blocks. The test assigns
+no numerical volumes. Openness, the quantitative limits in (8.3),
+the increments in (8.45), the full splitting expectation and
+arithmetic realizability remain outside this argument.
+
+\subsection{A two-variable test at saturation}
+The density \(\rho(s)=1/(2s^{3/2})\) on \([1/4,1]\) has mass one
+and mean \(1/2\) by the primitives \(-1/\sqrt s,\sqrt s\).
+For \(1/2<t<1\),
+\[
+ g(t^2)=2(t-1/2)^2,\quad g'(t^2)=2-1/t,\quad
+ g(t^2)+t(1-t)g'(t^2)=(2t-1)/2 .
+\]
+Indeed the directional derivative along \([p]\) at \(B(t)\)
+is twice the last sum by scaling the edge. Hence (8.3) and
+\eqref{eq:vanish} force \(T(t,Y)=g(t^2)(Y-1/(2t-1))_+\)
+if realized. With \(w=1-t^2,\ D=1/2-g(t^2)\), the differential
+inequality has slack
+\(2wD'-(4w-2D)(1-2D)=2(1-t)^2(2t-1)(4t+1)/t\).
+
+Even \eqref{eq:cross} holds for all \(0<u,v<1\) if every phase
+has this density. For \(u\ge3/4\) both sides vanish. Otherwise put
+\(t=\sqrt{1-u},\ s=\sqrt{1-v},\ h=2\sqrt{uv},\
+ A=t(2t-1),\ b=2-t\). Inserting \(B_2=(2t-1)^2\) and
+\(-B'_{2,+}=2(2t-1)/t\) reduces the test to
+\(\Phi=u+h^2-bh+AD(v)\ge0\).
+For \(s\le1/2\), \(D(v)=1/2\) and
+\(\Phi=(h-b/2)^2+t(2-t)/4\). Otherwise \(D(v)=v-(1-s)^2\) and
+\begin{equation}\tag{15}\label{eq:saturation}
+ \Phi=(\sqrt u-b\sqrt v)^2+3t(1-t)v-A(1-s)^2 .
+\end{equation}
+Since \(3t(1-t)\ge u,\ A\le1,\ b\ge1\), the first two terms
+sum to at least
+\[
+ (1+v)\left(\sqrt u-\frac{b\sqrt v}{1+v}\right)^2
+ +\frac{b^2v^2}{1+v}\ge\frac{v^2}{(1+s)^2}=(1-s)^2 ,
+\]
+using \(1+v\le(1+s)^2\). This verifies a marginal comparison
+only and supplies no joint realization.
+
+\section{Arithmetic non-degeneracy of wave kernels}\label{sec:wave}
+Fix \(r\ge2\). This section uses additional arithmetic information.
+In particular, the following conclusion is conditional on the
+rectangle estimates below.
+
+\subsection{Additional hypotheses and normalizations}
+Use the original restriction family or its image under the fixed
+strong extension. Assume preservation of the local calculations,
+kernels and translations \cite[lines 45702--45720, 45995--46005,
+46038--46057, 46092--46123]{RH} and of ranks, degrees and tilted
+transforms \cite[lines 44549--44562]{BSD}. We require Frobenius
+right rotations, the restriction cost increment, short interval
+bounds and wave energy in \cite[lines 44086--44093, 45591--45598,
+46959--46965 (label \texttt{st:11.1}), 46979--47065]{RH},
+including weight one at line 46998.
+
+More precisely, assume both the scalar rectangle bound and the
+elliptic rectangle main term of \cite[(11.8), (11.9), lines
+47119--47150, 47343]{RH}, including their versions deleting
+a fixed finite set of primes or any one further prime. This includes the scalar zero estimate over
+\(\mathbb Q\) used there (lines 10226--10232) and the elliptic
+critical-line hypothesis in arithmetic normalization
+\(\Re s=1\). For the even measures there restricted to the same
+good primes, put \(D_{p,j}=(\log p)p^{-j/2}(\delta_{j\log p}+\delta_{-j\log p})\) and
+\[
+ \widetilde K_0=\cosh(t/2)\,dt-\tfrac12\sum_{p,j}D_{p,j},\qquad
+ \widetilde K_E=-\sum_{p,j}b(p^j)D_{p,j} .
+\]
+Here \(j\ge1\). Write
+\[
+ K[f,g]=\int\!\int f(x)g(x+t)\,dx\,K(dt)
+\]
+and use intervals for indicators. Uniformly in separation we need
+\[
+ \widetilde K_0[J,I]=O_E(1+|J|),\qquad
+ \widetilde K_E[J,I]=r|J||I|+O_E(1+|J|).
+\]
+Here the subscript \(E\) refers to the curve. In particular these
+are separate assumptions beyond macroscopic volume comparisons.
+
+Use Haar probability on \(G\), \(d\kappa=dt\,d\gamma,\ R=e^t\),
+\(\rho=e^{t/2}\). For bounded nonnegative lower semicontinuous
+compactly supported regular profiles put
+\[
+ (\mu_Q,\nu_Q,q_Q)=\int(1,R,\rho\gamma)Q\,d\kappa,\qquad
+ F_w(Q)=-\deg K_w(Q)-w\nu_Q .
+\]
+We use normalized degree. By the profile identities cited above,
+\[
+ E(Q,w-\mu_Q)=F_w(Q)+\mu_Q\nu_Q\ge0,\quad
+ \xi(Q)=\sup_{w>\mu_Q}F_w(Q),\quad \xi(cQ)=c^2\xi(Q)<\infty
+\]
+for \(w>\mu_Q,\ c>0\). A wave on \(I\) of length \(L\ge1\) has
+\(\rho P=\one_I(b_0+4\langle\gamma,\eta\rangle)/L\), with
+\(b_0\ge8|\eta|\) and mixed degree \(\eta\)
+\cite[lines 44344--44405]{BSD}.
+
+\begin{proposition}[Wave lower bound]\label{prop:wave}
+For each unit phase put \(C_\theta=\max_{\gamma\in G}
+\langle\theta,\gamma\rangle\). Under these hypotheses
+\[
+ \operatorname*{ess\,sup}Z_\theta\ge C_\theta^2,\qquad
+ rC_\theta^2>1\ \Longrightarrow\ f_{r,\theta}(1/r)>0 .
+\]
+\end{proposition}
+
+\subsection{The slope measure at fixed effective width}
+Take \(P_L\) on \((-2L,-L)\) with \(b_0=8,\ \eta=\theta\).
+Then \(\nu_{P_L}\to0\), although \(\mu_{P_L}\) grows. Fix
+\(w_L=\mu_{P_L}+r,\ K_L=K_{w_L}(P_L)\), with slope measure
+\(\sigma_L\). Its mass is \(r\) and its first moment is
+\(\deg K_L=-r\nu_{P_L}-E(P_L,r)\), where \(E(P_L,r)=r+O_E(1/L)\).
+By \cite[(8.2), (8.10), (8.17), (8.25), lines 44656--44663,
+45022--45046, 46394--46408, 46889--46917]{BSD}, for fixed \(u>0\),
+\[
+ H(K_L,\nu_{P_L}+u)
+ =\sup_{A\le K_L}\{\deg A+(\nu_{P_L}+u)|A|\}
+ \longrightarrow f_{r,\theta}(u/r).
+\]
+Since \(H\) integrates the positive part, \(|x|=2x_+-x\) gives
+\begin{equation}\tag{16}\label{eq:lone}
+ \int|1+\nu_{P_L}+\lambda|\,d\sigma_L
+ =2H(K_L,\nu_{P_L}+1)+E(P_L,r)-r
+ \longrightarrow 2f_{r,\theta}(d).
+\end{equation}
+For other centered wave sequences with the same limit the displayed
+finite identity uses the same fixed effective width. At varying
+effective width \(t_L\to r\) the last two terms instead read
+\(E(P_L,t_L)-t_L\), with the same limit by (8.2).
+Divide by the mass for probability normalization. The repeated
+coordinates of \cite[lines 47808--47846]{BSD} give zero augmented
+volume there. A single unit edge at PSD critical width \(r\)
+has volume \(r^2-r>0\), so that concentration argument does not apply.
+
+\subsection{The mixed energy increment}
+Let the fixed profile \(Q\) and the long wave \(P\) have disjoint
+log-frequency supports, \(w>\mu_Q+\mu_P\). Use \(Q\) as the old
+profile and \(P\) as increment in \cite[(11.4)]{RH}. Only the wave
+needs subdivision. Average common right translations by
+\(1,i,j,ij\), present in both groups. Costs are unchanged.
+With the prime-power sum of \cite[lines 47000--47010]{RH} at
+weight one put
+\[
+ S(Q)=\mu_Q\nu_Q-\mathcal R_{\rm av}(Q),\qquad
+ \mathcal B(Q,P)=S(Q+P)-S(Q)-S(P).
+\]
+Then
+\begin{equation}\tag{17}\label{eq:energyinc}
+ \begin{aligned}
+ E(Q+P,w-\mu_Q-\mu_P)\le{}& E(Q,w-\mu_Q)+r|\eta|^2\\
+ &+\mathcal B(Q,P)+O_{E,Q,b_0}(L^{-1}).
+ \end{aligned}
+\end{equation}
+Indeed add back \(\mu_Q\nu_P+\mu_P\nu_Q+\mu_P\nu_P\) before
+estimating. The increment is bounded by \(S(P)+\mathcal B(Q,P)\)
+plus the sliced costs and omitted mixed terms. The slices satisfy
+\(\sum_I\xi(P_I)=O_E(b_0^2/L)\) and
+\(S(P)=r|\eta|^2+O_E(b_0^2/L)\)
+\cite[lines 47049--47065, 47387--47413]{RH}. The omitted terms
+are bounded in absolute value by
+\[
+ \frac{3b_0}{2L}\|\rho Q\|_1
+ \sum_{\log p\le\operatorname{diam}_t Q}\frac{\log p}{\sqrt p-1}.
+\]
+Indeed the earlier factor \(R(t)\) against the two inverse
+\(\rho\) weights gives \(p^{-j/2}\) at lag \(j\log p\) in either
+order after changing variables. The angular numerator is at most
+\(3b_0/2\). No error grows with \(w\).
+
+Write \((u_0,u_E)(x)=\int_G(1,\gamma)\rho Q(x,\gamma)\,d\gamma\)
+and \((f_0,f_E)=(b_0,\eta)\one_I/L\). Then
+\begin{equation}\tag{18}\label{eq:mixed}
+ \mathcal B(Q,P)=2\widetilde K_0[u_0,f_0]+
+ 2\sum_{\ell=1}^4\widetilde K_E[u_{E,\ell},f_{E,\ell}].
+\end{equation}
+To see why only one profile need be linear, average the relative
+rotation \(h_p^j\) at lag \(j\log p\). The four conjugates
+\(vh_p^jv^{-1}\) average to \(\Re h_p^j\). The wave on the right
+therefore contributes linear coefficient \(4\Re h_p^j=2b(p^j)\)
+against the angular moment of \(Q\). With the wave on the left
+change the Haar variable first, replacing the rotation by its
+inverse with the same real part. The two orders supply opposite
+atoms of the even measures with the negative prime-sum sign.
+The scalar part pairs \(u_0,f_0\), with the two mass products
+yielding \(2\cosh(t/2)\,dt\)
+\cite[lines 47117--47135, 47311, 47368--47385]{RH}.
+No expansion of the self-pairing of \(Q\) is involved.
+If \(\rho Q=\one_J H(\gamma)\) for a fixed interval, the two
+rectangle estimates now give
+\begin{equation}\tag{19}\label{eq:rectangle}
+ \mathcal B(Q,P)=2r\langle q_Q,\eta\rangle+O_{E,Q,b_0}(L^{-1}).
+\end{equation}
+
+\subsection{A proper subobject with positive excess}
+\begin{proof}[Proof of Proposition~\ref{prop:wave}]
+By compactness and sign symmetry take \(\gamma_0\in G\) with
+\(\langle\theta,\gamma_0\rangle=-C_\theta\). Choose an open
+interval \(J\) centered at \(2\log C_\theta\), shorter than both
+\(\log2\) and the short interval scale of \cite[(11.5)]{RH}.
+Set
+\[
+ \rho Q_0=\one_J H_N,\quad H_N=(2+\langle\gamma,\gamma_0\rangle)^N,
+ \quad (M,V_0,q_0)=(\mu_{Q_0},\nu_{Q_0},q_{Q_0}).
+\]
+This is lower semicontinuous and regular since (11.5) applied to
+\(H_N^2\), of degree at most \(2N\) and between one and \(9^N\),
+gives \(\xi(Q_0)<\infty\). Normalized angular weights concentrate
+at \(\gamma_0\). Outside any neighborhood the base is at most
+\(3-\delta\), whereas a smaller open set of positive Haar measure
+has base above \(3-\delta/2\). Shrinking \(J\) and increasing \(N\)
+thus gives \(V_0/M\to C_\theta^2,\ q_0/M\to C_\theta\gamma_0\).
+
+Given \(0<u<rC_\theta^2\), fix \(J,N\) so that
+\(\Delta=-uM-rV_0-2r\langle\theta,q_0\rangle>0\), possible since
+\(\Delta/M\to rC_\theta^2-u\). Fix \(\epsilon>0\) with
+\(\epsilon M<r,\ \epsilon[\xi(Q_0)]_+\le\Delta/2\).
+For large \(L\), \(Q=\epsilon Q_0\) and \(P_L\) have disjoint
+supports. Their maximum equals their sum. By the intersection
+and rank formulas \cite[lines 44247--44254, 44397--44405]{BSD},
+\[
+ A_L=K_{w_L}(P_L+Q)=K_L\cap K_{w_L}(Q)\subsetneq K_L,\qquad
+ |A_L|=r-\epsilon M>0 .
+\]
+Regularity persists under maxima and finite degree permits a
+saturated representative. By \eqref{eq:energyinc}--\eqref{eq:rectangle},
+\[
+ E(P_L+Q,r-\epsilon M)\le
+ \epsilon^2(\xi(Q_0)+MV_0)+r+2r\epsilon\langle q_0,\theta\rangle
+ +O(L^{-1}).
+\]
+The quadratic mass products cancel, giving
+\begin{equation}\tag{20}\label{eq:score}
+ \begin{aligned}
+ \deg A_L+(\nu_{P_L}+u)|A_L|
+ &=(r-\epsilon M)(u-\epsilon V_0)-E(P_L+Q,r-\epsilon M)\\
+ &\ge r(u-1)+\epsilon\Delta-\epsilon^2\xi(Q_0)-O(L^{-1}).
+ \end{aligned}
+\end{equation}
+Consequently \(f_{r,\theta}(u/r)-r(u-1)=r^2\EE(Z_\theta-u/r)_+
+\ge\epsilon\Delta/2>0\). Let \(u\) approach \(rC_\theta^2\)
+from below. If \(rC_\theta^2>1\), taking \(u=1\) already gives
+a finite-stage excess at least \(\epsilon\Delta/4\) eventually.
+\end{proof}
+
+By \eqref{eq:lone} this excludes asymptotic semistability.
+Other centered sequences can use their own maximizing slope
+prefixes by (8.10). For non-CM curves \(C_\theta=1\), so the
+upper endpoint is one. For CM, \(G=U(1)\cup U(1)j\) gives
+\(C_\theta=\max(|z|,|w|)\ge1/\sqrt2\) at \(\theta=z+wj\).
+This covers all ranks at least three and all non-equimodular
+phases at rank two.
+
+\subsection{Regular profiles and the single-kernel obstruction}
+For every regular profile as above and \(w>\mu_Q\),
+\begin{equation}\tag{21}\label{eq:energy}
+ E(Q,w-\mu_Q)\ge r|q_Q|^2 .
+\end{equation}
+For \(q_Q=0\) use nonnegativity. Otherwise choose a wave of degree
+\(-q_Q\), fixed amplitude at least \(8|q_Q|\), on
+\((T+\tau,T+\tau+L)\) to the right of \(Q\), \(0\le\tau\le1\).
+Its mass is uniformly \(O(1/L)\), so \eqref{eq:energyinc} applies
+at the original width for large \(L\). Bound its left side below
+by zero and average the right side. For either even measure,
+\[
+ \int_0^1\!\int\one_{(T+\tau,T+\tau+L)}(x+t)\,K(dt)\,d\tau
+ =K[(x-1,x),(T,T+L)] .
+\]
+This is the substitution \(x-\tau\) and uses finite total variation
+on bounded intervals for each \(L\). Uniformly in \(x\) the
+scalar rectangle is \(O_E(1)\) and the elliptic one \(rL+O_E(1)\).
+Integrating against the integrable moments in \eqref{eq:mixed}
+gives average mixed term \(-2r|q_Q|^2+O(1/L)\).
+Letting \(L\to\infty\) proves \eqref{eq:energy} for general \(Q\).
+
+Take any positive-rank finite-degree \(A=K_{w_L}(T)\le K_L\)
+in the same neutral ambient object, allowing regular \(T\) to
+vary with \(L\). The intersection formula gives
+\(\mu(T\vee P_L)=\mu(T)\), hence \(T-P_L\ge0\) almost everywhere.
+Use only its moments \(M,V_0,q\), and write \(t=r-M>0\).
+For \(M=0\) the score is nonpositive by \eqref{eq:energy}.
+Otherwise \(\ell=-\langle\theta,q\rangle\) satisfies
+\(|\ell|\le C_\theta\sqrt{MV_0}\) by symmetry and Cauchy, and
+\(|q|\ge|\ell|\). Apply \eqref{eq:energy} to \(T\) and maximize
+the resulting quadratic:
+\begin{equation}\tag{22}\label{eq:single}
+ \begin{aligned}
+ \deg A+(1+\nu_{P_L})|A|
+ &\le-M-tV_0+2r\ell-r|q|^2\\
+ &\le-M+2r\ell-(r+t/(C_\theta^2M))\ell^2\\
+ &\le\frac{Mt(rC_\theta^2-1)}{t+rC_\theta^2M}.
+ \end{aligned}
+\end{equation}
+At \(rC_\theta^2=1\) this excludes positive scores at every
+stage even for finite intersections, since maxima preserve
+regularity. General slope prefixes need not admit this representation.
+When \(rC_\theta^2>1\), the average centered cost is at least
+\(r/(t+rC_\theta^2M)>1/(rC_\theta^2)\), but the gap disappears
+as \(t\downarrow0\).
+
+\subsection{An equivalent upper endpoint problem}
+For CM and \(r=2\), fix any equimodular \(\theta\). Then
+\[
+ f_{2,\theta}(1/2)=0\iff
+ \operatorname*{ess\,sup}Z_\omega=\max(|z|^2,|w|^2)
+ \quad\text{for every unit }\omega=z+wj .
+\]
+Indeed vanishing forces concentration at the mean, hence the
+same for every equimodular phase by double-coset symmetry.
+Full diagonal slope persists under PSD addition. To see this
+directly for \(B^+=B+[v]\), with positive diagonals \(x,y\)
+of \(B\), augment by \(r\) repeated vertices as in (8.49).
+Apply Proposition~\ref{prop:block} at \(x\) with center \(y\)
+and cancel \(A_r\) by (8.49) before and after deletion:
+\[
+ \frac{\Delta_xW_2(B)}y\le
+ \frac{\Delta_xW_2(B^+)}{y+|v_2|^2}\le\Delta x .
+\]
+Iterate by rank-one decomposition. Put \(C=\max(|z|,|w|)\)
+and \(S=\min(|z|,|w|)\). Keep both arguments and reduce both
+moduli to \(S\) to get \(q_0\) (zero for \(S=0\)).
+Then \(|\omega-q_0|=C-S\). For \(x>C\) start with both diagonals
+\(x-(C-S)>S\) and edge \(q_0\), where slope is full since
+\(|q_0|^2/2=S^2\). Add the PSD block with diagonals \(C-S\)
+and edge \(\omega-q_0\). The right derivative gives
+\(\PP(Z_\omega\le x^2)=1\). Send \(x\downarrow C\) and apply
+Proposition~\ref{prop:wave}. Conversely the asserted endpoint
+equals the mean for equimodular phases, proving concentration.
+
+\section{Scope and open questions}\label{sec:open}
+The strict support gap \(m(\theta)>1/r^2\) remains open for
+\(r\ge2\). In particular \(m(\theta)>1/4\) and positivity of
+Candidate A, \(T(3/4,2)\), are unresolved in rank two.
+Section~\ref{sec:test} explains why passing to larger matrices
+with positivity information alone is insufficient. A quantitative
+comparison or further arithmetic information is needed.
+
+Under the additional hypotheses of Section~\ref{sec:wave}, only
+the rank-two equimodular CM case of critical positivity remains
+open. An upper endpoint strictly above \(C_\omega^2\) for even
+one phase of that curve would settle it affirmatively. The best
+uniform critical upper bounds and uniqueness of the laws across
+arithmetic systems also remain unknown.
 
 
 \appendix
