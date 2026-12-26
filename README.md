@@ -1,11 +1,11 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[![Preprint source](https://img.shields.io/badge/source-v4.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v5.0.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 4.0.0, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
+**Version 5.0.0, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 
@@ -38,8 +38,10 @@ Neither upstream preprint is independently certified here.
 | D | Forests admit an exact expectation of the determinant on positive definite samples. Branch measures convolve at a cut vertex, including branches of zero mass. |
 | E | The division-free PSD derivative bound is sharp. The ratio is formed only for a positive denominator. Finite splittings from PSD zeros cannot reach positive-volume PSD or forest endpoints. |
 | F | Two unconditional random compression models have distinct slope laws. Every spanning i.i.d. real-vector compression fails the mean width comparison for $r$ at least two. |
+| G | Hadamard matrices witness non-openness in each rank. A compact test has an open passing set and admits continuous values with the PSD, forest and repeated pivot formulas. |
+| H | Regular kernels have positive limiting lower excess precisely for $0<u<rC_\theta^2$. A non-central zero gives a uniform strict cost gap for these kernels. |
 
-### Version 4 results
+### Version 5 results
 
 All endpoint, shifted-pivot and wave results below assume $r\ge2$.
 Rank one has the point mass at one. Write $d=1/r$, $a=\sqrt{m(\theta)}$,
@@ -64,21 +66,20 @@ $e=\sqrt{m(1)}$ and $p_\omega=\Pr(Z_\omega<1)$.
   the essential supremum is at least $C_\theta^2$. Critical positivity
   follows for all non-CM curves, CM curves of rank at least three,
   and non-equimodular phases at CM rank two.
-- The all-dimensional matrix test respects PSD, forests, zero transfer,
-  repeated pivots and Schur positivity. It assigns no numerical volumes.
-  The strict rank-two gap $m>1/4$, positivity of Candidate A and
-  critical positivity for equimodular CM phases at rank two remain open.
-
-Under restricted scalar tests, the one-edge maximum is a fixed-point constant in
-[0.646849384240, 0.646849384270). The common-marginal two-edge
-scalar supremum lies in [0.556239148, 0.556239149]. Neither
-test establishes arithmetic attainment. We also prove
-$\operatorname{Var}(Z)\le(1-m)g(d)$, a lower bound for two
-adjacent probes and exact reductions for indefinite complete graphs.
-
-The polynomial and matrix parts of E and all of F are unconditional.
-The examples in F only separate the listed numerical properties.
-The optimal critical bounds and uniqueness across systems remain open.
+- Rank-two variance is below $1/12$. At $m=1/4$ it is at most
+  $1/24$, with equality only for density $1/(2s^{3/2})$ on $[1/4,1]$.
+  Equimodular CM concentration would imply a linear upper tail at
+  every intermediate phase.
+- Section 16 proves the exact energy shift on a fixed regular background.
+  Two fixed disjoint additions cannot exceed the single-kernel threshold,
+  even when their masses sum to more than $r$.
+- Section 17 gives a margin $1/(4096r^4(1+2\tau)^4)$ above $1/r$
+  for positive-rank regular kernels at a non-central zero frequency
+  $\tau>0$. Extending the quotient bound (28) to optimal slope prefixes
+  remains open, as do positivity of $T(3/4,2)$ and critical positivity
+  at equimodular CM phases of rank two.
+- The continuous matrix model realizes selected identities only.
+  It does not establish independence from the full arithmetic hypotheses.
 
 ## Editions and attribution
 
@@ -111,7 +112,10 @@ BigInt scalar certificates, the 101/376 square completion, the strict
 comparison at ranks 2 through 1000, triangle arithmetic and the simultaneous quadratic
 formula by permutation expansion at ranks two through six. These checks
 also cover the rank-three brackets, CM thresholds, the 20 and 17 positive
-coefficients, and algebra, Gram and quaternion identities. Floating-point
+coefficients and their Appendix B endpoints, variance factorization,
+Hadamard projections in ranks 2 through 4, all 255 rank-two subsets,
+pivot lifts, quaternion identities, energy shifts, quotient signs and
+frequency constants. Floating-point
 regressions are separate from integer certificates. These checks do not verify proofs.
 
 Build the PDFs from the repository root with Tectonic.

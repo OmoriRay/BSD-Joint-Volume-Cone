@@ -258,6 +258,11 @@ function verifyStrictBoundAndIdentities() {
    }
    ok(z.pop()===0n && z.length===count)
    ok(z.every(x=>x>0n),'negative coefficient')
+   const [scale,left,right,minimum,lead] = count===20
+     ? [153n,10161n,5n,19,6072192n] : [137n,1n,328434n,0,3036096n]
+   assert.equal(p.at(-1),lead*10n**43n)
+   assert.deepEqual([z[0],z.at(-1)].map(x=>x/10n**scale),[left,right])
+   assert.ok(z.every((x,i)=>i===minimum || x>z[minimum]))
    console.log('PASS',String(l),String(h),z.length)
   }
   check(P,B/2n,split,20)
@@ -362,3 +367,356 @@ function verifyStrictBoundAndIdentities() {
   console.log('PASS algebra / Gram / quaternion')
 }
 verifyStrictBoundAndIdentities();
+
+function verifyWaveAndMatrixTests() {
+  const seq = (n,f) => Array.from({length:n},(_,i)=>f(i));
+  const sum = a => a.reduce((x,y)=>x+y,0);
+  const dot = (x,y) => sum(x.map((v,i)=>v*y[i]));
+  const sq = x=>x*x, plus=x=>Math.max(0,x);
+  let checks=0;
+  function ok(b){assert.ok(b);++checks}
+  function eq(x,y){assert.equal(x,y);++checks}
+  function near(x,y){ok(Math.abs(x-y)<=2e-10*(1+Math.abs(x)+Math.abs(y)))}
+  const mat=(n,m,f)=>seq(n,i=>seq(m,j=>f(i,j)));
+  const tr=A=>seq(A[0].length,j=>A.map(row=>row[j]));
+  const mul=(A,B)=>{const T=tr(B);return A.map(x=>T.map(y=>dot(x,y)))};
+  const eye=n=>mat(n,n,(i,j)=>+(i===j));
+  const gram=A=>mul(A,tr(A));
+  const scale=(A,s)=>A.map(row=>row.map(x=>s*x));
+  function same(A,B){assert.deepEqual(A,B);++checks}
+  function principal(A,S){return S.map(i=>S.map(j=>A[i][j]))}
+  const ids=n=>seq(n,i=>i);
+  // Bareiss elimination with empty determinant one.
+  function det(A){
+   const n=A.length;if(!n)return 1n;
+   const B=A.map(row=>row.map(BigInt));let den=1n,sign=1n;
+   for(let i=0;i<n-1;i++){
+    let k=i;while(k<n && B[k][i]===0n)k++;
+    if(k===n)return 0n;
+    if(k!==i){[B[k],B[i]]=[B[i],B[k]];sign=-sign}
+    const a=B[i][i];
+    for(let j=i+1;j<n;j++)for(let l=i+1;l<n;l++){
+     const v=a*B[j][l]-B[j][i]*B[i][l];eq(v%den,0n);B[j][l]=v/den;
+    }
+    den=a;
+   }
+   return sign*B[n-1][n-1]
+  }
+  function colors(n,r,f){
+   for(let k=0;k<r**n;k++)f(seq(n,i=>Math.floor(k/r**i)%r))
+  }
+  function F(A,r){
+   let z=0n;colors(A.length,r,c=>{
+    let p=1n;
+    for(let k=0;k<r;k++)p*=det(principal(A,ids(A.length).filter(i=>c[i]===k)));
+    z+=p;
+   });return z
+  }
+  // Variance factorization after clearing denominators.
+  for(let i=50n;i<=71n;i++){
+   const n=100n;
+   // Scale 12a^2(1/12-B(a)) by n^4.
+   const a=i;
+   eq(4n*a*a*n*n-2n*a*a*(n-a)*(3n*n+a)
+      -2n*(2n*a*a+a*n-n*n)*(n*n-a*a),
+      2n*(n*n-3n*a*a)*(n*n-a*n-a*a));
+  }
+  const envelope=a=>{
+   const b=1-(1-a)/(2*a*a);
+   const p=z=>4*(1-a)*(a+(1-a)*z)*(z*z/2+b*z*(1-z));
+   // Simpson integration is exact for this cubic.
+   const v=(p(0)+4*p(.5)+p(1))/6-.25;
+   near(v,(1-a)*(3+a)/6+b*(1-a*a)/3-.25);return v
+  };
+  near(envelope(.5),1/24);near(envelope(1/Math.sqrt(3)),1/12);
+  ok(3/4<Math.sqrt(3)/2);
+  for(let i=0;i<=100;i++){
+   const t=.5+i/200;
+   near(t*t*(2-1/t)-(t-.5),2*sq(t-.5));
+   const h=.01+t/100,S=.6,x=4*h;
+   near((sq(S+x)+sq(S))/2-sq(S+x/2),x*x/4);
+   near(sq(x)/4/(sq(S+x-h)-sq(S+x/2)),4*h/(2*S+5*h));
+  }
+  near(sq(.8-1/40),961/1600);near(.1/(1.2+5/40),4/53);
+  for(let r=2;r<=32;r++)for(const C2 of [.5,.64,1]){
+   const h=r*C2,C=Math.sqrt(C2);
+   for(const u of [h/2,h,h+1]){
+    near(-u-r*C2+2*r*C*C,h-u);
+    const costs=[0,2/r]; // Mean identity only.
+    near(r*r*sum(costs.map(z=>plus(u/r-z)))/2-r*(u-1),
+         r*r*sum(costs.map(z=>plus(z-u/r)))/2);
+    for(let j=1;j<20;j++){
+     const M=r*j/20,t=r-M,k=r+t/(C2*M),l=r/k;
+     near(-u*M+2*r*l-k*l*l,M*(r*h/(t+h*M)-u));
+     ok(r*h/(t+h*M)<=h+1e-12);
+     const opt=r*M/(t+r*M);
+     near(opt**2/M+r*(1-opt)**2/t,r/(t+r*M));
+    }
+   }
+  }
+  console.log('PASS threshold, variance, CM tail');
+  // Hadamard projections in a common integer scale.
+  const H=[[1,1,1,1],[1,-1,1,-1],[1,1,-1,-1],[1,-1,-1,1]];
+  same(gram(H),scale(eye(4),4));
+  const kron=(A,B)=>mat(A.length*B.length,A[0].length*B[0].length,
+   (i,j)=>A[Math.floor(i/B.length)][Math.floor(j/B[0].length)]*
+   B[i%B.length][j%B[0].length]);
+  for(const r of [2,3,4]){
+   const k=4**(r-1),n=r*k;
+   const O=seq(r,a=>{
+    let B=[[1]];
+    for(let j=1;j<r;j++)B=kron(B,a===j?H:eye(4));
+    return a?B:scale(B,2)
+   });
+   const B=seq(k,i=>O.flatMap(A=>A[i]));
+   same(gram(B),scale(eye(k),4*r));
+   const G=gram(tr(B)); // 4M
+   const X=mat(n,n,(i,j)=>4*r*+(i===j)-G[i][j]); // 4rX
+   same(mul(G,X),scale(eye(n),0));
+   same(mul(X,X),scale(X,4*r));
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    if(i===j)eq(X[i][i],4*(r-1));
+    else {ok(r*Math.abs(X[i][j])<=X[i][i]);ok(Math.abs(G[i][j])<=2)}
+   }
+   for(const delta of [1/100,1/2,1,3]){
+    const e=delta*(r-1)/(2*r);
+    const v=sum(ids(n).map(i=>sum(ids(n).map(j=>
+     (G[i][j]/4-delta*+(i===j))*(X[j][i]/(4*r)+e*+(i===j))))));
+    near(v,-delta*(r-1)*k+(1-delta)*r*k*e);ok(v<0)
+   }
+   if(r===2){
+    const M2=scale(G,.5);
+    eq(F(M2,2),11n*128n);
+    for(let i=0;i<n;i++)eq(F(principal(M2,ids(n).filter(j=>j!==i)),2),10n*128n);
+    near(11/2-160*11/320,0);
+    // 8X+I is the scaled test for delta=1/2.
+    const Y=mat(n,n,(i,j)=>X[i][j]+ +(i===j));
+    for(let mask=1;mask<256;mask++){
+     const S=ids(n).filter(i=>mask>>i&1);
+     ok(det(principal(Y,S))>0n);
+     for(const i of S)for(const j of S)if(i!==j)
+      ok(4*sq(Y[i][j])<=Y[i][i]*Y[j][j]);
+     ok(r*S.length>(r-1)*S.length)
+    }
+   }
+  }
+  console.log('PASS Hadamard, 255 subsets, F=11/2, all F_-i=10, ranks 2..4');
+  // Saturated sum identities including overlap.
+  const norm=v=>dot(v,v);
+  const add=(x,y)=>x.map((a,i)=>a+y[i]),times=(x,t)=>x.map(a=>t*a);
+  const theta=[.8,.6,0,0],q=[-.35,.07,.14,.2];
+  for(let r=2;r<=12;r++){
+   const shift=(q,v)=>r*norm(v)+2*r*dot(q,v);
+   near(shift(q,theta)+shift(add(q,theta),times(theta,-1)),0);
+   for(const ell of [.1,.5,1,2]){
+    near((1+ell)*(4+sq(2*ell)/ell),sq(2+2*ell));
+   }
+   for(let i=0;i<r;i++)for(let j=0;j<r;j++)for(let a=0;a<=Math.min(i,j);a++){
+    const join=i+j-a;
+    eq(2*r-i-j-plus(r-join),r-a-plus(join-r));
+   }
+   for(let i=1;i<30;i++)for(let j=1;j<=i;j++){
+    if(i+j<=30)continue;
+    const M1=i*r/30,M=j*r/30,s=(r-M1)/M,t=r-M,tp=r-s*M,c=(1+s)*M;
+    const V=.7+norm(q)/M,u=r*.64+.1;
+    near(M1+s*M,r);near(t-s*tp,(1-s)*(r-c));ok(s*t/tp>=s*s-1e-12);
+    const e=x=>x/(1+x);
+    const B=k=>u*M+(r-k)*V+2*r*dot(theta,q)+k*r*norm(q)/M;
+    near(B(r),(u-1)*M+norm(add(times(theta,M),times(q,r)))/M);
+    near(B(c),(1-c/r)*B(0)+c/r*B(r));
+    const D=z=>z*u*M+(r-z*M)*z*V+2*z*r*dot(theta,q)+z*z*(r*norm(q)+e((r-z*M)/z));
+    near(D(1)-D(s),(1-s)*B(c)+e(t)-s*s*e(tp/s));
+    ok(D(1)-D(s)>=(1-s)*B(c)-1e-11);
+    const T=add(theta,q),E=r*norm(T)+e(tp/s);
+    const BL=r*norm(add(theta,times(q,s)))+s*s*(E-r*norm(T));
+    near(BL,s*s*E+shift(times(T,s),times(theta,1-s)));
+    const alpha=.01*(1-s);
+    near(sq(Math.sqrt(BL)+alpha)-BL,2*alpha*Math.sqrt(BL)+alpha*alpha);
+    const base=r*(u-1),J1=base-1,J2=base-D(1),Jp=base-D(s);
+    const tau2=.07,J=base+J2-Jp-tau2,tau=J-J1-J2;
+    near(tau-(1+D(1)-base),J-base);near(base-J,D(1)-D(s)+tau2);
+    const tilt=.1+u,deg=-1.7,cost=-deg-.1*t,Et=r+.2;
+    near(deg+tilt*t,Et-cost-u*(r-t)+u*r-Et)
+   }
+  }
+  console.log('PASS sums, saturation bookkeeping, energy shift, dual signs');
+  // Check invariance under changes of own color and the pivot lift.
+  function checkField(n,r,field){
+   const norms=new Map(),X=mat(n,n,()=>0);
+   colors(n,r,c=>{
+    const g=gram(field(c));
+    for(let i=0;i<n;i++){
+     const key=i+'|'+c.filter((_,j)=>j!==i).join(',');
+     if(norms.has(key))near(g[i][i],norms.get(key));
+     norms.set(key,g[i][i]);
+     for(let j=0;j<n;j++){
+      if(c[i]!==c[j])near(g[i][j],0);
+      X[i][j]+=g[i][j]/r**n;
+     }
+    }
+   });
+   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j)
+    ok(r*r*sq(X[i][j])<=X[i][i]*X[j][j]+1e-10);
+   return X
+  }
+  for(const Y of [1,2,9/4]){
+   const s=[1,1,1/Y],t=.75;
+   const X=checkField(3,2,c=>{
+    let a=1;return s.map((x,i)=>[c[(i+1)%3]===c[(i+2)%3]?0:(a=-a)*Math.SQRT2*x])
+   });
+   for(let i=0;i<3;i++)for(let j=0;j<3;j++)near(X[i][j],s[i]*s[j]*(i===j?1:-.5));
+   near(sum(X.flat())+2*(t-1)+(Y-1)*X[2][2],2*t-1-1/Y);
+  }
+  for(const r of [2,3,4]){
+   const field=c=>c.map((a,i)=>times(eye(r)[a],i+1));
+   const old=checkField(2,r,field);
+   const ext=checkField(r+2,r,c=>{
+    const a=c.slice(0,2),b=c.slice(2),w=field(a);
+    const R=add(times(w[0],-2),times(w[1],3));
+    const absent=ids(r).filter(i=>!b.includes(i));
+    const out=mat(r+2,r,()=>0);
+    if(!absent.length){
+     out[0]=w[0];out[1]=w[1];
+     b.forEach((v,j)=>out[j+2][v]=R[v]);
+    }else if(absent.length===1){
+     const d=b.find(v=>b.indexOf(v)!==b.lastIndexOf(v));
+     out[b.indexOf(d)+2][d]=R[absent[0]];
+     out[b.lastIndexOf(d)+2][d]=-R[absent[0]];
+    }
+    const weights=[2,-3,...Array(r).fill(1)];
+    tr(out).forEach(y=>near(dot(y,weights),0));
+    return out
+   });
+   const fac=ids(r).reduce((s,i)=>s*(i+1),1);
+   for(let i=0;i<2;i++)for(let j=0;j<2;j++)near(ext[i][j],old[i][j]*fac/r**r);
+   // Repeated elimination with base (3), u=2, p=1.
+   const A=mat(r+1,r+1,(i,j)=>2+3*+(i+j===0));
+   eq(F(A,r),BigInt(fac*2**r*3*r))
+  }
+  for(let i=1;i<=50;i++){
+   const t=.5+i/100,A=2*t-1,g=A*A/2;
+   const u=(t-.5)/(1.5-t);
+   for(const Y of [1/A,2/A,3/A]){
+    const T=g*plus(Y-1/A),b=1/Math.sqrt(t*Y);
+    near(T,plus(Y*g-A/2));near(T/(t*t*Y),A*plus(A-t*b*b)/(2*t*t));
+    near(2*(2-1/t)*(t*Y-.5)-(2*A*Y-1),1-A/t);
+    near(2*(t*Y-.5)-(2*A*Y-1),2*(1-t)*Y);
+    ok(t*Y>=1-1e-12)
+   }
+   near(2*sq((.5+u)/(1+u)-.5)*sq(1+u)/sq(u),.5);
+   near((1+u)/u,1/(2*(.5+u)/(1+u)-1))
+  }
+  // Forest matchings and disjoint repeated groups.
+  const tree=[[3,1,0],[1,4,2],[0,2,5]];
+  for(const r of [2,3,4])eq(F(tree,r),BigInt(60*r**3-(5+12)*r**2));
+  for(const z of [-.8,-.2,0,.4,.9]){
+   const sc=(p,q)=>1-p*p-sq(q-z*p)/(1-z*z);
+   near(sc(.4,.3),sc(.3,.4))
+  }
+  for(let r=2;r<=100;r++){
+   const d=1/r, mass=t=>-d/((1-d)*t), moment=t=>d*t/(1-d);
+   near(mass(1)-mass(d),1);near(moment(1)-moment(d),d);
+   for(let j=0;j<=20;j++){
+    const t=d+(1-d)*j/20;
+    near(t*t*(mass(t)-mass(d))-(moment(t)-moment(d)),sq(t-d)/(1-d));
+   }
+  }
+  // Strict subset ranks and projected null spaces.
+  function rankPSD(A){
+   const pivots=[];
+   for(let i=0;i<A.length;i++){
+    const S=pivots.concat(i);
+    if(det(principal(A,S))>0n)pivots.push(i)
+   }
+   return pivots.length
+  }
+  for(const r of [2,3]){
+   const n=2+r,G=mat(n,n,()=>0);
+   colors(n,r,c=>{
+    const U=gram(c.map((v,i)=>times(eye(r)[v],1+c[(i+1)%n])));
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)G[i][j]+=U[i][j]
+   });
+   for(let mask=1;mask<2**n;mask++){
+    const S=ids(n).filter(i=>mask>>i&1);
+    ok(r*rankPSD(principal(G,S))>(r-1)*S.length)
+   }
+  }
+  const simplex=mat(3,3,(i,j)=>i===j?2:-1);
+  for(let mask=1;mask<8;mask++){
+   const S=ids(3).filter(i=>mask>>i&1),T=ids(3).filter(i=>!(mask>>i&1));
+   ok(2*rankPSD(principal(simplex,S))>S.length);
+   eq(1-(T.length-rankPSD(principal(simplex,T))),1)
+  }
+  console.log('PASS compact tests, pivot lift, forest, aligned probe increments');
+  // Synthetic Fourier samples and frequency normalization.
+  function quat([a,b,c,d],[e,f,g,h]){
+   return [a*e-b*f-c*g-d*h,a*f+b*e+c*h-d*g,
+           a*g-b*h+c*e+d*f,a*h+b*g-c*f+d*e]
+  }
+  const units=eye(4),conj=([a,b,c,d])=>[a,-b,-c,-d];
+  const avg=units.map(v=>quat(quat(v,q),conj(v))).reduce(add);
+  avg.forEach((v,i)=>near(v/4,i?0:q[0]));
+  const Haar=[...units,...units.map(x=>times(x,-1))];
+  same(mul(tr(Haar),Haar),scale(eye(4),2));
+  const N=64,x=seq(N,i=>2*Math.PI*i/N),mean=f=>sum(x.map(f))/N;
+  const f=t=>3+4*Math.cos(t)-6*Math.sin(t);
+  near(mean(f),3);near(mean(t=>f(t)*Math.cos(t)),2);
+  near(mean(t=>-f(t)*Math.sin(t)),3);
+  near(mean(t=>sq(f(t))),9+2*(4+9));
+  const trial=t=>-f(t);
+  for(const r of [2,3,7]){
+   const m=3,DF=r*9+2*m*13;
+   const K=(s,t)=>r+2*m*Math.cos(s-t);
+   const pair=(a,b)=>mean(s=>mean(t=>a(s)*K(s,t)*b(t)));
+   near(pair(trial,trial),DF);near(2*pair(f,trial),-2*DF)
+  }
+  for(const tau of [.01,.5,2,17,120])for(let r=2;r<=100;r++){
+   const H=1+2*tau,e=1/(4096*r**4*H**4),L=Math.max(1,16/tau);
+   const t=r**3*e/(r-1);
+   near(r/(r*r-(r-1)*t)-1/r,(r-1)*t/(r*(r*r-(r-1)*t)));
+   ok(t<=2*r*r*e && 2*r*e<1/8 && 4*r*e<25/72);
+   ok(H*H*(r*e+4*Math.sqrt(e))<=1/4096+1/16 && 1/4096+1/16<1/9);
+   ok(2/(tau*L)<=1/8+1e-12);
+   near(1-1/8-1/3-1/8,5/12);near(2*sq(5/12),25/72);
+   const X=-L,Y=-2*L;
+   const abs=Math.hypot(Math.cos(tau*X)-Math.cos(tau*Y),
+                        Math.sin(tau*X)-Math.sin(tau*Y))/(tau*L);
+   ok(abs<=2/(tau*L)+1e-12);
+   const radii=[.01,.4,1,3];
+   for(const a of radii)for(const b of radii)
+    ok(Math.hypot(a*Math.cos(2*tau*Math.log(a))-b*Math.cos(2*tau*Math.log(b)),
+                  a*Math.sin(2*tau*Math.log(a))-b*Math.sin(2*tau*Math.log(b)))
+       <=H*Math.abs(a-b)+1e-10);
+  }
+  console.log('PASS Fourier normalization, high-frequency gap constants');
+  console.log('PASS total checks =',checks);
+}
+verifyWaveAndMatrixTests();
+
+// Exact integer identities supplement the real-valued regressions.
+function verifyCostIdentities() {
+  const dot = (x,y) => x.reduce((s,a,i)=>s+a*y[i],0n);
+  for (let r=2n; r<=32n; r++) {
+    const q=[r,-3n,2n,1n], eta=[-2n,r,0n,-1n];
+    const sum=q.map((a,i)=>a+eta[i]);
+    const shift=(a,b)=>r*(dot(b,b)+2n*dot(a,b));
+    assert.equal(shift(q,eta),r*(dot(sum,sum)-dot(q,q)));
+    assert.equal(shift(q,eta)+shift(sum,eta.map(a=>-a)),0n);
+    for (let t=1n; t<=r; t++) {
+      const nu=3n, u=5n, degree=-7n*t, energy=r*r+1n;
+      const quotientDegree=-r*nu-energy-degree;
+      const cost=-quotientDegree-nu*(r-t);
+      assert.equal(degree+(nu+u)*t,cost-u*(r-t)+u*r-energy);
+      assert.equal(t+r*(r-t),r*r-(r-1n)*t);
+    }
+    for (const H of [1n,3n,21n,2001n]) {
+      const root=64n*r*r*H*H, den=root*root;
+      assert.equal(den,4096n*r**4n*H**4n);
+      assert.ok(16n*r<den && 4n*r*72n<25n*den);
+      assert.ok(9n*H*H*(r+4n*root)<den);
+    }
+  }
+  assert.equal(2n*5n**2n*72n,25n*12n**2n);
+  console.log('PASS BigInt energy shift, quotient duality and strict margin');
+}
+verifyCostIdentities();
