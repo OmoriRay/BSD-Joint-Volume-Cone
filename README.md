@@ -1,11 +1,11 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[![Preprint source](https://img.shields.io/badge/source-v8.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v8.0.1-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 8.0.0, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
+**Version 8.0.1, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 

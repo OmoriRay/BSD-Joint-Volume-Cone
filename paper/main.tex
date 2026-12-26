@@ -36,7 +36,7 @@
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 26, 2026 (v8.0.0)}
+\date{December 26, 2026 (v8.0.1)}
 \subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
 \keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
 slope measures, positive semidefinite cone, forests}
@@ -150,7 +150,7 @@ atomless \(m=1/4\) law in Proposition~\ref{prop:atomless} belong to
 distinct degree-preserving models.
 
 
-\subsection{Three tiers of dependence}
+\subsection{Four tiers of dependence}
 \begin{center}
 \begin{tabular}{@{}cp{.41\linewidth}p{.42\linewidth}@{}}
 \toprule
@@ -223,6 +223,8 @@ No common probability space over the sphere is required.
 
 Fix an elliptic curve over \(\mathbb Q\) and use the full trimmed
 system with Frobenius phases of \cite[Theorems 9.1 and 10.19]{RH}.
+For elliptic curves and the characterization of complex multiplication
+(CM) via the geometric endomorphism ring, see \cite{Silverman}.
 We fix zero background and a single strong extension as in
 \cite[Theorem 8.1, lines 44243--44254, 44549--44562, 44651--44663]{BSD}.
 Such an extension preserves ranks, degrees, tilted slope transforms
@@ -233,7 +235,7 @@ include intermediate steps of proofs. We take their simultaneous
 validity as a hypothesis. We do not certify either upstream preprint
 or draw a conclusion about the conjectures in their titles.
 Line numbers count from one in the December 19, 2026 versions of
-\texttt{build/main.tex} identified in the bibliography.
+the source files identified in the bibliography.
 Equation numbers beginning with 8 refer to \cite{BSD}, and those
 beginning with 10 or 11 refer to \cite{RH}.
 
@@ -2800,6 +2802,8 @@ matrix of \(s_iv_i\) witnesses failure with pairing \(s^tAs\).
 This agrees with the forest threshold of Section~\ref{sec:graphs}.
 
 \subsection{Repeated pivots and Schur complements}
+For the classical Schur complement criterion for positive
+semidefiniteness, see \cite{HornJohnson}.
 For arbitrary \(D,p\), stack \(r\) ones under \(p\) to form \(c\).
 For \(u>0\) the positivity content of (8.49) holds exactly:
 \begin{equation}\tag{12}\label{eq:repeat}
@@ -2960,7 +2964,9 @@ Thus \(X+\varepsilon I\) satisfies \eqref{eq:test} for every
 \]
 This gives one dimension in each rank.
 
-For \(r=2\), \(B=(I_4,U)\). For reproducibility, on the full
+For \(r=2\), \(B=(I_4,U)\) gives an \(8\times8\) Gram matrix.
+The matrix \(2U\) attains equality in Hadamard's determinant
+bound \cite{Hadamard}. For reproducibility, on the full
 index set \(J\) and each one-point deletion compute
 \[
  2^{-|J|}\sum_{S\subseteq J}\det(2M)_S\det(2M)_{J\setminus S}.
@@ -3514,6 +3520,9 @@ for \(w>\mu_Q,\ c>0\). A wave on \(I\) of length \(L\ge1\) has
 
 For the frequency bound we also assume the completed explicit
 formula and its second primitive in \cite[lines 47152--47206]{RH}.
+For the classical explicit formula and zero-density estimates, see
+\cite{Davenport}. For explicit formulas and zero counts for
+\(L\)-functions, see \cite{IwaniecKowalski}.
 For the remaining arithmetic sections use
 \(P=P_L\) on \((-2L,-L)\) with \(b_0=8,\eta=\theta\),
 \(w=w_L=\mu_{P_L}+r,\ K=K_L=K_{w_L}(P_L)\). Put
@@ -3791,7 +3800,7 @@ arbitrary edge \(q\) use the moduli of Section~\ref{sec:complexsplit}.
 Aligning phases and summing with the swapped edge gives
 \(N(q)\ge A\) by Corollary~\ref{cor:norm}. Hence for positive
 diagonals Jensen and the support bound give
-\begin{equation}\tag{0}\label{eq:blind}
+\begin{equation}\tag{22a}\label{eq:blind}
  0\le W_2(a,b;q)-(ab-|q|^2/2)_+
  \le(ab-A^2)_+-(ab-|q|^2/2)_+\le(C-S)^2/4 .
 \end{equation}
@@ -4159,6 +4168,8 @@ since interpolation to \(T_5\) gives \(j(I_3)\ge-21+f_5/5\).
 These exhaust the possibilities and exclude the positive score.
 
 \subsection{Changing the profile and both widths}\label{sec:ray}
+For background on convex envelopes, directional derivatives and
+supporting lines, see \cite{Rockafellar}.
 On a fixed positive-mass ray put
 \(V(s,u,t)=H(K_{s\mu_P+t}(sP),s\nu_P+u)\),
 \(F=V/t\) for \(s\ge0,t>0\), zero at \(u\le0\).
@@ -4174,7 +4185,7 @@ recover \(b\). Equivalently \(F_t+bF_s+C(b)F_u\ge0\).
 Separately assume simultaneous capacity scaling
 \(V(s,u,t)=s^2V(1,u/s,t/s)\) for \(s>0\). Substitution gives
 the closed condition on \(V=V(1,u,t)\)
-\begin{equation}\tag{2a}\label{eq:ray}
+\begin{equation}\tag{24a}\label{eq:ray}
  (1-bt)V_t+[C(b)-bu]V_u+(2b-1/t)V\ge0 .
 \end{equation}
 The gradient of \(F\) has degree zero. For continuous capacities
@@ -4184,7 +4195,7 @@ by integration and passage to the limit. Equivalently pull back
 the distribution inequality under the smooth scaling coordinates.
 Include the continuous trace at \(s=0\). For the piecewise smooth
 models below each line has finitely many algebraic pieces, so
-checking active interiors and common tied pieces suffices.
+checking \eqref{eq:ray} on active interiors and common tied pieces suffices.
 
 Use mass \(m\) as parameter when \(E=\kappa m^2/2\), and put
 \(x=m/t,\ z=ut/(\kappa m^2),\ V=\kappa m^2 H(x,z)\).
@@ -4368,8 +4379,8 @@ coefficient test for all four polynomials follows. On each
 interval substitute \(y=c(i+X)/64,\ 0\le i<64\). For resulting
 coefficients \(u_k\) of degree \(n\), each
 \(\sum_{k\le l}u_k\binom lk/\binom nk\), \(0\le l\le n\),
-is positive (integer calculations in
-\texttt{scripts/verify\_certificates.mjs}). These multiply
+is positive (see Appendix~\ref{app:strict} for the exact minima).
+These multiply
 \(\binom nl X^l(1-X)^{n-l}\). Thus the ray and width tests
 hold as before, with third target slope
 \((1-b)u+\kappa m^2ye'/t\).
@@ -5688,7 +5699,7 @@ for non-tree volumes beyond the cut-vertex reduction.
 
 \appendix
 \section{Scalar certificates}\label{app:scalar}
-The script \texttt{scripts/verify\_certificates.mjs} checks the
+The accompanying rational verification suite checks the
 scalar certificates and selected identities from
 Sections~\ref{sec:sums} and~\ref{sec:frequency}.
 \subsection{Rational bounds for the one-edge maximum}
@@ -5746,7 +5757,8 @@ For the shift \(101/376\) relabel the constants locally with \(k=101,\ q=376,\ A
 \end{align*}
 since \(p_3>0\).
 
-\section{Rational certificate for the strict half-bound}\label{app:strict}
+\section{Rational certificates for the strict half-bound and the atomless product}\label{app:strict}
+\subsection*{Strict half-bound}
 The following instructions reproduce the enclosure in
 Proposition~\ref{prop:strict} using integers only. Round every
 interval operation outwards on the \(10^{-36}\) grid, using
@@ -5778,8 +5790,42 @@ Start at \(6\cdot10^{17}\) and \(10^{18}-1\) in units of
 until widths are at most \(10^4\) and \(10^7\) units respectively.
 Substitution in \(B^a(y)-B^a(w)-(w-y)A'(w)\) using the equality
 ODE encloses \(\Delta\). Multiply by \(B^a(w)\) to enclose
-the comparison increment \(B\Delta\). See
-\texttt{scripts/verify\_certificates.mjs} for the integer operations.
+the comparison increment \(B\Delta\).
+
+\newpage
+\subsection*{Atomless product}
+For Proposition~\ref{prop:atomless} at \(\lambda=1\), set
+\(c=97/100\), \(S=c^2-y^2\), \(A=1/[4(c^2-10^{-4})^3]\) and
+\(D=(1-y)(9+y)/10\). Write
+\[
+ e=(1-y)(1/2-AS^3)/10,\qquad
+ P_j=2D^2-AS[D(2S-6y^2)-jyS]^2 .
+\]
+The table gives the least of the degree-\(n\) Bernstein coefficients
+over all 64 equal subintervals of \([0,97/100]\).
+Each check tests one coefficient for strict positivity.
+\begin{center}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Polynomial & \(n\) & Minimum coefficient & Checks\\
+\midrule
+\(-e'\) & 6 & \(\dfrac{151338871270337940349}{42387519404840918712320}\) & 448\\
+\(-2e'-ye''\) & 6 & \(\dfrac{150548445249338229211}{89411173744586312908800}\) & 448\\
+\(P_0, P_1\) & 10 & \(\dfrac{8946081}{5000000000}\) (each) & \(2\times704\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To recover these coefficients from the integer test, put \(H=9408^3\).
+Divide entry \(\ell\) on each cell by \(64^n\binom n\ell\) and by
+\(40H\) for the derivatives or \(4\cdot10^{10}H\) for \(P_j\).
+The 2304 coefficient checks and six checks on constants give
+2310 exact assertions.
+
+\subsection*{Data and Code Availability}
+The accompanying source archive includes the rational verification
+suite and its input data. Run \texttt{node scripts/verify\_certificates.mjs}
+from the repository root to reproduce the checks in both appendices.
 
 \section*{AI assistance disclosure}
 The public byline records project credits. omoriray directed the
@@ -5791,16 +5837,35 @@ peer review or formal verification. Human authors must verify
 the mathematics, references and attribution and assume
 responsibility for any journal submission.
 
-\begin{thebibliography}{Kolyvagin}
+\newpage
+\begin{thebibliography}{GZ86}
+\setlength{\itemsep}{.65\baselineskip}
 \bibitem[BS65]{Birch}
 B. J. Birch and H. P. F. Swinnerton-Dyer,
 \emph{Notes on elliptic curves. II}, J. Reine Angew. Math.
 \textbf{218} (1965), 79--108.
 
+\bibitem[Da00]{Davenport}
+H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+Graduate Texts in Mathematics 74, Springer, New York, 2000.
+
 \bibitem[GZ86]{Gross}
 B. H. Gross and D. B. Zagier,
 \emph{Heegner points and derivatives of \(L\)-series},
 Invent. Math. \textbf{84} (1986), 225--320.
+
+\bibitem[Ha93]{Hadamard}
+J. Hadamard, \emph{R\'esolution d'une question relative aux
+d\'eterminants}, Bull. Sci. Math. (2) \textbf{17} (1893), 240--246.
+
+\bibitem[HJ13]{HornJohnson}
+R. A. Horn and C. R. Johnson, \emph{Matrix Analysis}, 2nd ed.,
+Cambridge University Press, Cambridge, 2013.
+
+\bibitem[IK04]{IwaniecKowalski}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ. 53, American Mathematical Society,
+Providence, RI, 2004.
 
 \bibitem[Ka17]{Kallenberg}
 O. Kallenberg, \emph{Random Measures, Theory and Applications},
@@ -5829,8 +5894,16 @@ Source \href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypo
 6E8799BA484889BAF247D7A4FD237830
 \end{flushleft}
 
+\bibitem[Ro70]{Rockafellar}
+R. T. Rockafellar, \emph{Convex Analysis}, Princeton University Press,
+Princeton, NJ, 1970.
+
+\bibitem[Si09]{Silverman}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+Graduate Texts in Mathematics 106, Springer, New York, 2009.
+
 \bibitem[Wi95]{Wiles}
 A. Wiles, \emph{Modular elliptic curves and Fermat's last theorem},
-Ann. of Math. (2) \textbf{141} (1995), 443--551.
+Ann. of Math. (2) \textbf{141} (1995), \mbox{443--551}.
 \end{thebibliography}
 \end{document}

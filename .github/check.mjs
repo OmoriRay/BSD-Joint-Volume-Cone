@@ -34,8 +34,9 @@ function checkPaper(file, metadata) {
   assert.deepEqual(refs.filter(key => !labels.includes(key)), [], 'unresolved references in ' + file);
   assert.deepEqual(cites.filter(key => !keys.includes(key)), [], 'unresolved citations in ' + file);
   assert.deepEqual(keys.filter(key => !cites.includes(key)), [], 'uncited entries in ' + file);
-  assert.deepEqual(keys, ['Birch', 'Gross', 'Kallenberg', 'Kolyvagin', 'BSD', 'RH', 'Wiles']);
-  assert.doesNotMatch(source, /\.github|check\.mjs|Bernstein|Candidate\s+[AB]\b|0\.104295/);
+  assert.deepEqual(keys, ['Birch', 'Davenport', 'Gross', 'Hadamard', 'HornJohnson',
+    'IwaniecKowalski', 'Kallenberg', 'Kolyvagin', 'BSD', 'RH', 'Rockafellar', 'Silverman', 'Wiles']);
+  assert.doesNotMatch(source, /\.github|check\.mjs|Candidate\s+[AB]\b|0\.104295/);
   const stack = [];
   for (const [, token, name] of tex.matchAll(/\\(begin|end)\{([^}]+)\}/g)) {
     if (token === 'begin') stack.push(name);
@@ -53,7 +54,7 @@ function checkPaper(file, metadata) {
   assert.deepEqual(matches(/\\noindent\\textbf\{\(A(\d+)\)\}/g), ['1', '2', '3', '4', '5', '6']);
   const tags = matches(/\\tag\{([^}]+)\}/g);
   assert.doesNotMatch(tex, /\\begin\{equation\}(?!\\tag)/);
-  assert.deepEqual(tags.slice().sort(), ['0', '2a', ...Array.from({length: 29}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
+  assert.deepEqual(tags.slice().sort(), ['22a', '24a', ...Array.from({length: 29}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
   for (const label of ['envelope', 'vanish', 'positive', 'leaf', 'gap', 'split', 'zero', 'increment', 'lower', 'weights',
     'triangle', 'forest', 'cut', 'iteration', 'divisionfree', 'hessian', 'model', 'mean',
     'joint-spectrum', 'twotest', 'self', 'support', 'cross', 'ode', 'transfer', 'test', 'repeat', 'simplex',
@@ -67,9 +68,10 @@ function checkPaper(file, metadata) {
     '\\tableofcontents', '\\section{Conditional scope and upstream interface}',
     '\\section*{AI assistance disclosure}', '(8.28)', '(8.45)', '(10.40)',
     'hypertexnames=false', 'prop:cross', 'prop:strict', 'prop:shift', 'prop:equal', 'prop:test',
-    'Three tiers of dependence', '(A1)--(A6)', '101/376', '1/24', '1/12',
+    'Four tiers of dependence', '(A1)--(A6)', '101/376', '1/24', '1/12',
     'prop:wavebarrier', 'prop:merge', 'prop:localcost', 'prop:atomless', 'prop:threepass',
-    'prop:mixedcycle', 'prop:complexsplit', 'eq:blind', 'eq:ray', '0.493763501049512', '0.493763501049513', '0.0000554488', '0.0000554490', '0.0000462135', '0.0000462137',
+    'prop:mixedcycle', 'prop:complexsplit', '\\tag{22a}\\label{eq:blind}', '\\tag{24a}\\label{eq:ray}',
+    'Bernstein coefficients', '\\subsection*{Data and Code Availability}', '0.493763501049512', '0.493763501049513', '0.0000554488', '0.0000554490', '0.0000462135', '0.0000462137',
     'sec:rates', 'sec:joint', 'Cubic CM wave barrier', 'Non-CM high-gain mass',
     'prop:frequency', 'prop:sums', 'prop:flags', 'lem:osc',
     'sec:margin', 'sec:cmrigid', 'sec:quotient', '9\\sqrt3-14', 'prop:variance', 'app:strict', 'prop:shiftenergy', '0.493763501050', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
@@ -93,7 +95,7 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '8.0.0');
+assert.equal(metadata.version, '8.0.1');
 assert.equal(metadata.publication_date, '2026-12-26');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
