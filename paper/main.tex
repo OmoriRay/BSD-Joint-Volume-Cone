@@ -15,6 +15,8 @@
 \newtheorem{lemma}{Lemma}[section]
 \newtheorem{corollary}[lemma]{Corollary}
 \newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
 \newcommand{\R}{\mathbb R}
 \newcommand{\HH}{\mathbb H}
 \newcommand{\EE}{\mathbb E}
@@ -33,7 +35,7 @@
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 26, 2026 (v5.0.0)}
+\date{December 26, 2026 (v6.0.0)}
 \subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
 \keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
 slope measures, positive semidefinite cone, forests}
@@ -52,10 +54,14 @@ Shifted pivots give strict rank-three bounds of \(1.432614\)
 in general and \(1.357314\) for equal costs. Under additional
 arithmetic hypotheses, wave kernels give \(f_{r,\theta}(1/r)>0\)
 for \(r\ge2\) except possibly at equimodular CM phases of rank two.
-A non-central zero gives a uniform strict cost gap for regular
-kernels. We identify the quotient bound still needed for arbitrary
-slope prefixes. A compact matrix test shows why openness alone
-cannot force a strict support gap.
+At each finite width, sums of two regular kernels preserve both
+the optimal score and the infimum of average cost. Three pairwise
+opposite flags show the limit of this lattice argument. The full
+zero spectrum bounds energy, giving a uniform cost margin and
+quantitative rank rigidity in the exceptional CM case. A short-band
+intersection test isolates the remaining question for slope prefixes.
+Unconditionally, Hadamard examples exhibit non-openness while
+a compact matrix test permits saturation even with openness.
 We compute forest volumes by independent edge
 contractions and prove a convolution formula at cut vertices.
 We determine the exact limit of the first-order argument and give
@@ -105,14 +111,23 @@ at cut vertices.
 \textbf{E--G.} Theorem~\ref{thm:E} locates the obstruction to
 improving the derivative estimate or iterating zero transfers.
 Theorem~\ref{thm:F} separates the compression identities.
-Theorem~\ref{thm:G} constructs two positivity tests. Even the open
-one permits the lower endpoint \(d^2\) in every dimension.
+Theorem~\ref{thm:G} proves Hadamard non-openness and constructs
+the compact family defining the open test \(\Omega_r\), which still
+permits the endpoint \(d^2\).
 
-\textbf{H.} Theorem~\ref{thm:H} identifies the exact threshold for
-regular kernels and proves a uniform cost gap using one pair of
-non-central zeros. Section~\ref{sec:sums} treats sums of two kernels.
-Section~\ref{sec:frequency} isolates the quotient estimate that would
-extend the gap to the slope law.
+\textbf{H.} At fixed \(L\) the regular threshold problem is unchanged
+by arbitrary two-kernel sums (Proposition~\ref{prop:sums}).
+A single interpolation tests larger sums, but three flags obstruct
+a general lattice proof (Proposition~\ref{prop:flags}). Theorem~\ref{thm:H}
+retains every positive zero ordinate with its multiplicity:
+\[
+ E(T,t)\ge r|q_T|^2+2\sum_{\tau\in\mathcal Z}m_\tau\|q_\tau(T)\|^2.
+\]
+For \(L\ge\max(1,16/\tau)\) each such ordinate gives a strict
+margin \((9\sqrt3-14)/(4r(1+4\tau^2))\) above \(d\) for both classes.
+We characterize strict gains from mixing frequencies, quantify
+rank loss at equimodular CM criticality and give a rank test for
+the missing quotient estimate \eqref{eq:dual}.
 
 \subsection{Three tiers of dependence}
 \begin{center}
@@ -121,17 +136,16 @@ extend the gap to the slope law.
 Tier & Inputs & Conclusions\\
 \midrule
 0 & \raggedright Quaternionic linear algebra, combinatorics and matrix analysis
-& \raggedright E (matrix assertions), F, G, Hadamard examples and continuous model\tabularnewline
+& \raggedright E (matrix assertions), F, G, Hadamard examples, continuous model and abstract flag obstruction\tabularnewline
 \addlinespace
-1 & \raggedright Centered volume rules (A1)--(A6) of Section~\ref{sec:inputs},
-from \cite{BSD} with the indicated background identities
-& A--D, arithmetic use of E, strict half-bound, shifted pivots and
-variance rigidity\\
+1 & \raggedright Centered volume rules (A1)--(A6) of Section~\ref{sec:inputs}
+from \cite{BSD} and background identities
+& A--D, arithmetic use of E, strict half-bound, shifted pivots and variance rigidity\\
 \addlinespace
-2 & \raggedright Tier 1 plus \cite{RH}, \texttt{st:11.1}, (11.4)--(11.6),
-(11.8)--(11.9) and the zero inputs of Section~\ref{sec:wave}
-& H, fixed-background shift and sum obstruction.
-The uniform margin uses a non-central frequency \(\tau>0\).\\
+2 & \raggedright Tier 1 plus (8.27), saturation, \cite{RH},
+\texttt{st:11.1}, (11.4)--(11.5), (11.8)--(11.9) and the explicit formula
+& H, energy shifts, finite-width sums, full spectrum, CM rigidity
+and conditional rank test\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -203,7 +217,7 @@ and deletion, (A2) is the wave normalization and capacity calculus,
 increment bound. The precise versions follow.
 
 \subsection{Centering and sections}
-At finite stage a profile \(P\) on \(x\to y\) costs comass
+\noindent\textbf{(A1)} At finite stage a profile \(P\) on \(x\to y\) costs comass
 \(\nu(P)\) at \(x\) and mass \(\mu(P)\) at \(y\). Add the incident
 costs to the effective widths to obtain the actual widths \(w_i\).
 Volume is normalized section rank. Deletion preserves the remaining
@@ -214,7 +228,7 @@ Every prescribed set can be obtained, and volumes converge
 independently of these choices
 \cite[lines 44435--44460, 44492--44520, 46782--46795, 46908--46915]{BSD}.
 
-Both phase groups have real second moment \(I_4/4\), including
+\noindent\textbf{(A2)} Both phase groups have real second moment \(I_4/4\), including
 the normalizer of a circle in the CM case. The linear phase term
 in a wave therefore realizes every \(q\in\HH\)
 \cite[(11.1)--(11.2), lines 46912--46970]{RH}.
@@ -249,7 +263,7 @@ integrates the latter capacity against the bundle slopes
 We justify the use of two cuts in Section~\ref{sec:cut}.
 
 \subsection{Variation and probes}
-At finite stage and after centering, a nonpositive effective width
+\noindent\textbf{(A3)} At finite stage and after centering, a nonpositive effective width
 forces vanishing. In each \(k_i\) the volume is convex with secants
 in \([0,V_{-i}]\), and \(0\le V\le\prod_i(k_i)_+\).
 Centered volume is locally Lipschitz, invariant under permutation,
@@ -272,7 +286,7 @@ indefinite matrices \cite[(8.3), lines 44526--44542,
 44677--44692, 47471--47492]{BSD}.
 
 \subsection{Polynomial evaluation}
-Write \(\det A=|\det_{\R} A|^{1/4}\) using the real representation.
+\noindent\textbf{(A4)} Write \(\det A=|\det_{\R} A|^{1/4}\) using the real representation.
 Near the identity this is analytic. Put
 \[
  F(D)=[u_1\cdots u_n]\det(I+\diag(u_i)D)^r .
@@ -293,7 +307,7 @@ volume. A unit edge with both diagonals one has volume \(r^2-r\),
 positive for \(r>1\).
 
 \subsection{Two proof inequalities}\label{sec:proofinputs}
-For fixed finite profiles and positive effective widths, attach
+\noindent\textbf{(A5)} For fixed finite profiles and positive effective widths, attach
 a leaf of width \(t>0\) at \(x\) by \(P\), obtaining volume \(U\).
 Add a short edge of mass \(\eta\) between that leaf and \(y\)
 at fixed actual widths, and denote the lost volume by \(B_\eta\).
@@ -308,7 +322,7 @@ increases \(k_y\) by \(t\) alone
 \cite[(8.28), lines 46431--46468, 46625--46639]{BSD}.
 We require these bounds before the Jensen step of (8.26).
 
-Independently, on a centered two-vertex base \(x,y\) with probe
+\noindent\textbf{(A6)} Independently, on a centered two-vertex base \(x,y\) with probe
 \(z\) of width \(T\), let \(\Delta\) denote the increase from
 \(k_x^->0\) to \(k_x^+>k_x^-\). For \(k_y,T>0\),
 \[
@@ -322,6 +336,7 @@ All three edges are allowed. The separate two-probe comparison
 \section{Single edges and leaves}\label{sec:leaf}
 
 \begin{theorem}[Slope law and leaf attachment]\label{thm:A}
+Assume (A1)--(A4).
 For each fixed unit \(\theta\) there is a unique probability law
 on \([0,1]\) representing the given curve by
 \[
@@ -401,6 +416,7 @@ convergence proves \eqref{eq:leaf}.
 \section{Edge splitting and a spectral gap}\label{sec:gap}
 
 \begin{theorem}[Full cost and spectral gap]\label{thm:B}
+Use (A1)--(A5), in particular the loss comparison (A5).
 For \(x\ne y\), \(D_{yy}=b>0\) and \(\tau>0\), with arbitrary
 existing couplings,
 \begin{equation}\tag{C}\label{eq:split}
@@ -556,6 +572,7 @@ Add the edges successively by \eqref{eq:increment}. Replacing
 \section{Four vertices and the rank-two half-bound}\label{sec:triangle}
 
 \begin{theorem}[Repeated pivot]\label{thm:C}
+Assume (A1)--(A6), including the increment bound (A6).
 Let \(r=2\). For each unit quaternion phase \(\theta\), including CM,
 write \(g=g_\theta,\ m=m(\theta),\ a=\sqrt m,\ c=1-2m\).
 Then
@@ -1757,6 +1774,7 @@ determinant would count two disjoint indefinite two-point
 blocks with one negative eigenvalue each.
 
 \begin{theorem}[Forest and cut-vertex formulas]\label{thm:D}
+Use (A1)--(A4), in particular the capacity calculus (A2).
 For a forest on \(n\) vertices, draw independent \(Z_e\) with
 the corresponding unit phase laws. Keep the diagonals and
 multiply both entries of each edge by \(\sqrt{Z_e}\) to form
@@ -2939,82 +2957,40 @@ width is \(2/u\), so (8.3) gives
 Local absolute continuity proves the assertion.
 
 \subsection{Continuous numerical realization}
-We return to Tier 0. Choose the phase-independent density
-\(d\one_{[d^2,1]}(s)/(2(1-d)s^{3/2})\).
-Integrating gives mass one, mean \(d\) and
-\(g(t^2)=(t-d)^2/(1-d)\) for \(d\le t\le1\).
-Set \(W_0^*=1\), use zero for any nonpositive diagonal and otherwise
-write \(W_n^*(M)=(\prod_i a_i)w_n((M_{ij}/\sqrt{a_i a_j})_{ij})\),
-where \(a_i=M_{ii}\). Construct \(0\le w_n\le1\) inductively.
-On unit diagonals restrict to the compact region \(|M_{ij}|\le r\).
-The boundary and exterior have a failing pair. Prescribe the
-following values on closed sets.
+\begin{remark}
+In Tier 0 take density \(d\one_{[d^2,1]}(s)/(2(1-d)s^{3/2})\),
+of mass one and mean \(d\), giving \(g(t^2)=(t-d)^2/(1-d)\)
+on \([d,1]\). Normalize positive diagonals to one, restoring their
+product afterwards (zero for nonpositive diagonals, empty value one).
+On the compact box \(|M_{ij}|\le r\) prescribe zero outside
+\(\Omega_r\) (also beyond the box), \(F/r^n\) on PSD inputs,
+the forest expectation of Theorem~\ref{thm:D}, products on blocks,
+and for \(r\) identical columns with coupling \(p\) to the rest \(B\),
+\(A_r W^*_{n-r}(B-[p])\), where \(A_r=r!/r^r\) and \(W^*\)
+denotes the restored value. On normalized matched triangles
+\eqref{eq:aligned} use \(A(A-tb^2)_+/(2t^2)\) for old modulus
+\(1/t\in[1,2]\), new moduli \(b\in[0,2]\), \(A=2t-1\).
 
-\begin{itemize}
-\item Use zero off \(\Omega_r\), and \(F/r^n\) on PSD matrices.
-The coloring formula and Hadamard inequality give the range.
-\item On forests use the determinant on positive definite samples
-and zero otherwise, averaged after scaling edges independently by
-\(\sqrt Z\). The determinant vanishes at the boundary of positive
-definiteness, giving continuity. Leaf elimination shows positivity
-exactly when the minimal scaling \(d\) passes, since all
-neighborhoods of that endpoint have positive mass. For PSD inputs
-each sample remains PSD by averaging diagonal signs chosen with
-independent parent-child products of the prescribed means.
-Tree phases can be removed recursively. Each matching of size
-\(k\) contributes the product of squared edge moduli times
-\((-d)^k\), agreeing with the probability \(d^k\) of matching
-colors in the PSD expansion.
-\item On block diagonals use products of lower-dimensional values.
-For \(r\) identical columns after permutation prescribe
-\[
- w_n\begin{pmatrix}B&p\one_r^*\\\one_r p^*&J_r\end{pmatrix}
- =A_r W_{n-r}^*(B-[p]),\qquad A_r=r!/r^r .
-\]
-The pivot rule gives the positive set, and remaining diagonals
-are at most one. Rescaling gives the numerical identity (8.49).
-\item For \(r=2,n=3\) normalize \eqref{eq:aligned} with \(Y>0\).
-The old edge has modulus \(1/t\in[1,2]\), the others
-\(b=1/\sqrt{tY}\in[0,2]\), with phases from \([c]\). Prescribe
-\(A(A-tb^2)_+/(2t^2)\), extending to \(b=0\) and \(t=1/2\).
-It is bounded by \(g(t^2)/t^2\) and has the required positive set.
-\end{itemize}
-
-Check compatibility. Block partitions have a common refinement
-and a repeated group lies in one component. On PSD matrices the
-pivot formula follows by coloring the identical columns distinctly
-and taking one Schur complement in each color. In a forest such
-a group can only be an isolated pair with \(A_2=1-d\).
-Overlapping distinct groups leave a zero diagonal after either
-elimination. Disjoint groups with common correlation \(z\) leave
-a nonpositive diagonal if \(|z|\ge1\). Otherwise both orders give
-factor \(A_r^2(1-|z|^2)^r\) and the same Schur complement of the
-positive two-representative block. For triangles \(b=0\) gives an
-edge and isolated point. PSD requires \(t=1\), giving
-\((1-b^2)/2\). Repeated old columns require \(t=1\) and give the
-same truncated formula. Repetition involving the new vertex
-requires \(b=1=1/t\), giving zero. Distinct old-edge choices force
-all moduli equal.
-
-These finitely many closed sets (including compact phase images)
-carry a continuous prescription \(h_0\) on their union \(K_0\).
-Choose a continuous nondecreasing majorant \(\omega\) of its
-modulus of continuity, zero only at zero. For example interpolate
-values \(2^{1-j}\) at radii decreasing to zero where the oscillation
-is at most \(2^{-j}\), starting at \(j=0\) and continuing by two
-outside. Set
-\[
- w_n(M)=\min\{1,\min_{B\in K_0}(h_0(B)+\omega(\|M-B\|_F))\}.
-\]
-This permutation-invariant extension is continuous and has exactly
-the prescribed zeros by compactness. The product bound ensures
-continuity at zero diagonals. This completes the construction.
-
-Only the listed identities are realized. Local Lipschitz regularity on the full space, diagonal convexity, PSD monotonicity of values, the
-full probe and increment inequalities (8.3), (8.45), general leaf
-attachment, the splitting expectation and the preceding arbitrary
-base ratio remain unverified. This model gives no independence
-result for the full arithmetic assumptions.
+These continuous prescriptions in \([0,1]\) have the required
+positive sets by the pivot test and minimal forest scaling \(d\)
+(every endpoint neighborhood has mass). On PSD forests sign
+averaging realizes each scaling and matchings have weights
+\((-d)^k\) in both expansions. PSD pivots color the copies
+distinctly. Forest copies form an isolated pair. Blocks refine,
+overlapping distinct pivot groups leave a zero diagonal, and disjoint
+groups of correlation \(z\) give zero for \(|z|\ge1\), otherwise
+the same Schur complement times \(A_r^2(1-|z|^2)^r\).
+Triangle overlaps reduce to \(b=0\), \(t=1\) or equal moduli,
+agreeing by substitution. Extend the resulting function \(h_0\)
+on this closed union by minimizing \(h_0(B)+\omega(\|M-B\|_F)\)
+over it, capped at one, for a continuous majorant of its modulus
+vanishing only at zero. Compactness preserves the zeros and the
+product bound gives continuity at zero diagonals.
+Only the listed identities are realized. Convexity, (8.3), (8.45),
+\eqref{eq:split}, local Lipschitz regularity, PSD monotonicity,
+general leaf attachment and the preceding ratio remain unverified.
+There is no independence result for the full arithmetic assumptions.
+\end{remark}
 
 \section{Arithmetic non-degeneracy of wave kernels}\label{sec:wave}
 Fix \(r\ge2\). This section uses additional arithmetic information.
@@ -3100,15 +3076,27 @@ For every fixed \(u>0\),
  \liminf_{L\to\infty}\mathcal R_L(u)>0\quad(0<u<h),\qquad
  \lim_{L\to\infty}\mathcal R_L(u)=0\quad(u\ge h).
 \]
-For any elliptic zero \(1+i\tau,\ \tau>0\), whenever
-\(L\ge\max(1,16/\tau)\), every positive-rank regular-profile
-kernel \(A=K_w(T)\le K\) satisfies
+Write \(\mathcal R_L\) for regular kernels in \(K\) together with
+zero and \(\mathcal S_L=\mathcal R_L+\mathcal R_L\).
+At every finite \(L\) the supremum of \(J_u\) and the infimum of
+\(\bar c(X)=-\deg X/|X|-\nu_P\) over positive ranks are unchanged
+on passing to sums (include zero for the score).
+For every regular \(T\) and \(t>0\),
 \[
- -\deg A/|A|-\nu_P>d+\frac1{4096r^4(1+2\tau)^4}.
+ E(T,t)\ge r|q_T|^2+2\sum_{\tau\in\mathcal Z}m_\tau\|q_\tau(T)\|^2,
+ \qquad q_\tau(T)=\int e^{-i\tau x}\rho\gamma T\,d\kappa .
+\]
+Here \(\mathcal Z\) lists distinct positive ordinates of zeros
+\(1+i\tau\) of multiplicity \(m_\tau\), using \(x\) for log radius
+squared and complexifying the four real coordinates. For each such
+\(\tau\), \(L\ge\max(1,16/\tau)\) and \(0<|X|,\ X\in\mathcal S_L\),
+\[
+ \bar c(X)>d+\frac{9\sqrt3-14}{4r(1+4\tau^2)} .
 \]
 \end{theorem}
-The first two conclusions are proved below. The last is proved
-in Section~\ref{sec:frequency} after the analysis of sums.
+We distinguish the class \(\mathcal R_L\) from the numerical
+excess \(\mathcal R_L(u)\). The last assertions follow in
+Sections~\ref{sec:sums} and~\ref{sec:frequency}.
 
 \subsection{The slope measure at fixed effective width}
 Take \(P_L\) on \((-2L,-L)\) with \(b_0=8,\ \eta=\theta\).
@@ -3441,144 +3429,298 @@ desired upper limit.
 Equality for the supremum taken after centering would require
 further control of the tail in \(b\).
 
-\subsection{Saturated sums}
-For nonnegative regular \(Q_i\) put \(B_R=K_w(P+R)\),
-\(A_i=B_{Q_i},\ A=A_1+A_2,\ M_i=\mu_{Q_i}\).
-A zero summand leaves the other unchanged. Assume \(M_i<r\).
-Write \(Q_\vee,Q_\wedge\) for maximum and minimum and
-\(m_\vee,m_\wedge\) for their masses. Intersection and modularity give
+\subsection{Two kernels at finite width}
+For regular profiles and positive residual widths the exact input is
 \[
- A_1\cap A_2=B_{Q_\vee},\quad A\le B_{Q_\wedge},\quad
- |A|=r-m_\wedge-(m_\vee-r)_+ .
+ \frac{E(U+V,k+t)}{k+t}\le\frac{E(U,k)}k+\frac{E(V,t)}t
 \]
-With tildes denoting saturation, (5.2) of
-\cite[lines 31245--31266]{RH} gives
-\begin{align*}
- J_u(A)&=J_u(A_1)+J_u(A_2)-J_u(B_{Q_\vee})+\tau_L,\\
- \tau_L&=\deg(\widetilde A/(\widetilde A_1+\widetilde A_2))\ge0,\\
- J_u(B_R)&=(r-\mu_R)(u-\nu_R)-E(P+R,r-\mu_R)\quad(\mu_R<r).
-\end{align*}
-For \(\mu_R\ge r\) the kernel is zero. When \(m_\vee\le r\)
-equality of ranks gives \(A=B_{Q_\wedge}\), even at equality.
-Induction works for finitely many profiles whose maximum has
-mass at most \(r\). For disjoint supports the sum is then \(K\).
-
-When \(m_\vee>r\) the intersection is zero and positive excess
-is equivalent to \(\tau_L>D_u(A_1)+D_u(A_2)-r(u-1)\).
-For fixed regular \(R\) of mass \(M<r\), \eqref{eq:energyshift} gives
+by \cite[(8.27), lines 46414--46429, 46641--46649]{BSD}.
+Only an auxiliary width tends to infinity there. At fixed \(w\) put
 \[
- D_u^\infty(R):=\lim_L D_u(B_R)
- =uM+(r-M)\nu_R+2r\langle\theta,q_R\rangle+E(R,r-M).
+ j(T)=\frac{J_u(K_w(T))}{w-\mu_T}
+ =u+\nu_P-\nu_T-\frac{E(T,w-\mu_T)}{w-\mu_T}
+\]
+for positive rank. For profiles \(T_0,T_2\) of residual widths
+\(b,y>0\), apply the input to \((1-s)T_0,sT_2\) with widths
+\((1-s)b,sy\). Simultaneous quadratic scaling and linearity of
+comass give, including endpoints by equality,
+\[
+ j((1-s)T_0+sT_2)\ge(1-s)j(T_0)+sj(T_2).
 \]
 
-\begin{proposition}[Two disjoint profiles]\label{prop:disjoint}
-For two fixed regular additions disjoint almost everywhere,
-\(\limsup_L(J_u(A)-r(u-1))\le0\) for every \(u\ge h\).
-For each fixed \(0<u<h\) some such pair has positive limiting
-excess if a zero kernel is allowed. With both kernels of positive
-rank one can obtain a strictly positive lower limit.
+\begin{proposition}[Arbitrary two-kernel sums]\label{prop:sums}
+For each \(L\ge1\) and real \(u\),
+\[
+ \sup_{\mathcal S_L}J_u=\sup_{\mathcal R_L}J_u,\qquad
+ \inf_{\mathcal S_L\setminus\{0\}}\bar c
+ =\inf_{\mathcal R_L\setminus\{0\}}\bar c.
+\]
 \end{proposition}
 \begin{proof}
-For exclusion it remains to handle \(M_1+M_2>r\) with
-\(r>M_1\ge M_2=M\). Put
-\(s=(r-M_1)/M\in(0,1),\ B'=B_{sQ_2},\ t=r-M,\ t'=r-sM\).
-Then \(A_1+B'=K,\ A_1\cap B'=0,\ A_2\le B'\), so
-\(A+B'=K,\ A\cap B'=A_2\). Applying the degree identity again gives
+Discard zero summands. Write \(A=A_1+A_2,\ A_i=K_w(T_i)\)
+with \(0<x=|A_1|\le y=|A_2|\). Intersecting with \(K\) replaces
+\(T_i\) by \(T_i\vee P\) without changing mass. Take
+\(T_0=T_1\wedge T_2,\ B=K_w(T_0),\ b=|B|\). Minima are regular
+\cite[lines 46053--46057]{RH}, and \(A\le B\le K\).
+Since \(\mu_{T_1\vee T_2}=w+b-x-y\), the intersection has rank
+\((x+y-b)_+\). If \(x+y\ge b\), rank distance gives \(A=B\).
+
+Otherwise set
 \[
- J_u(A)=J_u(K)+J_u(A_2)-J_u(B')-\tau'_L,\quad
- \tau'_L=\deg(\widetilde K/(\widetilde A+\widetilde{B'}))\ge0.
+ s=x/(b-y),\quad T'=(1-s)T_0+sT_2,\quad B'=K_w(T'),\quad b'=b-x.
 \]
-Write \(q=q_{Q_2}, V_0=\nu_{Q_2}\). The function
-\(e(x)=E(Q_2,x)-r|q|^2\) is nonnegative and concave.
-Simultaneous scaling of width and thickness gives
-\(E(sQ_2,t')=s^2 E(Q_2,t'/s)\). Taking chords from a positive
-left endpoint tending to zero gives
-\(e(t)\ge(st/t')e(t'/s)\ge s^2e(t'/s)\), since
-\(t-st'=(1-s)(M_1-M)\ge0\). Thus for \(c=(1+s)M\le r\),
+Then \(A_2\le B'\le B,\ |B'|=b'\). The maximum
+\(T_1\vee T'=T_1+s(T_2-T_1)_+\) has mass \(w-x+s(b-y)=w\).
+Thus \(A_1\cap B'=0\), so \(A_1+B'=A+B'=B\).
+The intersection \(A\cap B'\) contains \(A_2\) and has rank \(y\),
+hence equals it. By saturated degree supermodularity
+\cite[(5.2), lines 31245--31266]{RH} and concavity,
 \begin{align*}
- \liminf_L D_u(A)&\ge D_u^\infty(Q_2)-D_u^\infty(sQ_2)
- \ge(1-s)B(c),\\
- B(c)&=uM+(r-c)V_0+2r\langle\theta,q\rangle+cr|q|^2/M .
+ \sigma&=J_u(B)+J_u(A_2)-J_u(A)-J_u(B')\ge0,\\
+ \delta&=j(T')-(1-s)j(T_0)-sj(T_2)\ge0.
 \end{align*}
-This affine function satisfies
-\[
- B(0)\ge(u-h)M+r(\sqrt{V_0}-C_\theta\sqrt M)^2,\qquad
- B(r)=(u-1)M+|M\theta+rq|^2/M.
-\]
-Interpolation proves the bound, with margin \((1-s)(u-h)M\).
-
-For \(u<h\) fix \(Q_2\) from \eqref{eq:score} with limiting
-excess greater than \(3a>0\). A fixed disjoint profile \(Q_1\)
-of mass at least \(r\) gives \(A_1=0\), proving the limit claim.
-Taking \(Q_1=0\) would give \(A_1=K\).
-
-For two positive ranks take a long right wave \(U_+\) beyond
-\(Q_2\) of degree \(-\theta\), mass below \(r/2\) and arbitrarily
-small error. On a distant unit interval left of \(Q_2\) take
-a scalar wave \(U_-\) of mass \(r-\sigma-\mu_{U_+}\).
-Moving left makes its amplitude and comass uniformly small
-for small positive \(\sigma\) by the exponential weights.
-For \(Q_1=U_++U_-\) first arrange \(C_*\delta(Q_1)^2<a\),
-then fix \(0<\sigma<\mu_{Q_2}\) with \(\sigma\nu_{Q_1}<a\).
-By (8.2) and the shift,
-\[
- \lim_L J_u(A_1)=\sigma(u-\nu_{Q_1})+r-E(Q_1,\sigma)>-2a .
-\]
-The intersection is zero, so \(\tau_L\ge0\) gives lower limiting
-excess greater than \(a\). No convergence of \(\tau_L\) is used.
+The rank terms cancel in both losses. Substitution gives
+\begin{align*}
+ J_u(A)&=\lambda_0 J_u(B)+\lambda_2 J_u(A_2)-\sigma-b'\delta,\\
+ \lambda_0&=1-b'(1-s)/b=\frac{x(2b-x-y)}{b(b-y)},\\
+ \lambda_2&=1-b's/y=\frac{(y-x)(b-x-y)}{y(b-y)}.
+\end{align*}
+Both weights are nonnegative, \(\lambda_0 b+\lambda_2 y=x+y\)
+and \(1-\lambda_0-\lambda_2=x(b-x-y)/(by)\).
+Assign missing weight to zero for scores. For costs cancel the
+linear terms and use probability weights \(\lambda_0 b/(x+y)\)
+and \(\lambda_2 y/(x+y)\). Inclusion gives the reverse bounds.
 \end{proof}
 
-\subsection{Overlap and moving profiles}
-For \(m_\vee>r\) choose \(s\in(0,1)\) with
-\(\mu(Q_1\vee sQ_2)=r\) by continuity and put
-\(R=Q_1\wedge sQ_2\). Replace \(K\) by \(B_R\) throughout the
-second saturation identity, including its quotient numerator.
-For fixed regular backgrounds this yields
+Thus \eqref{eq:single} gives \(J_u\le r(u-1)\) for \(u\ge h\)
+on sums as well. No support separation, growth restriction or
+cost cap enters. Profiles whose joint maximum has mass at most
+\(w\) collapse by successive applications of the first case to
+the minimum profile kernel. Two such groups therefore suffice.
+
+\paragraph{One interpolation for a finite sum.}
+For a sum \(A\) of rank \(a>0\) take \(B\) from the minimum
+of its nonzero summands' profiles and choose a summand \(Y\)
+of rank \(y>0\). Equality \(a=b\) or \(a=y\) settles the claim.
+Otherwise put \(x=a-y\) and interpolate toward \(Y\) as above.
+The exact identity applies with \(Y\) replacing \(A_2\) provided
 \[
- \liminf_L D_u(A)\ge D_u^\infty(R)+D_u^\infty(Q_2)-D_u^\infty(sQ_2).
+ |A\cap B'|=y\quad\Longleftrightarrow\quad A+B'=B,
 \]
-When \(c\le r\) the same proof works using \eqref{eq:single}.
-Separated angular peaks alone need not have disjoint supports.
-
-For moving data assume all intermediate profiles regular. Apply
-\eqref{eq:movingshift} to \(sT+(1-s)P\) with \(T=P+Q_2\).
-Then \(E(P+sQ_2,t')\le(\sqrt{B_L}+\alpha_L)^2\), where
+by modularity and \(Y\le A\cap B'\). For \(2y\ge a\) all
+bounds transfer. For \(2y<a\), writing \(e=\bar c-1\), one gets
 \[
- B_L=r|\theta+sq|^2+s^2(E(T,t'/s)-r|\theta+q|^2),\quad
- \alpha_L=\sqrt{C_*}(1-s)8/\sqrt L .
+ ae(A)=ae(B)-\frac{(a-2y)(b-a)}{b-y}(e(Y)-e(B))
+       +\sigma+(b-x)\delta .
 \]
-Using concavity for \(E(T,x)-r|\theta+q|^2\) when \(c\le r\)
-gives
-\[
- D_u(A)\ge D_u(B_R)+(1-s)B(c)-2\alpha_L\sqrt{B_L}-\alpha_L^2 .
-\]
-Thus \(B_L=o(L)\) suffices. Neither this growth condition nor
-\(c\le r\) follows for arbitrary moving, overlapping profiles.
+At \(h=1\) a positive \(J_1(A)\) then requires \(e(Y)>e(B)\)
+with the subtracted term exceeding all remaining terms.
 
-
-\section{A non-central frequency and the quotient problem}\label{sec:frequency}
-\subsection{Retaining a conjugate pair}
-Assume the completion, order-one factorization and explicit
-formula of \cite[lines 47152--47206]{RH} in addition to the
-critical line specified in Section~\ref{sec:wave}. There is a
-pair \(1\pm i\tau,\ \tau>0\), of equal multiplicity \(m_\tau\).
-Otherwise \(\Lambda(E,1+z)=e^{a+bz}z^r\), contradicting logarithmic
-growth \(x\log x+O_E(x)\) on the positive axis by the gamma
-factor and \(L(E,1+x)\to1\).
-Use an external complex unit on the four real coordinates and set
-\(q_\lambda(T)=\int e^{-i\lambda x}\rho\gamma T\,d\kappa\).
-
-\begin{proposition}[Frequency bound]\label{prop:frequency}
-For each such pair, each regular \(T\) and each \(t>0\),
-\begin{equation}\tag{25}\label{eq:frequency}
- E(T,t)\ge r|q_T|^2+2m_\tau\|q_\tau(T)\|^2 .
-\end{equation}
+\subsection{Three pairwise opposite flags}
+\begin{proposition}[Boundary of the lattice argument]\label{prop:flags}
+Rank and intersection rules, saturated supermodularity, simultaneous
+scaling and (8.27) even with equality allow three kernels of
+nonpositive score whose sum beats every profile kernel in \(K\).
 \end{proposition}
 \begin{proof}
-Fix \(T,t,\tau\). Choose nonnegative \(\phi\in C_c^\infty(0,1)\)
-of integral one. For \(\lambda\in\{0,\tau,-\tau\}\) put
-\(b_{\lambda,N}(y)=N^{-1}\phi((y-T_0)/N)e^{i\lambda y}\).
-Uniformly in \(x\) and the window origin,
+Over \(\mathbb Q\) let \(D_j\) be polynomials of degree below \(j\)
+(zero for \(j\le0\)). In \(D_{16n}\) impose orders \(a,b,p\)
+at \(0,1,\infty\), using homogeneous degree \(16n-1\). The kernel
+\(x^a(x-1)^bD_{16n-p-a-b}\) has the expected dimension, so
+the three complete flags are pairwise opposite. In the background
+\(K=D_{8n}\) the induced flags are again pairwise opposite. Take
+\[
+ A_1=D_{2n},\quad A_2=x^{6n}D_{2n},\quad
+ A_3=(x-1)^{6n}D_{2n},\qquad S=A_1+A_2+A_3 .
+\]
+This sum has dimension \(6n\). Indeed the first two blocks have
+\(4n\) distinct exponents. On any \(k\) such monomials the first
+\(k\) derivatives (starting at order zero) at one give the
+Vandermonde determinant, since falling factorials are monic.
+Thus no nonzero combination vanishes to order \(6n\).
+
+For any subspace \(X\) let \(l,y,d'\) be the dimensions of
+\(X,X\cap S,(X+S)/S\) divided by \(n\), so \(l=y+d'\).
+Every profile kernel has \(y\le2\) or \(d'\ge2\).
+Indeed in \(K\) any three orders totaling at most \(4n\) impose
+independent conditions on \(S\). Projective permutations of the
+three points permute the blocks (use homogeneous degree \(8n-1\)),
+so take both endpoint orders at most \(2n\). Prescribe those
+coefficients in the two end blocks, then use the remaining
+monomials and the Vandermonde minor at one. This leaves \(d'=2\).
+For larger totals retain \(4n\) conditions to get \(y\le2\).
+Intersecting an ambient kernel with \(K\) preserves \(y\) and
+can only decrease \(d'\), proving the claim.
+
+At width four give every subspace rank \(l/4\) and degree
+\[
+ \deg X=-\frac7{12}\frac l4(4-l/4)
+       +\frac3{48}(y-2)_+(2-d')_+ .
+\]
+The correction vanishes on kernels. Degree is zero at both extremes
+and nonpositive, since a positive correction requires \(2<l<8\)
+and \(3(y-2)(2-d')\le6l<7l(16-l)/4\).
+Up to linear terms, 48 times degree is
+\(G(y,d')=7(y+d')^2/4+3(y-2)_+(2-d')_+\).
+It is separately convex with rectangular mixed difference at least
+\((7/2-3)st\) on sides \(s,t\ge0\), by unit Lipschitz bounds.
+Thus increments in nonnegative directions increase coordinatewise.
+If the meet has coordinates \(m\) and the two spaces have
+\(m+v,m+w'\), then \(v,w'\ge0\) and the join has
+\(m+v+w'+(e,-e)\) for \(e\ge0\) by supermodularity of intersection
+dimension with \(S\). This transfer increases the correction weakly
+at fixed rank. Applying increasing increments first at \(m,m+w'\)
+proves supermodularity on the full lattice.
+
+For real masses \(T=(a_0,b_0,p_0)\ge0\) take orders
+\(\lfloor4nT\rfloor\) coordinatewise. Along a free ultrafilter
+identify subspace sequences at zero limiting rank distance and take
+ultralimits of degrees. Joins and meets descend since each is
+nonexpansive in either argument (use quotient dimension for nested
+spaces and pass through the join in general). Thus \(l,y,d'\)
+are continuous rank expressions. Rounding commutes with maxima
+and costs at most \(1/(4n)\) per coordinate. With
+\(\mu=a_0+b_0+p_0,\ \nu=7(a_0+b_0)/12+p_0/12\)
+this gives exact rank \((4-\mu)_+\), intersection by maximum
+and distance bounded by the sum of absolute mass differences.
+At width \(w\) use \(4T/w\) and scale rank and degree by
+\(w/4,(w/4)^2\), respectively. For \(t=w-\mu>0\),
+\[
+ -\deg K_w(T)=7t\mu/12,\qquad E(T,t)/t=p_0/2 .
+\]
+Thus (8.27) is exact. All energies are finite at finite widths,
+although \(\xi=\infty\) for \(p_0>0\). We impose only the stated
+lattice interface, with abstract saturation defects.
+
+At width four take \(P=(0,0,2)\), so \(\nu_P=1/6\) and
+\(48J_1=-7l(8-l)/4+3(y-2)_+(2-d')_+\).
+Every profile kernel in \(K\) has nonpositive score. Directly,
+\[
+\begin{array}{c|rrrrr}
+ X&0&A_i&A_i+A_j\ (i\ne j)&K&S\\ \hline
+ l&0&2&4&8&6\\
+ 48J_1&0&-21&-16&0&3
+\end{array}
+\]
+Hence \(|S|=3/2,\ J_1(S)=1/16,\ \bar c(S)=23/24\).
+Padding by zero covers all \(k\ge3\). This gives no arithmetic
+counterexample.
+\end{proof}
+
+\paragraph{Why a single opposite pair cannot give this table.}
+In dimension eight with rank unit \(1/4\), opposite complete flags
+are simultaneous prefix and suffix flags (intersect complementary
+steps of dimensions summing to nine). Assume all interval cuts are
+regular with affine endpoint parameters admitting interpolation.
+Write \(j(I)=48J_1(I)\) locally. Then \(j(I)/\#I\) is concave
+in the endpoints, \(j(I)\le0\), and \(j(K)=0\).
+Touching or overlapping intervals merge, reducing to two summands.
+Otherwise the prescribed total dimension six forces two unit gaps
+and no exterior space. Reflect the lengths \(i,j_0,k\) so \(i\le k\).
+For the last \(s\) coordinates \(T_s\) put \(f_s=j(T_s)\).
+Interpolation with \(K\) gives \(f_7\ge7f_6/12,\ f_6\ge4f_5/5\).
+When adding a block disjoint from a larger base, enlarging the base
+can only increase the increment, by supermodularity. Use this to
+fill each gap before adding the next block.
+\begin{itemize}
+\item If \(i=1\), start with the longer right block of length
+\(m=3\) or \(4\), extend inward one step to \(I_{m+1}\), then
+complete \(T_6\). Filling the left gap before adding the left block
+bounds the score by \(-21-j(I_{m+1})+f_6-f_7\).
+Interpolation toward \(T_6\) gives
+\[
+ j(I_{m+1})\ge\frac{m+1}{6-m}
+ \left(-21(5-m)/m+f_6/6\right).
+\]
+The bounds are \(-7/3+(5/12-2/9)f_6\) and \(-63/8\).
+\item For \((2,1,3)\), the right pair gives
+\(-16\le-21+f_5-f_4\), with \(f_4\ge2(-21/3+f_5/5)\).
+Thus \(f_5\ge-15,\ f_6\ge-12\). Enlarge the pair to \(T_6\)
+before adding the left block to get \(-16-f_6\le-4\).
+\item For \((2,2,2)\), extend the middle block right to \(I_3\),
+complete \(T_5\), then extend left to \(T_6\) and complete \(K\).
+The bound is \(-21-j(I_3)+f_5-f_6\le4f_5/5-f_6\le0\),
+since interpolation to \(T_5\) gives \(j(I_3)\ge-21+f_5/5\).
+\end{itemize}
+These exhaust the possibilities and exclude the positive score.
+
+\section{The full zero spectrum and the quotient problem}\label{sec:frequency}
+\subsection{Oscillatory waves and spectral energy}
+Assume the completion, order-one factorization and explicit
+formula of \cite[lines 47152--47206]{RH} with the critical line
+of Section~\ref{sec:wave}. The set \(\mathcal Z\) in Theorem~\ref{thm:H}
+is infinite. Otherwise the completion at \(1+z\) is an exponential
+of a linear polynomial times a polynomial, contradicting logarithmic
+growth \(x\log x+O_E(x)\) on the positive axis by Stirling and
+\(L(E,1+x)\to1\). Conjugate multiplicities agree. Use Hermitian
+norms and bilinear extensions of real dot products.
+
+\begin{proposition}[Full zero-spectrum energy]\label{prop:frequency}
+For every regular \(T\) and \(t>0\),
+\begin{equation}\tag{25}\label{eq:frequency}
+ E(T,t)\ge r|q_T|^2+2\sum_{\tau\in\mathcal Z}m_\tau\|q_\tau(T)\|^2 .
+\end{equation}
+In particular the series converges.
+\end{proposition}
+
+\begin{lemma}[Oscillatory-wave regularity]\label{lem:osc}
+Take any finite \(F\subset(0,\infty)\), \(\Lambda=\{0\}\cup(\pm F)\),
+\(z_{-\lambda}=\overline{z_\lambda}\in\mathbb C^4\) and nonnegative
+\(\phi\in C_c^\infty(0,1)\) of integral one. For \(N\ge1\),
+\(T_0\in\R,\ I=(T_0,T_0+N)\), put
+\begin{align*}
+ b_{\lambda,N}(x)&=N^{-1}\phi((x-T_0)/N)e^{i\lambda x},
+ & f_N&=-\sum_{\lambda\in\Lambda}z_\lambda b_{\lambda,N},\\
+ S_j&=\sum_\lambda|\lambda|^j\|z_\lambda\|\quad(j=0,1),
+ &\rho W_N&=B\one_I/N+4\langle\gamma,f_N\rangle .
+\end{align*}
+Use unit weights for \(S_0\). Take \(B>1+4\|\phi\|_\infty S_0\),
+\(U=B+4\|\phi\|_\infty S_0\) and
+\(D=8U(\|\phi'\|_\infty S_0+\|\phi\|_\infty S_1)\).
+Choose \(\ell_0<\ell/10\) satisfying the subdivision requirements
+of (11.4)--(11.5) and \(\ell_0(D+1)\le1/2\).
+Then \(W_N\) is regular and on partitioning into at most
+\(N/\ell_0+1\) open pieces of length at most \(\ell_0\),
+\[
+ \sum_J\xi(\one_J W_N)\le
+ \frac{(N/\ell_0+1)C_0(1+\ell_0)}{N^2},\qquad
+ \mu_{W_N}=\frac{2B e^{-T_0/2}(1-e^{-N/2})}N .
+\]
+Here \(C_0\) is twice the (11.5) constant for
+\((E,2,1/2,2+U^2+2D,\ell_0)\). Only the first bound is uniform
+over all origins. Neither requires uniformity as \(F\) grows.
+\end{lemma}
+\begin{proof}
+Conjugacy makes \(f_N\) real with \(\|f_N\|_1\le S_0\).
+Inside \(I\), \(1<N\rho W_N\le U\), with zero values elsewhere,
+so the profile is lower semicontinuous. Haar integration gives
+the mass. Before applying (11.4), use the subadditive homogeneous
+functional \(\mathcal A(V)=\xi(\sqrt V)+\int RV\,d\kappa\),
+lower semicontinuous in \(L^1\) under common support and height bounds
+\cite[lines 46987--46991, 47042--47079]{RH}.
+On \(J=(a,b)\), \(H_1=(N\rho W_N)^2\) is angular polynomial
+of degree at most two with \(C^1\) coefficients and derivative
+bounded by \(D\) by differentiation. With \(D_*=D+1\) use interior values:
+\[
+ H_1(x)=H_1(a)-|J|D_*+
+ \int_a^b(D_*+\one_{v<x}\partial_v H_1(v))\,dv .
+\]
+The initial polynomial is at least \(1/2\). Each interior Riemann
+tag gives two fixed polynomials between one and \(2D+1\) on
+\((a,v),(v,b)\), zero at the tag. After multiplication by \(R^{-1}\),
+(11.5) charges at most \(C_0\) times the mesh weight per tag.
+On this fixed piece \(R^{-1}\) is bounded. Uniform continuity of
+the derivative controls errors except on the cell crossing \(x\),
+of error \(O(D_*\,\mathrm{mesh})\). Tags are null, so passage in
+\(L^1\) gives \(\mathcal A(\one_J R^{-1}H_1)\le C_0(1+|J|)\).
+Scale by \(N^{-2}\) and use finite maxima and invariance under
+null changes to recover the window.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:frequency}]
+Fix \(T,t\) and finite \(F\subset\mathcal Z\). Use the lemma with
+\(z_\lambda=q_\lambda(T)\). For each \(\lambda\in\Lambda\),
+uniformly in \(x\) and the window origin,
 \begin{equation}\tag{26}\label{eq:pairing}
  \int b_{\lambda,N}(x+y)\widetilde K_E(dy)
  =r_\lambda e^{i\lambda x}+o(1),\qquad r_0=r,\quad r_{\pm\tau}=m_\tau .
@@ -3587,7 +3729,7 @@ Indeed the undeleted measure has second primitive
 \[
  H(y)=ry^2/2+c|y|+\sum_{\beta>0}
  \frac{2m_\beta(1-\cos\beta y)}{\beta^2}
- +\sum_{n\ge0}a_n(1-e^{-b_n|y|}).
+ -\sum_{n\ge0}\frac{1-e^{-(n+1)|y|}}{(n+1)^2}.
 \]
 Both series converge absolutely uniformly. Truncate before
 differentiation. The tail pairing is bounded by its uniform norm
@@ -3605,44 +3747,14 @@ For each signed frequency use
 Only \(\beta=-\lambda\) survives. This proves \eqref{eq:pairing}
 without differentiating an uncontrolled remainder.
 
-Put \(z_\lambda=q_\lambda(T)\) and place \(T_0\) right of the
-support of \(T\). Define
-\[
- f_N=-\sum_\lambda z_\lambda b_{\lambda,N},\qquad
- \rho W_N=B\one_{(T_0,T_0+N)}/N+4\langle\gamma,f_N\rangle .
-\]
-Conjugate symmetry makes \(f_N\) real. Choose
-\(B>1+4\|\phi\|_\infty\sum_\lambda\|z_\lambda\|\).
-Translate the window origin over one unit, keeping absolute
-oscillatory phases. The scalar self term is \(O(1/N)\) by (11.8).
-The length-one averaging argument of Section~\ref{sec:wave}
-selects a shift with scalar mixed term at most \(O_T(1/N)\).
+Indeed nonresonant integrals are bounded by
+\(\|\phi'\|_1/(N|\lambda+\beta|)\). Truncate to include \(F\),
+let \(N\) grow, then send the tail norm to zero.
 
-We first establish regularity independently of (11.4). Use the
-short-band functional
-\(\mathcal A(U)=\xi(\sqrt U)+\int RU\,d\kappa\), its subadditivity,
-homogeneity and lower semicontinuity
-\cite[lines 46987--46991, 47053--47079]{RH}.
-On each short open piece \(J=(a,b)\) of the window,
-\(H_1=(N\rho W_N)^2\) is an angular polynomial of degree at most
-two with \(C^1\) coefficients, \(1\le H_1\le C\) and
-\(|\partial_x H_1|\le D\) uniformly. Put \(D_*=D+1\), take
-\((b-a)D_*\le1/2\), and use interior endpoint values in
-\[
- H_1(x)=H_1(a)-(b-a)D_*+
- \int_a^b(D_*+\one_{v<x}\partial_v H_1(v))\,dv .
-\]
-The initial polynomial is at least \(1/2\). Each interior tag
-\(v\) in a Riemann sum gives two fixed polynomials on \((a,v)\)
-and \((v,b)\), between one and \(2D+1\). Omitted tags have
-vanishing mesh error. Multiply by \(R^{-1}\) and apply
-(11.5)--(11.6) and lower semicontinuity in \(L^1\) on the fixed
-piece to get \(\mathcal A(\one_J R^{-1}H_1)=O(1)\).
-Thus each sliced cost is bounded above by \(O(N^{-2})\).
-There are \(O(N)\) pieces. Finite maxima preserve regularity,
-and omission of endpoints leaves the kernel unchanged.
-Also \(\mu_{W_N}=O(1/N)<t\) eventually.
-
+Take \(T_0=a_0+s\) right of the support of \(T\), \(0\le s\le1\),
+keeping absolute phases fixed. The lemma gives \(\mu_{W_N}<t\)
+eventually and total sliced cost bounded above by \(O_F(1/N)\)
+with the other data fixed. The case \(T=0\) is immediate.
 Now use (11.4) at width \(\mu_T+t\), first restoring exactly
 \(\mu_T\nu_{W_N}+\mu_{W_N}\nu_T+\mu_{W_N}\nu_{W_N}\).
 The omitted mixed terms are bounded by
@@ -3665,55 +3777,238 @@ the angular terms are therefore
 \end{align*}
 Here \eqref{eq:pairing} pairs against uniformly bounded \(L^1\)
 norms, and \(\int b_{\mu,N}(x)e^{i\lambda x}dx\to\one_{\mu=-\lambda}\).
-The old self term cancels. Hence
-\(0\le E(T+W_N,t-\mu_{W_N})\le E(T,t)-D_F+o(1)\).
-Taking the limit proves the bound, including CM.
+The old self term cancels. The angular estimates are uniform in
+\(s\), as are the omitted terms and the scalar self term
+\(\widetilde K_0[f_0,f_0]=O_E(B^2/N)\) by (11.8), where
+\(f_0=B\one_I/N\) denotes the scalar window here.
+Only the signed average of the scalar mixed term is needed.
+With \(u_0=\int_G\rho T\,d\gamma\), substitute \(x-s\) to get
+\[
+ \int_0^1\!\int\one_I(x+y)\widetilde K_0(dy)\,ds
+ =\widetilde K_0[(x-1,x),(a_0,a_0+N)]=O_E(1).
+\]
+Local finite variation justifies integration. Thus some shift gives
+\(2\widetilde K_0[u_0,f_0]\le O_E(B\|u_0\|_1/N)\).
+At this shift (11.4) yields
+\[
+ 0\le E(T+W_N,t-\mu_{W_N})\le E(T,t)-D_F+o(1).
+\]
+Let \(N\to\infty\) before taking the supremum over finite \(F\).
+This proves \eqref{eq:frequency} pointwise, also for each member
+of a moving family.
 \end{proof}
 
-\subsection{Uniformity down to zero rank}
+\subsection{Uniform strict cost margin and gains from several frequencies}
+\label{sec:margin}
 \begin{proof}[Completion of Theorem~\ref{thm:H}]
-Put \(H=1+2\tau,\ \epsilon_0=1/(4096r^4H^4)\).
-We prove for \(L\ge\max(1,16/\tau)\) that
-\begin{equation}\tag{27}\label{eq:strictcost}
- c=-\deg A/|A|-\nu_P>d+\epsilon_0
- \qquad(A=K_w(T)\le K,\ |A|>0,\ T\text{ regular}).
-\end{equation}
-Apply \eqref{eq:frequency} afresh to each \(T,t\) in
-\eqref{eq:single}. Suppose \(c\le d+\epsilon_0\le2/r\).
-From \(1\le\sqrt{MV_0}+|\theta+q|\) and weighted Cauchy,
+Fix \(r\ge2\). In the notation of \eqref{eq:single} put
+\(A=K_w(T)\le K,\ t=|A|>0,\ d\alpha=(T-P)d\kappa,\ v=\rho\gamma\).
+Then \(M=\int d\alpha=r-t,\ q=\int v\,d\alpha,\ Q=\theta+q\).
+Write \(D=\int|v+\theta/r|^2d\alpha\). Since
+\(D=V_0+2\langle\theta,q\rangle/r+M/r^2\), completing squares in
+\(c=\bar c(A)=V_0+E(T,t)/t\) gives
 \[
- c=V_0+E(T,t)/t\ge V_0+r|\theta+q|^2/t
- \ge\frac r{t+rM}=\frac r{r^2-(r-1)t}.
+ c-d=D+\frac{(r-1)t}{r^3}
+ +\frac rt\left|Q-\frac{t\theta}{r^2}\right|^2
+ +\frac{E(T,t)-r|Q|^2}{t}.
 \]
-Thus \(t\le r^3\epsilon_0/(r-1)\le2r^2\epsilon_0\) and
-\(|\theta+q|\le\sqrt{ct/r}\le2\sqrt{\epsilon_0}\).
-For \(d\alpha=(T-P)d\kappa\ge0,\ v=\rho\gamma,\ v_*=-\theta/r\),
-\[
- D=\int|v-v_*|^2d\alpha
- =V_0+M/r^2+2\langle\theta,q\rangle/r
- \le\epsilon_0+4\sqrt{\epsilon_0}/r .
-\]
-The map \(v\mapsto |v|^{-2i\tau}v\), extended by zero, is
-\(H\)-Lipschitz by differentiating along real segments and splitting
-at zero. Since \(2\log|v|=x\), comparison with its value at
-\(v_*\) gives \(\|q_\tau(T-P)\|\ge M/r-H\sqrt{MD}\).
-But \(t/r<1/8\) and
-\[
- H^2MD\le H^2(r\epsilon_0+4\sqrt{\epsilon_0})
- \le1/4096+1/16<1/9 .
-\]
-The original wave contributes at most
-\(\left|L^{-1}\int_{-2L}^{-L}e^{-i\tau x}dx\right|
- \le2/(\tau L)\le1/8\).
-Thus \(\|q_\tau(T)\|>1-1/8-1/3-1/8=5/12\), whence
-\(25/72<E(T,t)\le tc\le4r\epsilon_0<25/72\), a contradiction.
-\end{proof}
-The margin is uniform over phases and moving regular kernels.
-It supplies the margin missing from \(r/(t+hM)\) when
-\(C_\theta=1,\ t\downarrow0\). Both bounds apply. For example
-the phase-dependent bound is already one at \(t=r\).
+The last term controls the entire noncentral sum in \eqref{eq:frequency}
+divided by \(t\).
 
-\subsection{The missing quotient bound}
+For \(\tau\in\mathcal Z\) set \(\Phi_\tau(v)=|v|^{-2i\tau}v\)
+off zero and \(\Phi_\tau(0)=0\). Its sharp global Lipschitz
+constant is \(H_\tau=\sqrt{1+4\tau^2}\). Indeed for real \(a\),
+\begin{align*}
+ d\Phi_{\tau,v}(a)&=|v|^{-2i\tau}
+ \left(a-2i\tau v\langle v,a\rangle/|v|^2\right),\\
+ \|d\Phi_{\tau,v}(a)\|^2&=|a|^2+4\tau^2\langle v,a\rangle^2/|v|^2 .
+\end{align*}
+Integrate along segments avoiding zero. On segments through zero
+use norm preservation and the triangle inequality. Radial
+difference quotients attain the bound in the limit.
+
+Put \(z=t/r\) and
+\(p_\tau=\|q_\tau(P)\|=2|\sin(\tau L/2)|/(\tau L)\).
+Since \(x=2\log|v|\), integrating the comparison with
+\(\Phi_\tau(-\theta/r)\) gives
+\[
+ 1-z-p_\tau\le H_\tau\sqrt{MD}+\|q_\tau(T)\|.
+\]
+Cauchy's inequality with costs \(D\) and
+\(2m_\tau\|q_\tau(T)\|^2/t\) yields, even at \(M=0\),
+\[
+ c-d\ge\frac{(r-1)t}{r^3}
+ +\frac{(1-z-p_\tau)_+^2}{H_\tau^2(r-t)+t/(2m_\tau)} .
+\]
+Multiply the right side by \(rH_\tau^2\). With
+\(a=H_\tau^2(r-1)/r,\ b=1/(2m_\tau H_\tau^2),\
+ A_*=1-p_\tau,\ k=1-b\), the result is
+\[
+ F(z)=az+\frac{(A_*-z)_+^2}{1-kz},\qquad 0\le z\le1 .
+\]
+For \(a>0,\ 0<b\le1,\ 0\le A_*\le1\), its minimum is
+\[
+ \operatorname{sharp}(a,b,A_*)=
+ \begin{cases}
+ A_*^2,&a\ge2A_*-kA_*^2,\\
+ 2A_*y_*-y_*^2,&a<2A_*-kA_*^2 .
+ \end{cases}
+\]
+The unique minimizer is zero in the first case and
+\((A_*-y_*)/(1-ky_*)\) with \(y_*=a/(1+\sqrt{1-ka})\)
+in the second. Indeed below \(A_*\), writing
+\(y=(A_*-z)/(1-kz)\), one has \(F'=a-2y+ky^2\) and
+\(F''=2(1-kA_*)^2/(1-kz)^3>0\). Above it the slope is \(a\).
+Substitution of \(a=2y_*-ky_*^2\) gives the second value.
+Sharpness here refers only to this scalar minimization.
+
+For \(L\ge\max(1,16/\tau)\) we have \(p_\tau\le1/8\).
+Replacing \((a,b,A_*)\) by \((1/2,1/2,7/8)\) decreases
+\(F(z)\) strictly at every actual \(z>0\), since \(a>1/2\)
+and \(b\le1/2\). Now \(y_*=2-\sqrt3\). The positive-rank
+cost decomposition in Proposition~\ref{prop:sums} preserves
+strictness term by term, so
+\begin{equation}\tag{27}\label{eq:strictcost}
+ \bar c(X)>d+\frac{9\sqrt3-14}{4r(1+4\tau^2)}
+ \qquad(X\in\mathcal S_L,\ |X|>0).
+\end{equation}
+\end{proof}
+
+\paragraph{When does mixing strictly improve the bound?}
+For a finite nonempty set of ordinates write
+\(H_i=H_{\tau_i},\ b_i=1/(2m_{\tau_i}),\
+ A_i=1-p_{\tau_i},\ \alpha_0=(r-1)/r\).
+One may decrease any \(A_i\) within \([0,1]\).
+For probability weights \(\omega_i\) put
+\(H=\sum_i\omega_i H_i,\ A_*=\sum_i\omega_i A_i,\
+ B_*=\sum_i b_i\omega_i^2\).
+Sum the comparisons before applying Cauchy's inequality, charging
+the common \(D\) only once. For single kernels this gives
+\[
+ r(c-d)\ge G_\omega(z):=\alpha_0z+
+ \frac{(A_*-z)_+^2}{H^2(1-z)+B_*z}.
+\]
+Thus \(g(\omega)=\min_{[0,1]}G_\omega=
+ H^{-2}\operatorname{sharp}(\alpha_0H^2,B_*/H^2,A_*)\)
+bounds \(r(\bar c-d)\) from below on both classes.
+
+Choose \(i\) maximizing \(g(e_i)\) among unit weights. Let \(z_i\)
+minimize \(G_{e_i}\), and put
+\[
+ D_i=H_i^2(1-z_i)+b_i z_i,\qquad
+ X_i=\frac{(A_i-z_i)_+ H_i\sqrt{1-z_i}}{D_i}.
+\]
+Some mixture strictly improves on \(g(e_i)\) if and only if
+\[
+ A_j-z_i>H_j\sqrt{1-z_i}\,X_i\quad\text{for some }j\ne i .
+\]
+Indeed set \(U_i=(A_i-z_i)_+b_i z_i/D_i\) and \(U_j=0\)
+otherwise. If the test fails throughout, then
+\(A_j-z_i\le H_j\sqrt{1-z_i}X_i+U_j\) for every index.
+Averaging and applying Cauchy's inequality gives
+\[
+ g(\omega)\le G_\omega(z_i)\le
+ \alpha_0z_i+X_i^2+\sum_j U_j^2/(b_jz_i)=g(e_i),
+\]
+omitting the sum when \(z_i=0\).
+Conversely, if the test succeeds then \(A_i>0\) by optimality,
+so \(z_i<A_i\). Along \(\omega=(1-s)e_i+se_j\) the right
+derivative of \(g\) at zero is
+\[
+ \frac{2(A_i-z_i)}{D_i}
+ \left(A_j-z_i-H_j\sqrt{1-z_i}X_i\right)>0 .
+\]
+Indeed \(B_*'(0)=-2b_i\). Uniform convergence on the compact
+interval and uniqueness force the new minimizers to tend to \(z_i\).
+Evaluating the difference quotient at the old and new minimizers
+bounds it on both sides by quantities tending to the same partial
+derivative. Hence small positive weights suffice.
+
+\subsection{Quantitative rigidity at equimodular CM phases}
+\label{sec:cmrigid}
+Take \(r=2,\ \theta=z_0+w_0j,\ |z_0|=|w_0|=C=1/\sqrt2\)
+in the CM case, so \(h=1\). Keep the single-kernel notation above.
+Let \(e(\gamma)\) be the projection of \(\theta\) onto the CM
+plane containing \(\gamma\), either \(z_0\) or \(w_0j\).
+Put \(D_{\rm CM}=\int|v+e(\gamma)|^2d\alpha\) and
+\(\mathcal E=E(T,t)-2|\theta+q|^2\). Expanding
+\(D_{\rm CM}=V_0+2\langle\theta,q\rangle+M/2\) and using \(M+t=2\)
+gives the exact three-term identity
+\begin{align*}
+ \epsilon:=\bar c(A)-1
+ &=D_{\rm CM}+\frac2t|q+M\theta/2|^2+\frac{\mathcal E}{t},\\
+ \mathcal E&\ge2\sum_{\tau\in\mathcal Z}m_\tau\|q_\tau(T)\|^2 .
+\end{align*}
+The integrand is \((\rho-C)^2+\rho C|\gamma+e(\gamma)/C|^2\).
+If the plane masses are \(M_1,M_2\), orthogonality gives
+\[
+ \frac{|M_1-M_2|}{2}
+ =\left|\int e\,d\alpha-M\theta/2\right|
+ \le\sqrt{MD_{\rm CM}}+\sqrt{t\epsilon/2}.
+\]
+Both targets \(-e\) have the same radial phase under \(\Phi_\tau\),
+and \(|\int e\,d\alpha|^2=(M_1^2+M_2^2)/2\ge M^2/4\).
+The preceding comparison now yields
+\begin{align*}
+ M/2-p_\tau&\le H_\tau\sqrt{MD_{\rm CM}}+\|q_\tau(T)\|,\\
+ \epsilon&\ge\frac{(M/2-p_\tau)_+^2}{H_\tau^2M+t/(2m_\tau)} .
+\end{align*}
+Thus \(M\le 2p_\tau+2\sqrt2 H_\tau\sqrt\epsilon\).
+For any sequence \(L_n\ge1\), if \(\epsilon_n\to0\), first take
+the upper limit at fixed \(\tau\), obtaining \(\limsup M_n\le4/\tau\).
+Then let the ordinates tend to infinity. Hence \(|A_n|\to2\)
+without any initial lower rank bound. Conversely, criticality
+requires all three nonnegative terms to vanish in the limit.
+
+\paragraph{The full spectrum forces a stronger rate.}
+Along \(M>0,\ M\to0,\ LM\to\infty\) one has
+\[
+ \frac{\bar c(A)-1}{M^2}\longrightarrow+\infty .
+\]
+Otherwise on a subsequence with bounded ratio, for each fixed
+\(\tau\) we have \(p_\tau=o(M)\) and
+\(H_\tau\sqrt{MD_{\rm CM}}=O_\tau(M^{3/2})\).
+Hence \(\liminf\|q_\tau(T)\|/M\ge1/2\), giving
+\(\liminf\epsilon/M^2\ge\sum_{\tau\in F}m_\tau/4\)
+for every finite \(F\subset\mathcal Z\), a contradiction.
+Even if only \(\liminf LM>0\), all sufficiently large fixed
+ordinates give \(p_\tau/M\le1/8\) eventually. Replacing \(1/2\)
+by \(3/8\) in the norm estimate still gives divergence.
+Consequently every critical sequence satisfies
+\(M=o(\sqrt\epsilon+1/L)\), since failure would give a subsequence
+with \(LM\) bounded below away from zero and bounded ratio.
+
+\paragraph{Exact balance for two kernels.}
+Return to Proposition~\ref{prop:sums}. Zero summands and
+\(A=B\) reduce to single kernels. For \(a=x+y<b\) put
+\[
+ \pi_0=\frac{x(2b-a)}{a(b-y)},\qquad
+ \pi_2=\frac{(y-x)(b-a)}{a(b-y)} .
+\]
+These probabilities give, with \(\epsilon(X)=\bar c(X)-1\),
+\[
+ \epsilon(A)=\pi_0\epsilon(B)+\pi_2\epsilon(A_2)
+             +\sigma/a+(b-x)\delta/a .
+\]
+Criticality is equivalent to all four terms tending individually
+to zero. Even a vanishing weight requires control of the weighted
+cost. On any subsequence where a weight stays bounded below by
+a positive constant, the corresponding kernel obeys the preceding
+rigidity estimates. In particular
+\[
+ b\to2,\qquad \pi_2(2-y)^2\to0,\qquad
+ \frac{y-x}{a}(2-a)\to0 .
+\]
+Indeed a weight at least \(1/2\) forces its kernel rank toward two
+and \(b\ge y\). The second limit follows by separating subsequences
+where \(\pi_2\to0\) from those where it stays positive and bounded
+away from zero. Whenever \(a\) stays away from two, \(y\le a\)
+forces \(\pi_2\to0\), while \((b-a)/(b-y)\) stays bounded below.
+Thus \(x/a,y/a\to1/2\) there, proving the last limit even for
+\(a\to0\). The same balance applies to the finite sums passing
+the interpolation test of Section~\ref{sec:sums} with \(2y\ge a\).
+
+\subsection{The quotient bound and short-band tests}\label{sec:quotient}
 For a rational cut \(A\le K\) take \(Q_A=\widetilde K/\widetilde A\)
 and put \(c_L(Y)=-\deg Y-\nu_P|Y|\) for either object.
 Interval degrees \cite[lines 31229--31266]{RH} give
@@ -3747,33 +4042,98 @@ secants. For \(y=1/4+x/2\), Section~\ref{sec:triangle} gives
  0<2\PP(Z_\theta<y)\le\liminf_L|A_L|\le\limsup_L|A_L|
  \le2\PP(Z_\theta\le y)\le8x .
 \]
-Here \(H_L(u)\to4g_\theta(y)>0\). For \(x<\epsilon_0\),
-\eqref{eq:strictcost} excludes regular kernels as such optimizers
-eventually. In general, at one fixed \(u=d+\eta\) with
-\(0<\eta\le\epsilon_0\), regular kernels \(B_L\le K\) satisfying
-\(J_u(B_L)\ge J_u(A_L)-o(1)\) would suffice for \eqref{eq:dual}.
-Upper semicontinuity of degree gives only an upper limit for
-approximating degrees. Rational density does not supply this
-lower estimate by regular kernels in varying ambient objects.
+Here \(H_L(u)\to4g_\theta(y)>0\). For any fixed ordinate let
+\(\Delta=(9\sqrt3-14)/(4r(1+4\tau^2))\).
+If \(x<\Delta\), \eqref{eq:strictcost} excludes even
+two-kernel sums as such optimizers eventually. More generally,
+at one fixed \(d<u<d+\Delta\), approximation of the optimal
+score from below within \(o(1)\) by members of \(\mathcal S_L\)
+would imply \eqref{eq:dual}. Upper semicontinuity of degree gives
+only an upper limit for approximating degrees. Rational density
+alone does not give the required lower bound.
+
+\paragraph{A pure-rank short-band intersection test.}
+Fix \(d<u<\min(1,d+\Delta)\) and a maximizing slope prefix \(A\).
+For rational \(B\le K\) write \(q=r-|B|,\ k_B=r-|A+B|\).
+Since \(Z_\theta\le1\) with mean \(d\),
+\(H_L(r)\to r^2(1-d)\), while \(J_r(K)=r^2-E(P,r)\)
+has the same limit. Thus uniformly in \(B\),
+\(J_u(A+B)-J_u(K)\le(r-u)k_B+o(1)\).
+Supermodularity and \(J_u(A\cap B)\le H_L(u)\) give
+\begin{align*}
+ H_L(u)&\le J_u(A\cap B)+(r-u)k_B-[J_u(B)-J_u(K)]+o(1),\\
+ (r-u)k_B&\ge J_u(B)-J_u(K)-o(1).
+\end{align*}
+
+Choose \(u<\beta<h\). For every sufficiently small fixed \(q>0\)
+there is a short-band kernel \(B\) of rank \(r-q\) with
+\[
+ J_u(B)-J_u(K)\ge(\beta-u)q-O_q(1/L).
+\]
+In the construction of \eqref{eq:score}, choose the interval
+and angular power so that
+\[
+ (-rV_0-2r\langle\theta,q_0\rangle)/M>\beta .
+\]
+This is possible since the ratio tends to \(h\).
+Take \(B=K_w(P+(q/M)Q_0)\). In \eqref{eq:score} the strict
+linear surplus absorbs \((q/M)^2\xi(Q_0)\) for small \(q\),
+and \(J_u(K)=r(u-1)+O(1/L)\).
+
+Consequently every maximizing prefix must satisfy
+\[
+ |A|-|A\cap B|=q-k_B\le\frac{r-\beta}{r-u}q+o(1).
+\]
+This gives a sufficient test for \eqref{eq:dual} involving ranks
+alone. For each \(\alpha>0\), suppose that whenever an optimal
+prefix has rank at least \(\alpha\), a fixed short-band test
+forces its rank loss above \((r-\beta)q/(r-u)\) by a fixed
+positive amount for all sufficiently large \(L\).
+Then optimal ranks tend to zero and \(0\le H_L(u)\le u|A|\to0\).
+The test may depend on \(\alpha\). When \(h=r\), choose \(\beta\)
+near \(r\) before fixing \(q\) to make the allowed fraction small.
+
+Alternatively, for one maximizing prefix at each large \(L\),
+suppose a band from a fixed finite list gives
+\(A\cap B\in\mathcal S_L\) and
+\[
+ (r-u)k_B\le(\beta-u)q+(d+\Delta-u)|A\cap B|+o(1).
+\]
+Then \eqref{eq:strictcost} bounds \(J_u(A\cap B)\) by
+\(-(d+\Delta-u)|A\cap B|\), also at zero rank. Substitution
+again proves \eqref{eq:dual}. Since \(k_B\le q\), the displayed
+condition follows already from
+\(|A\cap B|\ge(r-\beta)q/(d+\Delta-u)\).
+Neither test requires the unknown quotient degree.
 
 \section{Scope and open questions}\label{sec:open}
-The strict support gap \(m(\theta)>1/r^2\) remains open for
-\(r\ge2\). In particular \(m(\theta)>1/4\) and positivity of
-\(T(3/4,2)\) are unresolved in rank two.
-Section~\ref{sec:test} explains why passing to larger matrices
-with positivity information alone is insufficient. A quantitative
-comparison or further arithmetic information is needed.
+Under Tier 2, Proposition~\ref{prop:sums} and
+Section~\ref{sec:margin} give a uniform strict gap for two kernels
+and for finite sums passing the stated rank and weight tests.
+Proposition~\ref{prop:flags} shows why the lattice argument alone
+stops at three summands. The example is abstract. For arithmetic
+slope prefixes it remains to prove the intersection hypotheses
+of Section~\ref{sec:quotient} or otherwise establish \eqref{eq:dual}.
+Thus \(m(\theta)>1/r^2\) remains open for \(r\ge2\), including
+\(m(\theta)>1/4\) and positivity of \(T(3/4,2)\) in rank two.
+Section~\ref{sec:test} explains the limitation of matrix positivity
+alone.
 
-Under the additional hypotheses of Section~\ref{sec:wave}, only
-the rank-two equimodular CM case of critical positivity remains
-open. An upper endpoint strictly above \(C_\omega^2\) for even
-one phase of that curve would settle it affirmatively. The best
-uniform critical upper bounds and uniqueness of the laws across
-arithmetic systems also remain unknown.
-
+For critical positivity the remaining Tier 2 case is equimodular
+CM in rank two. Section~\ref{sec:cmrigid} controls critical single
+kernels and balances the losses for sums of two. Whether general
+prefixes give positive limiting score at \(u=1\) remains unknown.
+An upper endpoint above \(C_\omega^2\) for even one phase of the
+same curve would suffice. Further questions concern the optimal
+uniform critical upper bounds, the exact law of \(Z_\theta\)
+and its dependence on the arithmetic system, and closed formulas
+for non-tree volumes beyond the cut-vertex reduction.
 
 \appendix
 \section{Scalar certificates}\label{app:scalar}
+The script \texttt{scripts/verify\_certificates.mjs} checks the
+scalar certificates and selected identities from
+Sections~\ref{sec:sums} and~\ref{sec:frequency}.
 \subsection{Rational bounds for the one-edge maximum}
 We justify the enclosure in Proposition~\ref{prop:fixed}.
 For the upper bound

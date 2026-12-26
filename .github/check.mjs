@@ -50,6 +50,7 @@ function checkPaper(file, metadata) {
   assert.deepEqual(stack, [], 'unclosed groups in ' + file);
   assert.deepEqual(matches(/\\begin\{theorem\}\[[^\]]+\]\\label\{([^}]+)\}/g),
     ['thm:A', 'thm:B', 'thm:C', 'thm:D', 'thm:E', 'thm:F', 'thm:G', 'thm:H']);
+  assert.deepEqual(matches(/\\noindent\\textbf\{\(A(\d+)\)\}/g), ['1', '2', '3', '4', '5', '6']);
   const tags = matches(/\\tag\{([^}]+)\}/g);
   assert.doesNotMatch(tex, /\\begin\{equation\}(?!\\tag)/);
   assert.deepEqual(tags.slice().sort(), [ ...Array.from({length: 28}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
@@ -69,7 +70,8 @@ function checkPaper(file, metadata) {
     'Three tiers of dependence', '(A1)--(A6)', '101/376', '1/24', '1/12',
     '1&26&19&500000&574415&153&10161&5&19&20',
     '2&23&16&574415&707107&137&1&328434&0&17',
-    'prop:frequency', 'prop:disjoint', 'prop:variance', 'app:strict', 'prop:shiftenergy', '247/500', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
+    'prop:frequency', 'prop:sums', 'prop:flags', 'lem:osc',
+    'sec:margin', 'sec:cmrigid', 'sec:quotient', '9\\sqrt3-14', 'prop:variance', 'app:strict', 'prop:shiftenergy', '247/500', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
     '45702--45720', 'w_L=\\mu_{P_L}+r', 'Human authors must verify', 'prop:block', 'prop:all', 'prop:two', 'prop:fixed',
     'prop:adjacent', 'eq:twotest', 'eq:self', 'eq:support', 'hm<s<2d-h',
     '0.646849384240', '0.646849384270', '0.556239148', '0.556239149',
@@ -90,12 +92,13 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '5.0.0');
+assert.equal(metadata.version, '6.0.0');
 assert.equal(metadata.publication_date, '2026-12-26');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
 assert.ok(readme.includes('[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)'));
 assert.ok(readme.startsWith('# ' + metadata.title + '\n'));
+assert.ok(readme.includes('### Version ' + metadata.version.split('.')[0] + ' results'));
 assert.ok(readme.includes('source-v' + metadata.version + '-'));
 assert.ok(readme.includes('Version ' + metadata.version + ', December 26, 2026'));
 assert.equal(metadata.title, 'Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions');
@@ -129,5 +132,5 @@ assert.ok(main.includes(byline + '\n\\date{'));
 assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
 const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
 assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
-console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, strict cost, duality, two header hunks)');
+console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, short-band test, dual sync)');
 

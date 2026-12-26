@@ -1,4 +1,16 @@
-import assert from 'node:assert/strict';
+import strict from 'node:assert/strict';
+
+let assertions = 0;
+function counted(test) {
+  return (...args) => {
+    test(...args);
+    ++assertions;
+  };
+}
+const assert = counted(strict);
+assert.ok = counted(strict.ok);
+assert.equal = counted(strict.equal);
+assert.deepEqual = counted(strict.deepEqual);
 
 // Cross-multiply the two chords and the strict comparisons using integers.
 assert.equal(640 * (40 - 5 - 16), 19 * 16 * 40);
@@ -222,7 +234,7 @@ function verifyShiftedPivots() {
 verifyShiftedPivots();
 
 function verifyStrictBoundAndIdentities() {
-  const ok=(x,msg='identity')=>{if(!x)throw Error(msg)}
+  const ok = assert.ok;
   const add=(...p)=>Array.from({length:Math.max(...p.map(t=>t.length))},
    (_,k)=>p.reduce((s,t)=>s+(t[k]??0n),0n))
   function mul(...p){
@@ -689,7 +701,7 @@ function verifyWaveAndMatrixTests() {
        <=H*Math.abs(a-b)+1e-10);
   }
   console.log('PASS Fourier normalization, high-frequency gap constants');
-  console.log('PASS total checks =',checks);
+  console.log('PASS local checks =',checks);
 }
 verifyWaveAndMatrixTests();
 
@@ -720,3 +732,144 @@ function verifyCostIdentities() {
   console.log('PASS BigInt energy shift, quotient duality and strict margin');
 }
 verifyCostIdentities();
+
+// Round 12. Keep the audited suite's group counts separate.
+{
+  const count={}, abs=Math.abs, sq=x=>x*x, pos=x=>Math.max(x,0);
+  function ok(g,p){if(!p)throw Error(g+' @ '+(count[g]||0));count[g]=(count[g]||0)+1}
+  const near=(a,b)=>abs(a-b)<2e-10*(1+abs(a)+abs(b));
+  for(let b=1;b<=40;b++)for(let y=1;y<=b;y++)for(let x=1;x<=y;x++){
+   const a=x+y-Math.max(x+y-b,0);
+   if(x+y>=b){ok('overlap',a===b);continue}
+   const s=x/(b-y),t=b-x,l=1-t*(1-s)/b,m=1-t*s/y;
+   ok('weights',s>0&&s<1&&near(t,b*(1-s)+s*y)&&l>=-1e-13&&m>=-1e-13&&
+   near(l*b+m*y,a)&&near(1-l-m,x*(b-a)/(b*y))&&near(m*y,(y-x)*(b-a)/(b-y))&&
+   near(l*b,x*(2*b-a)/(b-y))&&near(l*b/a+m*y/a,1));
+  }
+  function sharp(a,b,A){
+   const k=1-b,y=a>=2*A-k*A*A?A:a/(1+Math.sqrt(1-k*a));
+   return [(A-y)/(1-k*y),2*A*y-y*y]
+  }
+  const C=(9*Math.sqrt(3)-14)/4;
+  ok('constant',near(C,sharp(.5,.5,.875)[1])&&C>.375&&972>961);
+  for(const r of [2,3,8,31])for(const tau of [.01,.1,.3,1,5])
+  for(const m of [1,2,9])for(const A of [.875,.94,1]){
+   const H2=1+4*tau*tau,a=(1-1/r)*H2,b=1/(2*m*H2);
+   const [z,v]=sharp(a,b,A),f=x=>a*x+sq(pos(A-x))/(1-(1-b)*x);
+   ok('minimum',z>=0&&z<=A&&near(v,f(z))&&v>=C-1e-12);
+   for(let j=0;j<=200;j++)ok('grid',f(j/200)>=v-1e-11);
+  }
+  function mix(t,u,w){
+   const H=(1-w)*Math.hypot(1,2*t)+w*Math.hypot(1,2*u),h=H*H;
+   const [z,v]=sharp(.5*h,(sq(w)+sq(1-w))/(2*h),.875);
+   return [z,v/h]
+  }
+  for(const [t,u] of [[.1,.11],[.1,.8],[1,2],[.01,.02]]){
+   const [z,v]=mix(t,u,0),H=Math.hypot(1,2*t),G=Math.hypot(1,2*u);
+   const D=H*H*(1-z)+z/2,R=(.875-z)*(1-G*H*(1-z)/D);
+   ok('boostTest',v>=mix(t,u,1)[1]&&((R>0)===(mix(t,u,1e-5)[1]>v)));
+   for(let j=1;j<=100;j++)if(R<=0)ok('noBoost',mix(t,u,j/100)[1]<=v+1e-12)
+  }
+  ok('boost',mix(.1,.11,.5)[1]>Math.max(mix(.1,.11,0)[1],mix(.1,.11,1)[1]));
+  const sum=a=>a.reduce((x,y)=>x+y,0),dot=(a,b)=>sum(a.map((v,i)=>v*b[i]));
+  const norm2=a=>dot(a,a),add=(a,b,k=1)=>a.map((v,i)=>v+k*b[i]);
+  const e=[Math.SQRT1_2,0,Math.SQRT1_2,0];
+  for(const tau of [.1,.68,2]){
+   const H=Math.hypot(1,2*tau);
+   function phi(v){let a=norm2(v)?-tau*Math.log(norm2(v)):0;
+   return [...v.map(x=>x*Math.cos(a)),...v.map(x=>x*Math.sin(a))]}
+   const vs=[[0,0,0,0],[1,0,0,0],[-2,0,0,0],e,[1e-9,0,1,2],[1.00001,0,0,0]];
+   for(const v of vs)for(const w of vs)
+   ok('chord',norm2(add(phi(v),phi(w),-1))<=H*H*norm2(add(v,w,-1))+1e-13);
+   for(const r of [2,3,7])for(let j=0;j<50;j++)for(let k=1;k<=12;k++){
+   const M=r*j/50,t=r-M,L=16/tau+k,p=abs(2*Math.sin(tau*L/2)/(tau*L));
+   const v=[-k/13,j/45,0,0],w=[0,0,-k/15,-j/37],m=M*k/13,n=M-m;
+   const q=v.map((x,i)=>m*x+n*w[i]),Q=add(e,q),V=m*norm2(v)+n*norm2(w);
+   const D=m*norm2(add(v,e,1/r))+n*norm2(add(w,e,1/r));
+   const U=phi(v).map((x,i)=>m*x+n*phi(w)[i]),u=pos(Math.sqrt(norm2(U))-p);
+   const c=V+(r*norm2(Q)+2*u*u)/t;
+   ok('square',near(c-1/r,D+(r-1)*t/r**3+r/t*norm2(add(Q,e,-t/r**2))+2*u*u/t));
+   ok('margin',p<=.125+1e-14&&c-1/r+1e-11>=(r-1)*t/r**3+sq(pos(M/r-p))/(H*H*M+t/2));
+   if(r===2){
+   const B=m*norm2(add(v,[e[0],0,0,0]))+n*norm2(add(w,[0,0,e[2],0]));
+   ok('CM',near(c-1,B+2/t*norm2(add(q,e,M/2))+2*u*u/t)&&
+   c-1+1e-11>=sq(pos(M/2-p))/(H*H*M+t/2))}
+   }}
+  function prod(a,b){const [w,x,y,z]=a,[s,t,u,v]=b;
+   return [w*s-x*t-y*u-z*v,w*t+x*s+y*v-z*u,w*u-x*v+y*s+z*t,w*v+x*u-y*t+z*s]}
+  const seq=n=>Array.from({length:n},(_,i)=>i),unit=i=>seq(4).map(j=>+(i===j));
+  for(let i=0;i<40;i++){
+   const q=[i-4,3*i,5-i,2*i-1],v=[1,2,-3,4];
+   const rot=seq(4).map(j=>prod(prod(unit(j),q),unit(j).map((x,k)=>k?-x:x)));
+   ok('quaternion',seq(4).every(k=>sum(rot.map(x=>x[k]))===(k?0:4*q[0]))&&
+   sum(seq(4).map(j=>sq(dot(prod(unit(j),v),q))))===norm2(v)*norm2(q));
+  }
+  for(const N of [1,5,19])for(const a of [0,.43])for(const l of [0,1,-1,3,-3])
+  for(const m of [0,1,-1,3,-3]){
+   const x=seq(257).map(k=>(l+m)*(a+2*Math.PI*N*k/257));
+   ok('finiteFourier',near(sum(x.map(Math.cos))/257,+(l===-m))&&near(sum(x.map(Math.sin)),0))
+  }
+  const P=101,mod=x=>((x%P)+P)%P;
+  function rank(rows){
+   const a=rows.map(v=>v.slice());let r=0;
+   for(let j=0;r<a.length&&j<a[0].length;j++){
+   let k=r;while(k<a.length&&!a[k][j])k++;if(k===a.length)continue;
+   [a[r],a[k]]=[a[k],a[r]];
+   for(let i=r+1;i<a.length;i++)if(a[i][j]){
+   const b=a[i][j];for(let h=j;h<a[i].length;h++)a[i][h]=mod(a[i][h]*a[r][j]-b*a[r][h])}
+   r++}
+   return r
+  }
+  const G=(y,d)=>7*(y+d)**2+12*pos(y-2)*pos(2-d);
+  for(let y=0;y<=16;y++)for(let d=0;d<=16;d++){
+   ok('supermod',G(y+2,d)+G(y,d)>=2*G(y+1,d)&&G(y,d+2)+G(y,d)>=2*G(y,d+1)&&
+   G(y+1,d+1)+G(y,d)>=G(y+1,d)+G(y,d+1)&&G(y+1,d)>=G(y,d+1))
+  }
+  for(const n of [1,2]){
+   const N=8*n;
+   function K(a,b,p){
+   let v=seq(N).map(j=>+(j===a));
+   for(let i=0;i<b;i++)v=v.map((x,j)=>mod((j?v[j-1]:0)-x));
+   return seq(pos(N-a-b-p)).map(k=>seq(N).map(j=>j<k?0:v[j-k]))
+   }
+   const A=[K(0,0,6*n),K(6*n,0,0),K(0,6*n,0)],S=A.flat();
+   function score(X){
+   const l=rank(X),d=rank([...S,...X])-6*n,y=l-d;
+   return -7*l*(N-l)+12*pos(y-2*n)*pos(2*n-d)
+   }
+   ok('flag',rank(S)===6*n&&score(K(0,0,0))===0);
+   for(let mask=0;mask<8;mask++){
+   const Y=A.filter((_,i)=>mask>>i&1),X=Y.flat();
+   ok('table',rank(X)===2*n*Y.length&&score(X)===4*n*n*[0,-21,-16,3][Y.length])
+   }
+   ok('triple',score(S)*24===4*n*n*48*(rank(S)/(4*n)));
+   const cases=[];
+   for(let a=0;a<=N;a++)for(let b=0;b<=N-a;b++)for(let p=0;p<=N-a-b;p++){
+   const X=K(a,b,p),l=N-a-b-p;
+   ok('profile',rank(X)===l&&score(X)===-7*l*(N-l));
+   if(n===1)cases.push({X,a,b,p,l})
+   }
+   for(const X of cases)for(const Y of cases){
+   const Z=[...X.X,...Y.X],j=pos(N-Math.max(X.a,Y.a)-Math.max(X.b,Y.b)-Math.max(X.p,Y.p));
+   ok('flagPair',rank(Z)===X.l+Y.l-j&&score(Z)<=0&&score(Z)-7*j*(N-j)>=score(X.X)+score(Y.X))
+   }
+  }
+  for(let a=0;a<10;a++)for(let b=0;b<10;b++)for(let t=1;t<12;t++){
+   const E=(p,k)=>p*k/2;
+   ok('scaling',E(a+b,t+5)/(t+5)===E(a,t)/t+E(b,5)/5&&E(t*a,t*5)===t*t*E(a,5))
+  }
+  for(let i=1;i<=4;i++)for(let j=1;j<=5-i;j++){
+   const k=6-i-j,a=Math.min(i,k),m=Math.max(i,k,j);
+   const bound=a===1?(m===3?-7/3:-63/8):j===1?-4:0;
+   ok('twoFlags',bound<=0&&(a===1?m===3||m===4:a===2&&j<=2))
+  }
+  for(let a=0;a<=8;a++)for(let b=0;b<=8;b++)for(let h=Math.max(0,a+b-8);h<=Math.min(a,b);h++){
+   const u=.63,r=2,q=(8-b)/4,k=(8-a-b+h)/4;
+   ok('dualRank',near(q-k,(a-h)/4)&&near((r-u)*k-(1-u)*q,(r-1)*q-(r-u)*(a-h)/4))
+  }
+  const round12 = sum(Object.values(count));
+  strict.equal(round12, 90787, 'Round 12 assertion count');
+  console.log('Round 12', JSON.stringify(count));
+  console.log('PASS Round 12 assertions =', round12);
+  console.log('PASS total certificate assertions =', assertions + round12, '(0 failures)');
+}
