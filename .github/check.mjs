@@ -53,7 +53,7 @@ function checkPaper(file, metadata) {
   assert.deepEqual(matches(/\\noindent\\textbf\{\(A(\d+)\)\}/g), ['1', '2', '3', '4', '5', '6']);
   const tags = matches(/\\tag\{([^}]+)\}/g);
   assert.doesNotMatch(tex, /\\begin\{equation\}(?!\\tag)/);
-  assert.deepEqual(tags.slice().sort(), [ ...Array.from({length: 28}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
+  assert.deepEqual(tags.slice().sort(), ['0', '2a', ...Array.from({length: 28}, (_, i) => String(i + 1)), 'A', 'B', 'C', 'C1', 'C2', 'C3', 'G1', ...'DEFGHIJKLMNPQRS'].sort());
   for (const label of ['envelope', 'vanish', 'positive', 'leaf', 'gap', 'split', 'zero', 'increment', 'lower', 'weights',
     'triangle', 'forest', 'cut', 'iteration', 'divisionfree', 'hessian', 'model', 'mean',
     'twotest', 'self', 'support', 'cross', 'ode', 'transfer', 'test', 'repeat', 'simplex',
@@ -68,10 +68,10 @@ function checkPaper(file, metadata) {
     '\\section*{AI assistance disclosure}', '(8.28)', '(8.45)', '(10.40)',
     'hypertexnames=false', 'prop:cross', 'prop:strict', 'prop:shift', 'prop:equal', 'prop:test',
     'Three tiers of dependence', '(A1)--(A6)', '101/376', '1/24', '1/12',
-    '1&26&19&500000&574415&153&10161&5&19&20',
-    '2&23&16&574415&707107&137&1&328434&0&17',
+    'prop:wavebarrier', 'prop:merge', 'prop:localcost', 'prop:atomless', 'prop:threepass',
+    'prop:mixedcycle', 'prop:complexsplit', 'eq:blind', 'eq:ray', '0.493763501049512', '0.493763501049513', '0.0000554',
     'prop:frequency', 'prop:sums', 'prop:flags', 'lem:osc',
-    'sec:margin', 'sec:cmrigid', 'sec:quotient', '9\\sqrt3-14', 'prop:variance', 'app:strict', 'prop:shiftenergy', '247/500', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
+    'sec:margin', 'sec:cmrigid', 'sec:quotient', '9\\sqrt3-14', 'prop:variance', 'app:strict', 'prop:shiftenergy', '0.493763501050', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
     '45702--45720', 'w_L=\\mu_{P_L}+r', 'Human authors must verify', 'prop:block', 'prop:all', 'prop:two', 'prop:fixed',
     'prop:adjacent', 'eq:twotest', 'eq:self', 'eq:support', 'hm<s<2d-h',
     '0.646849384240', '0.646849384270', '0.556239148', '0.556239149',
@@ -92,7 +92,7 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '6.0.0');
+assert.equal(metadata.version, '7.0.0');
 assert.equal(metadata.publication_date, '2026-12-26');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
@@ -110,7 +110,7 @@ for (const field of ['cff-version: 1.2.0', 'title: "' + metadata.title + '"',
   'version: "' + metadata.version + '"', 'date-released: "' + metadata.publication_date + '"']) {
   assert.ok(citation.split('\n').includes(field), 'missing citation field ' + field);
 }
-for (const value of ['247/500', '1.432614', '1.357314', '1/2', '6 - 4 sqrt(2)', 'four-vertex']) {
+for (const value of ['0.493763501050', '1.432614', '1.357314', '1/2', '6 - 4 sqrt(2)', 'four-vertex']) {
   for (const source of [citation, metadata.description, readme]) assert.ok(source.includes(value), value);
 }
 assert.ok(citation.includes('Paper 4, preprint v' + metadata.version + ', December 26, 2026.'));
@@ -132,5 +132,5 @@ assert.ok(main.includes(byline + '\n\\date{'));
 assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
 const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
 assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
-console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, short-band test, dual sync)');
+console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, wave barrier, disjoint bands, mixed cycles, lattice examples, dual sync)');
 

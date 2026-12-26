@@ -871,5 +871,281 @@ verifyCostIdentities();
   strict.equal(round12, 90787, 'Round 12 assertion count');
   console.log('Round 12', JSON.stringify(count));
   console.log('PASS Round 12 assertions =', round12);
-  console.log('PASS total certificate assertions =', assertions + round12, '(0 failures)');
+  polynomialCertificates();
+  const tangent = tangentCertificate();
+  console.log('PASS tangent interval checks =', tangent);
+  console.log('PASS total certificate assertions =', assertions + round12 + tangent, '(0 failures)');
+}
+
+// Directed rational intervals. Only the 64 line checks are samples.
+function tangentCertificate() {
+const D=10n**36n;let n=0
+function ok(b){if(!b)throw Error("test "+n);n++}
+function fl(a,b){return a/b-(a%b<0n?1n:0n)}
+function r(a,b=1){a=BigInt(a)*D;b=BigInt(b);return [fl(a,b),-fl(-a,b)]}
+const plus=(...xs)=>xs.reduce(([a,b],[c,d])=>[a+c,b+d])
+const neg=([a,b])=>[-b,-a],sub=(a,b)=>plus(a,neg(b))
+const min=(a,b)=>a<b?a:b,max=(a,b)=>a>b?a:b
+const mul=(...xs)=>xs.reduce(([a,b],[c,d])=>{
+ const v=[a*c,a*d,b*c,b*d]
+ return [fl(v.reduce(min),D),-fl(-v.reduce(max),D)]})
+function inv([a,b]){if(a<=0n)throw Error("division");return [D*D/b,-fl(-D*D,a)]}
+const div=(x,y)=>mul(x,inv(y)),sq=x=>mul(x,x)
+const lt=(x,y)=>x[1]<y[0],one=r(1),two=r(2),four=r(4),zero=r(0)
+const box=(a,b,d)=>[r(a,d)[0],r(b,d)[1]]
+function root([a,b]){
+ function f(t){let l=0n,h=4n*D;if(t<0n||t>=16n*D)throw Error("range")
+ while(h-l>1n){let m=(l+h)/2n;if(m*m<=t*D)l=m;else h=m}return l}
+ return [f(a),f(b)+1n]}
+function ln(x){
+ let z=div(sub(x,one),plus(x,one)),y=sq(z),p=z,u=zero
+ ok(lt(y,r(1,9)))
+ for(let j=1;j<81;j+=2){u=plus(u,div(p,r(j)));p=mul(p,y)}
+ return plus(mul(two,u),[-1n,1n])}
+// Independent identities and rational regression points, not universal proofs.
+function modelChecks() {
+ const start = assertions;
+ function check(x) { assert.ok(x); }
+ // Hessian at diag(2,0): 4 + 2C/t - 4; the obsolete value was 7/3.
+ const hessian = plus(four,sub(div(two,r(3,4)),four));
+ const contains = ([a,b],[l,h]) => a<=l && h<=b;
+ check(contains(hessian,r(8,3)) && lt(r(7,3),hessian));
+ // Smaller contact root is not real at 11/20.
+ const a=r(11,20), h=sq(a), c=sub(one,h);
+ const P=div(sub(div(four,sub(one,a)),div(two,h)),mul(four,a));
+ const d=sub(h,inv(P)), j=sub(sq(c),mul(h,d));
+ check(lt(plus(sq(j),mul(four,d,h,c)),zero));
+ // Lattice join, slope bounds and the earlier failed profile comparison.
+ const t=r(80,41), Y=sub(t,r(1,2)), N=r(33,2);
+ const f=plus(mul(N,r(1,2),Y),mul(r(1,4),sub(div(r(16),t),Y)));
+ const slope=sub(div(N,two),div(plus(div(r(16),sq(t)),one),four));
+ check(contains(slope,r(11119,1600)));
+ check(lt(f,sub(mul(r(16),sub(Y,r(1,2))),div(sq(sub(r(16),slope)),r(64)))));
+ check(lt(r(561,10000),r(1,10)) && lt(one,mul(two,r(59,80))));
+ check(lt(plus(r(-1,16),r(21,1000)),zero));
+ const old=(m,u,t)=>div(sub(mul(sub(mul(r(7),t),m),u,r(1,8)),mul(r(13,35),sq(m))),t);
+ const m=r(26,25), u=div(sq(m),two), b=r(8,7), step=r(1,1000);
+ const diff=sub(old(plus(m,mul(b,step)),u,plus(one,step)),old(m,sub(u,div(mul(step,sq(b)),two)),one));
+ check(contains(diff,r(-669,412671875)) && lt(diff,zero));
+ check(contains(mul(four,sq(sub(r(21,20),one)),r(1,100)),r(1,10000)));
+ check(contains(div(sub(r(1,3),r(1,4)),two),r(1,24)));
+ // Pure lower quantile, PSD Schur identities, both signs of the switch.
+ for(let i=1;i<=20;i++){
+  const p=r(i,20), z=inv(mul(two,sub(two,p)));
+  check(contains(mul(p,z),r(i,2*(40-i))));
+  check(!lt(z,r(1,4)) && !lt(r(1,2),z));
+  const x=r(i,50), q=r(99,1000), cut=sub(one,mul(two,x));
+  const gap=mul(two,q,plus(mul(two,x,sub(x,r(1,2))),div(sub(one,sq(cut)),four)));
+  check(contains(gap,r(198*i*i,2500000)) && lt(zero,gap));
+  const lo=sub(r(1,2),div(p,four)), hi=plus(r(1,2),div(mul(p,q),mul(four,sub(one,q))));
+  check(contains(plus(mul(q,lo),mul(sub(one,q),hi)),r(1,2)));
+  check(!lt(lo,r(1,4)) && lt(hi,one));
+  // Tangent ODE square completion.
+  const w=r(i,50), A=mul(r(3,2),w), B=sub(one,A), k=div(mul(a,A),w);
+  const bracket=plus(one,mul(sub(div(sq(k),h),div(mul(two,k),a)),w),mul(sub(sq(k),one),B));
+  const denom=sub(plus(B,div(w,h)),div(sq(w),mul(h,A)));
+  check(contains(sub(div(bracket,sq(k)),denom),zero) && lt(zero,denom));
+  const deriv=div(mul(B,w),mul(h,A,denom)), U=div(w,B);
+  const Up=div(plus(B,mul(w,deriv)),sq(B));
+  check(contains(sub(div(mul(U,Up),plus(h,U)),div(mul(A,deriv),sq(B))),zero));
+  // Ray PDE for the strict third piece at both active endpoints.
+  const l=sub(r(21,20),p), bonus=div(sq(l),r(100)), rate=sub(one,div(plus(one,p),r(8)));
+  for(const dz of [neg(div(bonus,rate)),div(bonus,sub(one,rate))]){
+    const Hx=sub(neg(div(dz,r(8))),div(l,r(50)));
+    const linear=plus(mul(two,bonus),mul(p,Hx));
+    check(lt(sq(linear),mul(two,rate,bonus)));
+    const H=plus(mul(rate,dz),bonus), L=sub(mul(plus(dz,r(1,2)),rate),H);
+    const v=div(one,p);
+    const ray=plus(sub(L,mul(p,Hx)),mul(v,sub(mul(p,Hx),mul(two,L))),div(mul(sq(v),rate),two));
+    const vertex=plus(bonus,mul(linear,sub(v,one)),div(mul(rate,sq(sub(v,one))),two));
+    check(contains(sub(ray,vertex),zero) && lt(zero,ray));
+  }
+ }
+ // Real aligned entries in complex split coordinates, all identities cleared.
+ for(let a=1n;a<=4n;a++)for(let b=1n;b<=4n;b++)for(let c=1n;c<=4n;c++)
+ for(let x=-2n;x<=2n;x++)for(let y=-2n;y<=2n;y++)for(let q=-2n;q<=2n;q++)
+ for(const den of [2n,3n,4n]){
+   const P=den*(2n*a*b*c-a*y*y-b*x*x)-2n*(c*q*q-q*x*y);
+   check(2n*c*P===den*(2n*a*c-x*x)*(2n*b*c-y*y)-(2n*c*q-x*y)**2n-(den-1n)*x*x*y*y);
+   check(den*b*P===den*(den*a*b-q*q)*(2n*b*c-y*y)-(den*b*x-q*y)**2n-(den-1n)*q*q*y*y);
+ }
+ // All six ordered slopes on a labeled triangle with q=3/2,
+ // x=1+j, y=x/4 and a=1+t, b=c=1. Choose rational sqrt(g/delta).
+ for(let i=51;i<100;i++){
+   const radius=r(i,100), z=sq(radius), p=sub(two,inv(radius));
+   const t=div(plus(mul(r(24),z),one),r(15)), a=plus(one,t);
+   const I=mul(p,radius,r(1,2));
+   const W=sub(mul(r(15,16),t),r(1,16));
+   const value=sub(mul(p,W),mul(r(3,2),I));
+   check(contains(sub(value,mul(r(3),sq(sub(radius,r(1,2))))),zero));
+   // For the pure pair, p <= F(a) iff z <= 4a/9.
+   check(lt(z,mul(r(4,9),a)) && lt(one,a));
+   const da=mul(p,r(15,16)), db=mul(p,t);
+   const dc=sub(mul(p,a),mul(r(9,4),I));
+   check(lt(da,r(15,16)) && lt(db,t));
+   // The pure deleted value dominates the same fraction p by selection.
+   const mean=sub(a,r(9,8));
+   const pure=lt(a,r(9,4)) ? plus(mean,sq(sub(r(3,2),root(a)))) : mean;
+   check(lt(zero,dc) && lt(dc,pure));
+ }
+ // Spectral moment completion, CM critical optimum, mass cap and CDF threshold.
+ for(let i=1;i<40;i++){
+   const x=r(i,100), delta=plus(x,div(sq(x),four)), t=sub(two,x);
+   const gain=div(mul(x,sub(mul(two,delta),x)),plus(two,x));
+   check(contains(sub(gain,div(sq(x),two)),zero));
+   const w=div(plus(one,delta),two), v=div(two,plus(two,x));
+   const direct=sub(t,plus(mul(t,x,sq(v),w),mul(two,plus(mul(w,sq(sub(one,mul(x,v)))),sub(one,w)))));
+   check(contains(sub(direct,gain),zero));
+   const beta=plus(one,x), Q=div(mul(two,sub(two,beta)),beta);
+   check(lt(Q,two) && contains(sub(div(four,plus(two,Q)),beta),zero));
+   const u=div(sub(two,mul(beta,Q)),sub(two,Q));
+   check(lt(u,one) && contains(sub(mul(sub(beta,u),Q),mul(two,sub(one,u))),zero));
+ }
+ // Pure phase beta=1.9998: D<4/99 and I<1/5.
+ check(lt(mul(four,r(4,99)),div(sq(r(9999,10000)),r(5))));
+ check(lt(r(3),sub(r(5),sq(r(101,100)))));
+ console.log('PASS exact model and spectral regressions =',assertions-start);
+}
+modelChecks();
+
+const s=root(r(1,2))
+function calc(a,sign){
+ let h=sq(a),c=sub(one,h)
+ let P=div(sub(plus(mul(two,h),a),one),mul(two,h,a,sub(one,a)))
+ let d=sub(h,inv(P)),j=sub(sq(c),mul(h,d))
+ let B=div(mul(two,h,c),plus(j,root(plus(sq(j),mul(four,d,h,c)))))
+ let t=plus(h,div(B,P)),v=root(t),w=sub(one,t)
+ let L=plus(neg(t),B,neg(mul(h,B,ln(plus(one,div(w,mul(h,B)))))),neg(mul(B,ln(B))))
+ if(sign)ok(lt(zero,mul(r(sign),L)))
+ else{
+ ok(lt(r(69,100),B)&&lt(B,r(70,100)))
+ ok(lt(r(90006,100000),v)&&lt(v,r(90007,100000)))
+ ok(lt(zero,plus(c,d))&&lt(a,mul(one,one))&&lt(mul(a,c),plus(c,mul(d,B))))
+ ok(lt(d,zero)&&lt(mul(c,P),one))
+ let H=mul(sub(one,mul(two,h)),P)
+ ok(lt(r(493763501049512n,10n**15n),H)&&lt(H,r(493763501049513n,10n**15n)))
+ ok(lt(a,t)&&lt(r(1,2),a)&&lt(a,one))
+ ok(lt(P,two)&&lt(P,inv(a))&&lt(zero,P))
+ let A=sub(one,B),beta=sub(c,inv(P))
+ ok(lt(zero,plus(div(beta,sq(w)),inv(sq(B)))))
+ ok(lt(mul(a,A),w)&&lt(w,A))
+ ok(lt(zero,sub(inv(a),P)))
+ for(let i=1;i<=64;i++){
+  let Y=div(mul(r(i),sub(t,r(1,2))),r(64)),X=plus(w,Y)
+  let L=plus(A,mul(P,Y)),b1=sub(one,L)
+  let R=plus(div(mul(h,L),X),div(sub(L,X),b1))
+  ok(lt(inv(P),R))
+  ok(lt(zero,plus(div(beta,sq(X)),inv(sq(b1)))))
+ }
+ // strictly positive original untangented defect, certified at w=1/10
+ function bracket(u,step=1n){
+  ok(lt(r(1,100),u)&&lt(u,r(1,5)))
+  let lo=60000000000n,hi=99999999999n
+  while(hi-lo>step){
+   let k=(lo+hi)/2n,B=r(k,100000000000n)
+   let L=plus(u,neg(mul(h,B,ln(plus(one,div(u,mul(h,B)))))),neg(one),B,neg(mul(B,ln(B))))
+   if(lt(zero,L))hi=k
+   else if(lt(L,zero))lo=k
+   else throw Error("inconclusive")
+  }
+  return box(lo,hi,100000000000n)
+ }
+ let u=r(1,10),B1=bracket(u),A1=sub(one,B1)
+ let y=div(mul(h,sq(A1)),u),B2=bracket(y,512n)
+ let slope=div(mul(B1,u),sub(plus(mul(h,A1,B1),mul(u,A1)),sq(u)))
+ let defect=sub(sub(B2,B1),mul(sub(u,y),slope))
+ ok(lt(y,u)&&lt(u,w)&&lt(r(554,10000000),defect))
+ console.log("10^36 M",H.map(String),"defect",defect.map(String))
+ }
+}
+let a=box(574313144172443578125n,574313144172443585938n,10n**21n)
+calc([a[0],a[0]],-1);calc([a[1],a[1]],1);calc(a,0)
+let v=box(90006,90007,100000)
+for(let i=5000;i<5744;i++){
+ let b=box(i,i+1,10000),u=sub(one,b)
+ let C=sub(div(four,u),div(two,sq(b)))
+ let Cp=plus(div(four,sq(u)),div(four,mul(b,b,b)))
+ let g=sub(s,b),p=sub(v,b),h=sub(v,s)
+ let R=sub(sub(mul(Cp,g,p),mul(C,h)),div(mul(r(28,10),g),p))
+ ok(lt(zero,R))
+}
+return n
+}
+
+
+// Exact signs on the 64 closed cells, with X = 100y.
+// The transformed coefficients include a positive binomial factor.
+function polynomialCertificates() {
+  const start = assertions;
+  const add = (...ps) => Array.from({length: Math.max(...ps.map(p => p.length))},
+    (_, i) => ps.reduce((s, p) => s + (p[i] ?? 0n), 0n));
+  const scale = (p, k) => p.map(x => x * k);
+  const mul = (...ps) => ps.reduce((a, b) => {
+    const p = Array(a.length + b.length - 1).fill(0n);
+    a.forEach((x, i) => b.forEach((y, j) => { p[i+j] += x*y; }));
+    return p;
+  });
+  const der = p => p.slice(1).map((x,i) => x * BigInt(i+1));
+  // Round 13 independent subsolution. Encode z^i l^j at i+32j.
+  // Here k=1-z/5, l=2-1/a and P is scaled by 1000 * 8!.
+  const sub = (p,q) => add(p,scale(q,-1n));
+  const mono = i => [...Array(i).fill(0n),1n];
+  const z = mono(1), ell = mono(32), r = sub([2n],ell);
+  const k = [5n,-1n], k2 = mul(k,k), unit = 40320000n;
+  const extra = [0n,0n,0n,11n,24n,18n];
+  let g = [unit], P = g;
+  for (let i=1; i<=7; i++) {
+    g = mul(g,z,add([2n],scale(ell,BigInt(i-1)))).map(x => {
+      strict.equal(x % BigInt(i+1), 0n);
+      return x / BigInt(i+1);
+    });
+    P = add(P,g,scale(mono(i),unit*(extra[i] ?? 0n)/1000n));
+  }
+  const B = add([25n],mul(z,sub(mul(k2,r),scale(k,10n))));
+  const residual = sub(mul(k2,P,add([unit],mul(z,P,r))),
+    mul(add(mul(B,P),scale(sub(k2,[25n]),unit)),P.map((x,i)=>x*BigInt(i%32+1))));
+  const rows = Array.from({length:14},(_,i)=>
+    Array.from({length:32},(_,j)=>residual[32*i+j] ?? 0n));
+  assert.ok(residual.slice(448).every(x=>!x));
+  for (const row of rows) assert.ok(row.slice(0,3).every(x=>!x) && row.slice(18).every(x=>!x));
+  function transform(p,num,denominator) {
+    let den = [1n], value = [p.at(-1)];
+    for (let k=p.length-2; k>=0; --k) {
+      den = mul(den,[denominator,denominator]);
+      value = add(mul(value,num),scale(den,p[k]));
+    }
+    return value;
+  }
+  const table = rows.map(row=>transform(row.slice(3,18),[0n,2n],5n));
+  for (let j=0; j<15; ++j) {
+    const column = transform(table.map(row=>row[j]),[0n,1n],3n);
+    for (const coefficient of column) assert.ok(coefficient>0n);
+  }
+  console.log('PASS Round 13 ODE coefficients =',assertions-start);
+  const beforeProduct = assertions;
+  function positive(p) {
+    // Homogenize at X = 97(i+(i+1)t)/(64(1+t)).
+    for (let i = 0n; i < 64n; ++i) {
+      const num = [97n*i, 97n*(i+1n)];
+      const value = transform(p,num,64n);
+      for (const coefficient of value) assert.ok(coefficient > 0n);
+    }
+  }
+  const X = [0n,1n], S = [9409n,0n,-1n], H = 9408n**3n;
+  const D = mul([100n,-1n],[900n,1n]);
+  const e = mul([100n,-1n],add([2n*H],scale(mul(S,S,S),-1n)));
+  positive(scale(der(e),-1n));
+  positive(add(scale(der(e),-2n),scale(mul(X,der(der(e))),-1n)));
+  for (const j of [0n,1n]) {
+    const p = add(mul(D,add(scale(S,2n),scale(mul(X,X),-6n))),
+      scale(mul(X,S),-1000n*j));
+    positive(add(scale(mul(D,D),8n*H),scale(mul(S,p,p),-1n)));
+  }
+  assert.ok(3n*10000n**3n < 4n*H);
+  assert.equal((S[0]+S[2])**3n,H);
+  assert.equal(900n*10n-9n*997n,27n);
+  assert.ok(9970n**2n < 140000n*27n**2n && 9970n < 400n*27n);
+  assert.equal(900n**2n,4n*450n**2n);
+  assert.equal(1000n*10n*900n-1000n*9n*901n,99n*10n*900n);
+  console.log('PASS atomless polynomial certificate and constants =', assertions-beforeProduct);
 }

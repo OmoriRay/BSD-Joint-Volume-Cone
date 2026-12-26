@@ -1,11 +1,11 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[![Preprint source](https://img.shields.io/badge/source-v6.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v7.0.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 6.0.0, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
+**Version 7.0.0, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 
@@ -41,7 +41,7 @@ Neither upstream preprint is independently certified here.
 | G | Hadamard matrices witness non-openness in each rank. A compact test has an open passing set and admits continuous values with the PSD, forest and repeated pivot formulas. |
 | H | Regular kernels and their two-kernel sums have positive limiting lower excess precisely for $0<u<rC_\theta^2$. The full zero spectrum gives a uniform strict cost gap for both classes. |
 
-### Version 6 results
+### Version 7 results
 
 All endpoint, shifted-pivot and wave results below assume $r\ge2$.
 Rank one has the point mass at one. Write $d=1/r$, $a=\sqrt{m(\theta)}$,
@@ -51,7 +51,9 @@ $e=\sqrt{m(1)}$ and $p_\omega=\Pr(Z_\omega<1)$.
   $m(\theta)p_\alpha p_\beta\ge d^2$. Matching the double cosets gives
   $p_\theta\ge d/a$. If $a=d$, no phase has an atom at one.
 - At rank two the four-vertex comparison on a finite interval and
-  the integrated loss inequality give $f_{2,\theta}(1/2)<247/500$.
+  the optimal tangent ODE give $f_{2,\theta}(1/2)<M<0.493763501050$.
+  The tangent extremal law attains $0.493763501049512<M<0.493763501049513$.
+  Inequality (8) excludes it with defect above 0.0000554 at $w=1/10$.
   The former equality law is impossible. If $m=1/4$, the upper bound
   drops to 6 - 4 sqrt(2) and the matched triangle is positive exactly
   for $Y>1/(2t-1)$ when $1/2<t\le1$.
@@ -73,7 +75,14 @@ $e=\sqrt{m(1)}$ and $p_\omega=\Pr(Z_\omega<1)$.
 - Section 16 proves the energy shift and shows that arbitrary two-kernel
   sums preserve the optimal score and average cost infimum at finite width.
   One interpolation tests larger sums. Three pairwise opposite flags
-  show the limitation of the lattice argument.
+  give score 1/10000 despite all two-point (8.26) comparisons. A
+  separate atomless product reaches 1/4 with quotient gap $2qx^2$.
+- The complex test preserves leaf and repeated-pivot positivity. One
+  labeled mixed triangle passes all six integrated increment tests.
+- At CM rank two the central relaxation gives $4H(u/2,\omega)$.
+  The full spectrum caps regular critical scores at
+  $O_E(\delta^{5/2}/\log(1/\delta))$ for $\delta=2C^2-1$ near zero.
+  Disjoint bands merge and improve the CDF near one when $h>1$.
 - Section 17 uses the full zero spectrum. For each positive ordinate
   $\tau$ and $L\ge\max(1,16/\tau)$, every positive-rank two-kernel sum has
   average cost strictly above $1/r+(9\sqrt{3}-14)/(4r(1+4\tau^2))$.
@@ -116,13 +125,14 @@ bibliography order, release metadata, the two permitted edition changes,
 BigInt scalar certificates, the 101/376 square completion, the strict
 comparison at ranks 2 through 1000, triangle arithmetic and the simultaneous quadratic
 formula by permutation expansion at ranks two through six. These checks
-also cover the rank-three brackets, CM thresholds, the 20 and 17 positive
-coefficients and their Appendix B endpoints, variance factorization,
+also cover the rank-three brackets, CM thresholds, the Appendix B directed
+intervals, 744 derivative intervals, the atomless polynomial signs, variance factorization,
 Hadamard projections in ranks 2 through 4, all 255 rank-two subsets,
 pivot lifts, quaternion identities, energy shifts, quotient signs and
 frequency constants. Round 12 adds 90,787 assertions on interpolation,
 spectral bounds, frequency mixing, CM balance, flags and intersection
-ranks. Floating-point
+ranks. The older 0.494 polynomial checks remain as regressions.
+Floating-point
 regressions are separate from integer certificates. These checks do not verify proofs.
 
 Build the PDFs from the repository root with Tectonic.
