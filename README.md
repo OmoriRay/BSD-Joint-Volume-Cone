@@ -1,6 +1,6 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[Read the v8.1.0 draft (PDF)](paper/main.pdf) | [Submission PDF](paper/tlms-submission.pdf)
+[Read the v8.1.0 preprint (PDF)](paper/main.pdf) | [Submission PDF](paper/tlms-submission.pdf)
 
 [![Preprint source](https://img.shields.io/badge/source-v8.1.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)
@@ -9,9 +9,9 @@
 
 **Version 8.1.0, January 1, 2027** | Paper 4 | OpenAI, Gemini, and omoriray
 
-**Independent review pending.** This main-branch draft has no new release
-or DOI. The [v8.0.1 release](https://github.com/OmoriRay/BSD-Joint-Volume-Cone/releases/tag/v8.0.1)
-remains the published version.
+An independent AI review of the v8.1.0 changes found a determinant
+convention issue, corrected in both editions using Schur complements.
+The preprint has not undergone formal peer review.
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 
