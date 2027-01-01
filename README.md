@@ -1,13 +1,17 @@
 # Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions
 
-[Read the v8.0.1 preprint (PDF)](paper/main.pdf)
+[Read the v8.1.0 draft (PDF)](paper/main.pdf) | [Submission PDF](paper/tlms-submission.pdf)
 
-[![Preprint source](https://img.shields.io/badge/source-v8.0.1-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v8.1.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 8.0.1, December 26, 2026** | Paper 4 | OpenAI, Gemini, and omoriray
+**Version 8.1.0, January 1, 2027** | Paper 4 | OpenAI, Gemini, and omoriray
+
+**Independent review pending.** This main-branch draft has no new release
+or DOI. The [v8.0.1 release](https://github.com/OmoriRay/BSD-Joint-Volume-Cone/releases/tag/v8.0.1)
+remains the published version.
 
 **2020 MSC** Primary 11G40; Secondary 14G10, 15B48, 05C05
 
@@ -42,6 +46,23 @@ Neither upstream preprint is independently certified here.
 | F | Two unconditional random compression models have distinct slope laws. Every spanning i.i.d. real-vector compression fails the mean width comparison for $r$ at least two. |
 | G | Hadamard matrices witness non-openness in each rank. A compact test has an open passing set and admits continuous values with the PSD, forest and repeated pivot formulas. |
 | H | Regular kernels and their two-kernel sums have positive limiting lower excess precisely for $0<u<rC_\theta^2$. The full zero spectrum gives a uniform strict cost gap for both classes. |
+
+### Uniform spectral branches in v8.1.0
+
+Fix a non-CM curve, a unit phase and rank $r\ge2$ under Tier 2.
+Set $a=1/r^2$, $b=1-(r-1)a$ and $\delta_t=g_\theta(t)-t+1/r$.
+The best maximum error at $a,b$ for a common mixture of uniformly sampled
+normalized branch energies is $\delta_b/2$ in odd rank and $\delta_b$
+in even rank. Both are positive. Even rank already fails at $1/2$.
+These are errors for $g_\theta$. Multiply by $r^2$ for the two volumes.
+
+The qualitative support test is classical complete mixability. The paper
+gives the exact errors and limiting witnesses at one fixed marking.
+The branch interpretation assumes rank agreement and the projection
+statement of [XVIII, Theorem 1.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf).
+The separate height and Haar comparisons use XIV and XV. None of those
+preprints is certified here. The calculation leaves other sampling rules,
+CM curves and other arithmetic systems open.
 
 ### Version 8 results
 
@@ -135,6 +156,7 @@ No package installation is required.
 
 ```sh
 node scripts/verify_certificates.mjs
+node scripts/test_branch_mutations.mjs
 node .github/check.mjs
 ```
 
@@ -152,6 +174,8 @@ spectral bounds, frequency mixing, CM balance, flags and intersection
 ranks. The older 0.494 polynomial checks remain as regressions.
 Round 15 checks translation mass, spectral weights, zero counting,
 angular speeds, the cost margin, triple weights and both defect intervals.
+The branch tests add 83,358 exact checks on simplex grids, extremizers,
+polarization and lattice indices. A separate test rejects eight mutations.
 Floating-point regressions are separate from integer certificates. These checks do not verify proofs.
 
 Build the PDFs from the repository root with Tectonic.
@@ -163,5 +187,5 @@ tectonic --keep-logs tlms-submission.tex
 ```
 
 [CI](.github/workflows/ci.yml) runs the source checks, builds both
-editions and rejects overfull horizontal boxes. PDFs and build logs are
-local build products.
+editions and rejects overfull horizontal boxes. Both reading PDFs are tracked.
+Build logs stay local.

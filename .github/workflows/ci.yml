@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check sources and edition synchronization
         run: node .github/check.mjs
+      - run: node scripts/test_branch_mutations.mjs
       - uses: wtfjoke/setup-tectonic@v3
       - name: Compile both editions
         working-directory: paper

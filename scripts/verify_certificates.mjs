@@ -873,9 +873,75 @@ verifyCostIdentities();
   console.log('PASS Round 12 assertions =', round12);
   polynomialCertificates();
   round15Certificates();
+  branchCertificates();
   const tangent = tangentCertificate();
   console.log('PASS tangent interval checks =', tangent);
   console.log('PASS total certificate assertions =', assertions + round12 + tangent, '(0 failures)');
+}
+
+function branchCertificates() {
+  const before = assertions;
+  // All shares are integer multiples of 1/n. Scale both hinges by n*r^2.
+  const pos = x => Math.max(0, x);
+  for (let r = 2; r <= 6; ++r) {
+    const R = r*r;
+    for (let n = 1; n <= 12; ++n) {
+      const p = [];
+      function visit(left) {
+        if (p.length < r - 1) {
+          for (let i = 0; i <= left; ++i) {
+            p.push(i);
+            visit(left-i);
+            p.pop();
+          }
+          return;
+        }
+        const shares = [...p, left].map(x => x*R);
+        const a = n, b = n*(R-r+1);
+        const lower = shares.reduce((s,x) => s + pos(a-x), 0);
+        const upper = shares.reduce((s,x) => s + pos(x-b), 0);
+        assert.ok(upper <= lower);
+        assert.equal(upper, pos(Math.max(...shares)-b));
+        assert.equal(shares.reduce((s,x) => s + pos(b-x), 0), r*b-n*R+upper);
+        if (shares.includes(n*R)) assert.equal(upper, lower);
+      }
+      visit(n);
+    }
+  }
+  // Synthetic target on {a,1} of mean 1/r. Units are 1/(2*r^2*(r+1)).
+  for (let r = 2; r <= 100; ++r) {
+    const unit = 2*r*r*(r+1), a = 2*(r+1), b = unit-(r-1)*a;
+    const d = unit/r, delta = (unit-b)/(r+1);
+    assert.equal(r*a+unit, (r+1)*d);
+    const high = b + r*delta/2, low = (unit-high)/(r-1);
+    assert.ok(Number.isInteger(low) && low >= 0 && low <= a);
+    const witness = [high, ...Array(r-1).fill(low)];
+    const put = (v,t) => v.reduce((s,x) => s + pos(t-x), 0);
+    assert.equal(2*put(witness,a), r*delta);
+    assert.equal(2*(r*(b-d+delta)-put(witness,b)), r*delta);
+    if (r%2 === 0) {
+      const flat = Array(r).fill(d);
+      assert.equal(put(flat,a), 0);
+      for (const t of [unit/2, b]) assert.equal(put(flat,t), r*(t-d));
+    } else {
+      for (let i = 1; i < r; i += 2) assert.equal(witness[i], witness[i+1]);
+    }
+  }
+  // A real plane split over conjugate lines and one stationary direction.
+  const energy = ([x,y,z]) => {
+    const pair = ((x+y)**2 + y*y)/2;
+    return pair + pair + 2*z*z;
+  };
+  const combine = (p,q,s) => p.map((x,i) => x+s*q[i]);
+  for (const index of [1,2,3,5]) {
+    const basis = [[index,0,0],[0,1,0],[0,0,1]];
+    const gram = basis.map(p => basis.map(q =>
+      (energy(combine(p,q,1))-energy(combine(p,q,-1)))/4));
+    assert.deepEqual(gram, [[index**2,index,0],[index,2,0],[0,0,2]]);
+    const [[a,b],[c,d],[,,e]] = gram;
+    assert.equal((a*d-b*c)*e, 2*index**2);
+  }
+  console.log('PASS exact branch checks =', assertions-before);
 }
 
 function round15Certificates() {

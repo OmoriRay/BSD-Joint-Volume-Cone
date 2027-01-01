@@ -35,7 +35,8 @@ function checkPaper(file, metadata) {
   assert.deepEqual(cites.filter(key => !keys.includes(key)), [], 'unresolved citations in ' + file);
   assert.deepEqual(keys.filter(key => !cites.includes(key)), [], 'uncited entries in ' + file);
   assert.deepEqual(keys, ['Birch', 'Davenport', 'Gross', 'Hadamard', 'HornJohnson',
-    'IwaniecKowalski', 'Kallenberg', 'Kolyvagin', 'BSD', 'RH', 'Rockafellar', 'Silverman', 'Wiles']);
+    'IwaniecKowalski', 'Kallenberg', 'Kolyvagin', 'BSD', 'RH', 'XIV', 'XV', 'XVIII',
+    'PWW', 'Rockafellar', 'Silverman', 'WW', 'Wiles']);
   assert.doesNotMatch(source, /\.github|check\.mjs|Candidate\s+[AB]\b|0\.104295/);
   const stack = [];
   for (const [, token, name] of tex.matchAll(/\\(begin|end)\{([^}]+)\}/g)) {
@@ -63,7 +64,7 @@ function checkPaper(file, metadata) {
   }
   for (const field of [
     'pdftitle={' + metadata.title + '}', ']{' + metadata.title + '}',
-    '\\date{December 26, 2026 (v' + metadata.version + ')}',
+    '\\date{January 1, 2027 (v' + metadata.version + ')}',
     '\\subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}',
     '\\tableofcontents', '\\section{Conditional scope and upstream interface}',
     '\\section*{AI assistance disclosure}', '(8.28)', '(8.45)', '(10.40)',
@@ -73,7 +74,7 @@ function checkPaper(file, metadata) {
     'prop:mixedcycle', 'prop:complexsplit', '\\tag{22a}\\label{eq:blind}', '\\tag{24a}\\label{eq:ray}',
     'Bernstein coefficients', '\\subsection*{Data and Code Availability}', '0.493763501049512', '0.493763501049513', '0.0000554488', '0.0000554490', '0.0000462135', '0.0000462137',
     'sec:rates', 'sec:joint', 'Cubic CM wave barrier', 'Non-CM high-gain mass',
-    'prop:frequency', 'prop:sums', 'prop:flags', 'lem:osc',
+    'prop:shares', 'sec:shares', 'lem:hinges', '2\\delta_b', 'prop:frequency', 'prop:sums', 'prop:flags', 'lem:osc',
     'sec:margin', 'sec:cmrigid', 'sec:quotient', '9\\sqrt3-14', 'prop:variance', 'app:strict', 'prop:shiftenergy', '0.493763501050', '1.432614', '1.357314', 'st:11.1', '(11.8)', '(11.9)', '46998',
     '45702--45720', 'w_L=\\mu_{P_L}+r', 'Human authors must verify', 'prop:block', 'prop:all', 'prop:two', 'prop:fixed',
     'prop:adjacent', 'eq:twotest', 'eq:self', 'eq:support', 'hm<s<2d-h',
@@ -95,15 +96,15 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '8.0.1');
-assert.equal(metadata.publication_date, '2026-12-26');
+assert.equal(metadata.version, '8.1.0');
+assert.equal(metadata.publication_date, '2027-01-01');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
 assert.ok(readme.includes('[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589661.svg)](https://doi.org/10.5281/zenodo.25589661)'));
 assert.ok(readme.startsWith('# ' + metadata.title + '\n'));
 assert.ok(readme.includes('### Version ' + metadata.version.split('.')[0] + ' results'));
 assert.ok(readme.includes('source-v' + metadata.version + '-'));
-assert.ok(readme.includes('Version ' + metadata.version + ', December 26, 2026'));
+assert.ok(readme.includes('Version ' + metadata.version + ', January 1, 2027'));
 assert.equal(metadata.title, 'Joint Volume Outside the Positive Semidefinite Cone: Slope Spectral Gaps, Exact Forest Formulas, and Obstructions');
 assert.equal(metadata.publication_type, 'preprint');
 assert.ok(readme.includes('OpenAI, Gemini, and omoriray'));
@@ -116,7 +117,7 @@ for (const field of ['cff-version: 1.2.0', 'title: "' + metadata.title + '"',
 for (const value of ['0.493763501050', '1.432614', '1.357314', '1/2', '6 - 4 sqrt(2)', 'four-vertex']) {
   for (const source of [citation, metadata.description, readme]) assert.ok(source.includes(value), value);
 }
-assert.ok(citation.includes('Paper 4, preprint v' + metadata.version + ', December 26, 2026.'));
+assert.ok(citation.includes('Paper 4, preprint v' + metadata.version + ', January 1, 2027.'));
 const authors = metadata.creators.map(creator => creator.name);
 assert.deepEqual([...citation.matchAll(/^ +- name: "([^"]+)"$/gm)].map(m => m[1]), [...authors, ...authors]);
 assert.ok(read('LICENSE').trim().length > 0);
@@ -135,5 +136,5 @@ assert.ok(main.includes(byline + '\n\\date{'));
 assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
 const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
 assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
-console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, wave barrier, disjoint bands, mixed cycles, lattice examples, joint spectrum, finite-width rates, dual sync)');
+console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-H, references, bibliography, environments, metadata, strict half-bound, shifted pivots, CM thresholds, scalar certificates, ranks 2..1000, 101/376 square completion, Hessian samples, Hadamard projections, energy shift, full spectrum, two-kernel sums, CM rigidity, wave barrier, disjoint bands, mixed cycles, lattice examples, joint spectrum, finite-width rates, uniform branch tests, dual sync)');
 

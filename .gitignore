@@ -7,3 +7,4 @@
 *.fdb_latexmk
 paper/*.pdf
 !paper/main.pdf
+!paper/tlms-submission.pdf

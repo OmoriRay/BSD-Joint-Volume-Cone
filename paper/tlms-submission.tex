@@ -36,7 +36,7 @@
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 26, 2026 (v8.0.1)}
+\date{January 1, 2027 (v8.1.0)}
 \subjclass[2020]{Primary 11G40; Secondary 14G10, 15B48, 05C05}
 \keywords{Joint volume, elliptic curves, quaternionic Hermitian matrices,
 slope measures, positive semidefinite cone, forests}
@@ -57,6 +57,9 @@ Shifted pivots give strict rank-three bounds of \(1.432614\)
 in general and \(1.357314\) for equal costs. Under additional
 arithmetic hypotheses, wave kernels give \(f_{r,\theta}(1/r)>0\)
 for \(r\ge2\) except possibly at equimodular CM phases of rank two.
+In the non-CM case we compute the exact error at two edge volumes
+for uniform sampling of normalized spectral branch energies
+under an additional marked projection hypothesis.
 At finite width, two regular kernels preserve the single-kernel
 score supremum and positive-rank cost infimum. Under additional
 higher-mode hypotheses a joint spectral bound gives a rank-two
@@ -178,6 +181,9 @@ finite-width non-CM margin and mass cap\tabularnewline
 The ray reduction uses (8.26) and separate capacity scaling.
 The matrix results are unconditional. We assume no common probability
 space for distinct phases.
+Section~\ref{sec:shares} applies Tier 2 to a constant-sum test.
+Its interpretation for marked points and its regulator comparison
+use separate assumptions from \cite{XIV,XV,XVIII}.
 
 \subsection{Notation}
 We work over the real quaternions, acting on columns on the left.
@@ -5664,6 +5670,180 @@ as \(\beta\uparrow r\), also for the merged kernel of
 Proposition~\ref{prop:merge}. Zero limiting mass is automatic.
 \end{proof}
 
+\section{Uniform spectral branches and two edge volumes}\label{sec:shares}
+
+Can one obtain the slope law by taking a uniform branch of a rational
+point's height decomposition? We first compute the error for arbitrary
+probability vectors. We then impose the real structure of the marked
+decomposition in \cite{XVIII}. Throughout this section \(r\ge2\).
+
+\subsection{A test for constant sums}
+Let \(p\) be a random probability vector of length \(r\). Given \(p\),
+take \(X=p_j\) with probability \(1/r\) for each index, counting
+multiplicities. Write \(G(t)=\EE(t-X)_+\), so \(\EE X=d=1/r\).
+Use the same mixture at both arguments of \(G\).
+
+These laws are exactly the \(r\)-completely mixable laws on \([0,1]\)
+of mean \(d\). Indeed a uniform permutation gives \(r\) variables
+of this law summing to one, and conversely any such coupling gives
+a random vector \(p\). See \cite[Theorems 3.1 and 3.2, Corollary 3.1]{PWW}
+for closure and discrete mixtures. The classical mean condition
+\cite[Proposition 2.1(7)]{WW} already rules out a positive lower
+endpoint together with upper endpoint one, since each coordinate
+leaves room for the other \(r-1\). We use an elementary quantitative
+version to test only two volumes.
+
+\begin{lemma}\label{lem:hinges}
+For \(0\le s\le d\) and \(t=1-(r-1)s\),
+\[
+ \sum_j(p_j-t)_+\le\sum_j(s-p_j)_+,\qquad
+ 0\le G(t)-t+d\le G(s).
+\]
+The coefficient one is sharp for \(s>0\). The curve inequalities
+persist under weak limits of the laws.
+\end{lemma}
+\begin{proof}
+If \(I=\{j:p_j>t\}\) has size \(k\ge1\), the left sum equals
+\[
+ \sum_{j\notin I}(s-p_j)-(k-1)(1-rs).
+\]
+For \(k=0\) it vanishes. A simplex vertex gives equality.
+Average and use \(G(t)-t+d=\EE(X-t)_+\). Both hinges are
+continuous and bounded on \([0,1]\).
+\end{proof}
+
+\subsection{Exact separation}
+Fix a non-CM curve in the system of Section~\ref{sec:inputs} and a
+unit phase. Under Tier 2, Theorems~\ref{thm:A}, \ref{thm:B} and
+\ref{thm:H} give, with \(Z=Z_\theta\) and \(g=g_\theta\),
+\[
+ g(t)=\EE(t-Z)_+,\quad \EE Z=d,\quad Z\ge a=r^{-2}\ \text{a.s.},
+ \quad \operatorname*{ess\,sup}Z=1.
+\]
+In particular \(g(a)=0\). Put \(b=1-(r-1)a\) and
+\(\delta_t=g(t)-t+d=\EE(Z-t)_+\). For \(0<t<1\) this is
+strictly positive. More explicitly the proof of \eqref{eq:score}
+at \(u=rt\) gives \(\delta_t\ge\epsilon\Delta/(2r^2)\) with
+the choices there. No uniformity in those choices is needed.
+
+Call a vector paired if its entries occur in equal pairs with one
+designated unpaired entry in odd rank. Allow arbitrary mixtures and
+their weak limits in each class below.
+\begin{proposition}[Best error at two arguments]\label{prop:shares}
+Under the preceding Tier 2 hypotheses let
+\[
+ e(G)=\max_{t\in\{a,b\}}|G(t)-g(t)|.
+\]
+The minimum over all mixtures with uniform index sampling
+is \(\delta_b/2\). Over paired vectors it is
+\[
+ \min e(G)=
+ \begin{cases}
+ \delta_b/2 & r\ \text{odd},\\
+ \delta_b & r\ \text{even}.
+ \end{cases}
+\]
+In even rank every paired law also misses \(g(1/2)\) by
+\(\delta_{1/2}\). For every coupling of \(X\) and \(Z\) in the
+unrestricted vector class, \(\EE|X-Z|\ge 2\delta_b\).
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:hinges} gives
+\[
+ \delta_b\le g(b)-G(b)+G(a)-g(a)\le 2e(G).
+\]
+Since \((z-b)_+\le (1-b)z\) on \([0,1]\),
+\(r\delta_b\le1-b\). Take one entry \(h=b+r\delta_b/2\)
+and the remaining entries all equal to \((1-h)/(r-1)<a\).
+Then \(G(a)=G(b)-b+d=\delta_b/2\). In odd rank use \(h\)
+as the unpaired entry. In even rank pairing forces \(X\le1/2\),
+so \(G(t)=t-d\) for \(t\ge1/2\), including \(b\).
+The flat vector attains the bound since \(d\ge a\).
+Finally \(x\mapsto 2[(x-b)_+-(a-x)_+]-x\) is 1-Lipschitz.
+Its expectation at \(Z\) exceeds that at \(X\) by at least
+\(2\delta_b\) by the lemma and equality of means.
+\end{proof}
+
+Both matrices defining \(f_{r,\theta}\) at \(a,b\) are indefinite
+since their determinants are \(a-1,b-1<0\). Replacing the slope
+law by the sampled law thus incurs exactly \(r^2\min e(G)\)
+as the best maximum error on these two joint volumes. At \(r=1\)
+both laws would be concentrated at one.
+
+\subsection{One fixed marking}
+Assume additionally that the free point lattice
+\(\Lambda=J(\mathbb Q)/J(\mathbb Q)_{\rm tors}\) of this same
+non-CM elliptic curve has rank \(r\). For \(L=\mathcal O_J([0])\)
+use the principal polarization and the real form
+\[
+ S(P,Q)=\widehat h_L(P+Q)-\widehat h_L(P)-\widehat h_L(Q).
+\]
+Assume the marked projection statement of
+\cite[Theorem 1.1, Propositions 12.1--12.2 and Theorem 12.3]{XVIII}.
+Fix one such decomposition on the complexified point space.
+For the orthogonal projections \(P_j\) onto the simple eigenlines
+of its real \(S\)-skew map put
+\[
+ E_j(P)=S(P_j,\overline{P_j}),\qquad
+ E(P)=\sum_j E_j(P)=S(P,P)=2\widehat h_L(P).
+\]
+Here \(S\) is extended bilinearly and the branch metric uses the
+conjugate branch in \cite[(12.4)]{XVIII}. For \(P\ne0\) in
+\(\Lambda\) take \(p_j=E_j(P)/E(P)\).
+
+Conjugate lines carry equal energies. There is one stationary line
+in odd rank and none in even rank. Conversely every paired vector
+with these labels occurs in the closure for this one marking.
+Indeed choose a real unit vector with squared projection length
+\(2p_j\) on each real rotation plane and squared component equal
+to the remaining share on the stationary axis if present.
+The two conjugate projections split the plane norm squared equally.
+Rational coordinates in a lattice basis are dense, and clearing
+denominators preserves normalized shares. Continuity now gives the
+assertion. Thus the paired minima in Proposition~\ref{prop:shares}
+are exact infima even over single nontorsion points. No rational
+attainment is required. In rank two the shares are always halves.
+
+For \(r\ge3\) a fixed point can also have different shares under
+different markings, as illustrated in \cite[Section 1.1 and after
+(12.8)]{XVIII}. Indeed rational rotations in an orthonormal frame
+are dense in \(\mathrm{SO}(r)\) by plane rotations and the rational
+parametrization of the circle. They can vary a fixed vector's
+projection length onto a proper rotation plane. Conjugation by
+such a rotation preserves speeds and smallness in operator norm,
+and acts by an invertible rational linear map on skew coordinates.
+It therefore preserves algebraic independence over the point field
+of \cite[Proposition 12.2]{XVIII}. The separation above needs no
+variation of the marking.
+
+\subsection{What absolute energies recover}
+With the marking fixed, set \(E(0)=0\). Polarization gives
+\[
+ S(P,Q)=\tfrac14\big(E(P+Q)-E(P-Q)\big).
+\]
+For clarity, assume the point and integral comparisons of
+\cite[Corollary 5.1, (40.2)--(40.3), Propositions 55.1 and 58.1]{XIV}.
+The negative Chern identification contributes a minus sign and
+the polarization map to the Tate dual contributes a second one.
+The field degree and the polarization index are both one. Hence
+\(\det(S(P_i,P_j))\) on a basis of \(\Lambda\) is the regulator
+of \cite[(3.2)]{XV}. On a full sublattice of index \(m\) it is
+\(m^2\) times that regulator by change of basis.
+Under the separate hypotheses of \cite[Theorems 1.1 and 3.3]{XV},
+this regulator enters the Haar mass ratio (3.8) together with the
+other arithmetic factors. In that normalization
+\[
+ \frac{\operatorname{vol}G_2}{\operatorname{vol}G_1}
+ =(2\pi)^{r-1}L^{(r)}(J/\mathbb Q,1)/r!
+\]
+uses the numerical BSD input, with all finite places included.
+See also \cite[Theorem 12.5 and its proof]{XVIII} for the time
+factor. This scalar comparison supplies no identification with
+the centered matrix volume \(V\). Our exclusion concerns a common
+mixture with uniform conditional branch weights for the stated
+non-CM system. Other sampling rules, CM and other systems are
+outside this comparison.
+
 \section{Scope and open questions}\label{sec:open}
 Under Tier 2, Proposition~\ref{prop:sums} and
 Section~\ref{sec:margin} give a uniform strict gap for two kernels
@@ -5894,6 +6074,24 @@ Source \href{https://github.com/openai/math/blob/main/preprints/The-Riemann-hypo
 6E8799BA484889BAF247D7A4FD237830
 \end{flushleft}
 
+\bibitem[XIV]{XIV}
+OpenAI, \emph{Selmer heights as cup products on the arithmetic tensor curve},
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.pdf}{preprint XIV}, December 30, 2026.
+
+\bibitem[XV]{XV}
+OpenAI, \emph{Leading terms and arithmetic volumes for abelian varieties},
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.pdf}{preprint XV}, December 30, 2026.
+
+\bibitem[XVIII]{XVIII}
+OpenAI, \emph{Arithmetic spectral flow and the heights of rational points},
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf}{preprint XVIII}, December 30, 2026.
+
+\bibitem[PWW12]{PWW}
+G.~Puccetti, B.~Wang and R.~Wang,
+\emph{Advances in complete mixability},
+J. Appl. Probab. \textbf{49} (2012), 430--440.
+\href{https://doi.org/10.1239/jap/1339878796}{doi:10.1239/jap/1339878796}.
+
 \bibitem[Ro70]{Rockafellar}
 R. T. Rockafellar, \emph{Convex Analysis}, Princeton University Press,
 Princeton, NJ, 1970.
@@ -5901,6 +6099,13 @@ Princeton, NJ, 1970.
 \bibitem[Si09]{Silverman}
 J. H. Silverman, \emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
 Graduate Texts in Mathematics 106, Springer, New York, 2009.
+
+\bibitem[WW11]{WW}
+B.~Wang and R.~Wang,
+\emph{The complete mixability and convex minimization problems
+with monotone marginal densities},
+\href{https://doi.org/10.1016/j.jmva.2011.05.002}{J. Multivariate Anal.
+\textbf{102} (2011), 1344--1360}.
 
 \bibitem[Wi95]{Wiles}
 A. Wiles, \emph{Modular elliptic curves and Fermat's last theorem},
